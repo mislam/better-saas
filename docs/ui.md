@@ -1,0 +1,65 @@
+# UI
+
+Stack and file layout: [`engineering.md`](engineering.md). Active work: [`roadmap.md` — Now](roadmap.md#now).
+
+UI components come from shadcn-svelte (Nova style, Stone color tokens) under `src/lib/components/ui`. Imports use `#lib`, including the aliases in [`components.json`](../components.json), so a newly added component matches the rest of the app.
+
+## Theme
+
+Colors live in [`src/routes/layout.css`](../src/routes/layout.css) as `:root` and `.dark` variables. `mode-watcher` puts `dark` on `<html>` and stores the choice under `mode-watcher-mode`. Until someone picks light or dark, the choice follows the system. A blocking script in [`src/app.html`](../src/app.html) applies that class before paint.
+
+Feature pages use semantic utilities only:
+
+- Surfaces: `bg-background`, `bg-card`, `bg-muted`, `bg-primary`, `bg-surface-muted`, `bg-surface-brand`
+- Text: `text-foreground`, `text-muted-foreground`, `text-primary-foreground`
+- Lines: `border-border`
+
+Do not use `bg-white`, `bg-stone-*`, `text-gray-*`, or `dark:` in routes or feature components. Those classes skip the theme. shadcn components may include `dark:` internally; leave that in the component.
+
+`--surface-muted` follows `--muted`. `--surface-brand` is the warm panel behind marketing heroes and the login brand column. Change those variables in `layout.css` when the palette changes, not in pages.
+
+## Breakpoints and widths
+
+Tailwind defaults, mobile first: `sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536.
+
+| Token             | Value | Use                                                                                                         |
+| ----------------- | ----- | ----------------------------------------------------------------------------------------------------------- |
+| `--width-content` | 80rem | [`site-container.svelte`](../src/lib/components/layout/site-container.svelte) via `max-w-(--width-content)` |
+| `--width-reading` | 42rem | Display and lead measure                                                                                    |
+| `--width-auth`    | 28rem | Login form column                                                                                           |
+
+Page gutters are `px-4 sm:px-6 lg:px-8` on the site container. Section padding is `py-16 md:py-20 lg:py-24`. The hero uses `pt-8 pb-16 md:pt-12 md:pb-20`.
+
+The login brand column is hidden below `lg` and shown as the second half of a two-column grid from `lg` up.
+
+## Type
+
+[`text.svelte`](../src/lib/components/text.svelte) is the only place these sizes live. Inter is self-hosted from `@fontsource-variable/inter`.
+
+| Variant   | Size                                 | Use                                               |
+| --------- | ------------------------------------ | ------------------------------------------------- |
+| `display` | 36px, 48px from `md`, 60px from `lg` | Largest title                                     |
+| `heading` | 30px, 36px from `md`                 | Section title                                     |
+| `lead`    | 18px                                 | Opening paragraph. Does not grow on large screens |
+| `body`    | 16px                                 | Forms, navigation, app copy                       |
+| `small`   | 14px                                 | Supporting text                                   |
+| `eyebrow` | 12px                                 | Small label above a title or group                |
+
+## Buttons
+
+[`button.svelte`](../src/lib/components/ui/button/button.svelte): default and icon buttons are 36px. `size="lg"` is 44px. Inputs match: 36px, or 44px with `size="lg"`. `pill` sets a full radius inside the component. Call sites do not add `rounded-full`.
+
+Nav actions stay at 36px, including the primary one. A standalone marketing action and every control in an auth form use `size="lg"`. A field beside a 36px button stays at 36px.
+
+## Shells
+
+| Component                 | Role                                                                                       |
+| ------------------------- | ------------------------------------------------------------------------------------------ |
+| `site-container.svelte`   | Centered content width and gutters                                                         |
+| `marketing-shell.svelte`  | Page frame. `variant` is `default`, `muted`, or `brand`                                    |
+| `page-section.svelte`     | Section rhythm. Same variants. `pad="hero"` for the first band                             |
+| `marketing-header.svelte` | Logo, links, and actions as props. Links from `lg`; a sheet with the same links below that |
+| `marketing-footer.svelte` | Brand and link columns as props                                                            |
+| `auth-shell.svelte`       | Form column plus brand slot                                                                |
+
+The shadcn set on [`/demo/ui`](../src/routes/demo/ui/+page.svelte) is button, input, label, card, separator, and sheet. Layout samples: [`/demo/ui/marketing`](../src/routes/demo/ui/marketing/+page.svelte), [`/demo/ui/login`](../src/routes/demo/ui/login/+page.svelte).

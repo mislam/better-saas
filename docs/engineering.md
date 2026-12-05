@@ -6,7 +6,7 @@ What this repo is: [`README.md`](../README.md). Setup, commands, hooks, and CI l
 
 ## Stack
 
-- **App:** Svelte 5 (runes), SvelteKit, TypeScript, Tailwind CSS 4, Vite
+- **App:** Svelte 5 (runes), SvelteKit, TypeScript, Tailwind CSS 4, Vite, shadcn-svelte (Nova, Stone tokens), Inter via Fontsource. UI: [`ui.md`](ui.md)
 - **Database:** PostgreSQL 18 in Docker locally, [Neon](https://neon.tech/) in production; Drizzle ORM; `@neondatabase/serverless` **Pool** (`drizzle-orm/neon-serverless`)
 - **Auth:** [Better Auth](https://www.better-auth.com/) with the Drizzle adapter (email and password today; add `socialProviders` for Google, Apple, etc.). Credential sign-in requires a verified email
 - **Email:** [Mailpit](https://mailpit.axllent.org/) over SMTP in local Docker, [Resend](https://resend.com/) in production
@@ -16,21 +16,22 @@ What this repo is: [`README.md`](../README.md). Setup, commands, hooks, and CI l
 
 ## Layout
 
-| Path                     | Role                                                                                                 |
-| ------------------------ | ---------------------------------------------------------------------------------------------------- |
-| `src/routes/`            | SvelteKit routes. `+layout.svelte`, `/`, and the Better Auth demo under `demo/better-auth/`          |
-| `src/lib/`               | Shared modules safe to import from the client. Alias `#lib`                                          |
-| `src/lib/server/`        | Server-only modules                                                                                  |
-| `src/lib/server/auth.ts` | Better Auth instance (`APP_URL`, `BETTER_AUTH_SECRET`, Drizzle adapter, verification and reset mail) |
-| `src/lib/server/email/`  | `sendEmail`, templates, and Resend vs SMTP choice                                                    |
-| `src/lib/server/db/`     | Drizzle client, Neon websocket config, app schema and generated auth schema                          |
-| `src/hooks.server.ts`    | Loads the session and sets `event.locals.user` / `event.locals.session`                              |
-| `src/app.d.ts`           | `App.Locals` for that user and session                                                               |
-| `src/env.ts`             | Private env (`DATABASE_URL`, `APP_URL`, `BETTER_AUTH_SECRET`, `EMAIL_FROM`, Resend, SMTP)            |
-| `compose.yaml`           | Postgres 18, the Neon proxy (`4444`), and Mailpit (`1025` SMTP, `8025` UI)                           |
-| `drizzle.config.ts`      | Drizzle Kit. Connects with TCP using `DATABASE_URL`                                                  |
-| `vite.config.ts`         | Tailwind, SvelteKit, Vercel adapter, Vitest (browser + node)                                         |
-| `docker/neon-proxy/`     | Local Neon proxy image                                                                               |
+| Path                     | Role                                                                                                        |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `src/routes/`            | SvelteKit routes. `+layout.svelte`, `/`, Better Auth under `demo/better-auth/`, UI samples under `demo/ui/` |
+| `src/lib/`               | Shared modules safe to import from the client. Alias `#lib` (see [`ui.md`](ui.md))                          |
+| `src/routes/layout.css`  | Tailwind, Stone theme tokens, Inter                                                                         |
+| `src/lib/server/`        | Server-only modules                                                                                         |
+| `src/lib/server/auth.ts` | Better Auth instance (`APP_URL`, `BETTER_AUTH_SECRET`, Drizzle adapter, verification and reset mail)        |
+| `src/lib/server/email/`  | `sendEmail`, templates, and Resend vs SMTP choice                                                           |
+| `src/lib/server/db/`     | Drizzle client, Neon websocket config, app schema and generated auth schema                                 |
+| `src/hooks.server.ts`    | Loads the session and sets `event.locals.user` / `event.locals.session`                                     |
+| `src/app.d.ts`           | `App.Locals` for that user and session                                                                      |
+| `src/env.ts`             | Private env (`DATABASE_URL`, `APP_URL`, `BETTER_AUTH_SECRET`, `EMAIL_FROM`, Resend, SMTP)                   |
+| `compose.yaml`           | Postgres 18, the Neon proxy (`4444`), and Mailpit (`1025` SMTP, `8025` UI)                                  |
+| `drizzle.config.ts`      | Drizzle Kit. Connects with TCP using `DATABASE_URL`                                                         |
+| `vite.config.ts`         | Tailwind, SvelteKit, Vercel adapter, Vitest (browser + node)                                                |
+| `docker/neon-proxy/`     | Local Neon proxy image                                                                                      |
 
 File names: [`.cursor/rules/conventions.mdc`](../.cursor/rules/conventions.mdc) ([Paths and file names](../.cursor/rules/conventions.mdc#paths-and-file-names)).
 

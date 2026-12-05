@@ -1,7 +1,10 @@
 <script lang="ts">
 	import { resolve } from "$app/paths"
 
-	const demos = [{ name: "better-auth", href: resolve("/demo/better-auth") }]
+	const demos = [
+		{ name: "better-auth", href: resolve("/demo/better-auth") },
+		{ name: "ui", href: resolve("/demo/ui") },
+	]
 </script>
 
 <!--

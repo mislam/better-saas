@@ -1,0 +1,119 @@
+<script lang="ts">
+	import MenuIcon from "@lucide/svelte/icons/menu"
+	import { mode, resetMode, setMode } from "mode-watcher"
+
+	import SiteContainer from "#lib/components/layout/site-container.svelte"
+	import Text from "#lib/components/text.svelte"
+	import { Button } from "#lib/components/ui/button/index.js"
+	import * as Card from "#lib/components/ui/card/index.js"
+	import { Input } from "#lib/components/ui/input/index.js"
+	import { Label } from "#lib/components/ui/label/index.js"
+	import { Separator } from "#lib/components/ui/separator/index.js"
+	import * as Sheet from "#lib/components/ui/sheet/index.js"
+	import { resolve } from "$app/paths"
+
+	const samples = [
+		{ label: "Marketing", href: resolve("/demo/ui/marketing") },
+		{ label: "Login", href: resolve("/demo/ui/login") },
+	]
+</script>
+
+<SiteContainer>
+	<div class="flex flex-col gap-12 py-16">
+		<div class="flex max-w-(--width-reading) flex-col gap-3">
+			<Text variant="eyebrow">Foundations</Text>
+			<Text variant="display">Layout and type</Text>
+			<Text variant="lead">
+				Follows the system theme until you choose light or dark. That choice is saved for the next
+				visit.
+			</Text>
+		</div>
+
+		<section class="flex flex-col gap-4">
+			<Text variant="heading">Theme</Text>
+			<Text variant="body">Current mode: {mode.current ?? "system"}</Text>
+			<div class="flex flex-wrap gap-3">
+				<Button variant="outline" onclick={() => setMode("light")}>Light</Button>
+				<Button variant="outline" onclick={() => setMode("dark")}>Dark</Button>
+				<Button variant="outline" onclick={() => resetMode()}>System</Button>
+			</div>
+		</section>
+
+		<section class="flex max-w-(--width-reading) flex-col gap-4">
+			<Text variant="heading">Type</Text>
+			<Text variant="display">Display</Text>
+			<Text variant="heading">Heading</Text>
+			<Text variant="lead">Lead stays 18px at every width.</Text>
+			<Text variant="body">Body stays 16px for forms, navigation, and the app.</Text>
+			<Text variant="small">Small text is 14px.</Text>
+			<Text variant="eyebrow">Eyebrow</Text>
+		</section>
+
+		<section class="flex flex-col gap-4">
+			<Text variant="heading">Buttons</Text>
+			<div class="flex flex-wrap items-center gap-3">
+				<Button>Default</Button>
+				<Button size="lg">Large</Button>
+				<Button variant="outline" pill>Outline pill</Button>
+				<Button pill size="lg">Primary pill</Button>
+				<Button variant="outline" size="icon" aria-label="Icon">
+					<MenuIcon />
+				</Button>
+			</div>
+		</section>
+
+		<section class="flex max-w-sm flex-col gap-4">
+			<Text variant="heading">Field</Text>
+			<Label for="sample-email">Email</Label>
+			<Input id="sample-email" type="email" placeholder="you@example.com" />
+			<Label for="sample-email-lg">Email, large</Label>
+			<Input id="sample-email-lg" type="email" size="lg" placeholder="you@example.com" />
+		</section>
+
+		<section class="flex max-w-sm flex-col gap-4">
+			<Text variant="heading">Card</Text>
+			<Card.Root class="rounded-2xl">
+				<Card.Header>
+					<Card.Title>Card title</Card.Title>
+					<Card.Description>A bordered group of content.</Card.Description>
+				</Card.Header>
+			</Card.Root>
+		</section>
+
+		<section class="flex max-w-sm flex-col gap-4">
+			<Text variant="heading">Separator</Text>
+			<Text variant="body">Above</Text>
+			<Separator />
+			<Text variant="body">Below</Text>
+		</section>
+
+		<section class="flex flex-col gap-4">
+			<Text variant="heading">Sheet</Text>
+			<Text variant="body">A panel that slides in from the side. The marketing menu uses it.</Text>
+			<div class="flex">
+				<Sheet.Root>
+					<Sheet.Trigger>
+						{#snippet child({ props })}
+							<Button {...props} variant="outline">Open sheet</Button>
+						{/snippet}
+					</Sheet.Trigger>
+					<Sheet.Content>
+						<Sheet.Header>
+							<Sheet.Title>Sheet</Sheet.Title>
+							<Sheet.Description>Same panel as the mobile menu.</Sheet.Description>
+						</Sheet.Header>
+					</Sheet.Content>
+				</Sheet.Root>
+			</div>
+		</section>
+
+		<section class="flex flex-col gap-4">
+			<Text variant="heading">Samples</Text>
+			<div class="flex flex-wrap gap-3">
+				{#each samples as sample (sample.href)}
+					<Button href={sample.href} variant="outline">{sample.label}</Button>
+				{/each}
+			</div>
+		</section>
+	</div>
+</SiteContainer>
