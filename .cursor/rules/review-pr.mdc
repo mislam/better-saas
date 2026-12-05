@@ -13,13 +13,13 @@ Diff vs the default branch (`main`): merge-base through `HEAD`, plus staged and 
 
 Merge gate. **Same five criteria** and the same **Before the glance** / **Glance** steps as [`review-staged.mdc`](review-staged.mdc), applied to the **full branch** (how it will land), not one commit.
 
-| Criterion       | Staged review                | This review                                                                                |
-| --------------- | ---------------------------- | ------------------------------------------------------------------------------------------ |
-| Correctness     | This commit vs session + Now | Feature as it will land on `main`                                                          |
-| Design fit      | Approach in the staged files | Fit across the branch; [`docs/engineering.md`](docs/engineering.md); no drive-by structure |
-| Test quality    | Tests for this commit        | Suite covers merged behavior, including edges                                              |
-| Impact & risk   | This commit                  | Branch: auth, env, schema, deploy                                                          |
-| Scope & clarity | One commit                   | One reviewable PR; split if mixed                                                          |
+| Criterion       | Staged review                                                                                    | This review                                           |
+| --------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
+| Correctness     | This commit vs session + Now                                                                     | Feature as it will land on `main`                     |
+| Design fit      | Staged files match [Code](conventions.mdc#code) and [`docs/engineering.md`](docs/engineering.md) | Same, across the branch; no drive-by structure        |
+| Test quality    | Tests for this commit                                                                            | Suite covers merged behavior, including edges         |
+| Impact & risk   | This commit                                                                                      | Branch: auth, env, schema, deploy                     |
+| Scope & clarity | One commit; docs decision per [Docs](conventions.mdc#docs)                                       | One reviewable PR; split if mixed; same docs decision |
 
 ## Merge-only
 

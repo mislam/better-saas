@@ -17,16 +17,16 @@ Gate before commit: staged work matches the session ask and [Now](docs/roadmap.m
 
 Same five, scoped to **this commit** (staged), not the whole branch. Branch-wide review: [`review-pr.mdc`](review-pr.mdc).
 
-1. **Correctness** — Session ask + **Now**; regressions; partial delivery or drift. Intended behavior goes in **Summary** only.
-2. **Design fit** — Fits SvelteKit routes, `src/lib/server/`, and [`docs/engineering.md`](docs/engineering.md) (Neon Pool, Better Auth, Drizzle). No dead code or leftovers.
-3. **Test quality** — Behavior proved where practical (`bun run test`), or a short reason tests are deferred.
+1. **Correctness** — Session ask + **Now**; regressions; partial delivery or drift. A behavior change is judged against callers, not only the diff. Intended behavior goes in **Summary** only.
+2. **Design fit** — Fits SvelteKit routes, `src/lib/server/`, and [`docs/engineering.md`](docs/engineering.md) (Neon Pool, Better Auth, Drizzle). Matches [Code](conventions.mdc#code) (one job, reuse, no extra layer). No dead code or leftovers.
+3. **Test quality** — Non-trivial new logic has a test (`bun run test`), or one line on why it does not. A trivial edit needs no test.
 4. **Impact & risk** — Auth, env, `DATABASE_URL`, sessions, Vercel adapter. Secrets in the diff are a blocker.
-5. **Scope & clarity** — One focused commit. Docs decision: update, or leave because existing docs already match. All **Now** boxes `[x]` but no changelog ship → **🔴** ([`changelog.mdc`](changelog.mdc)).
+5. **Scope & clarity** — One focused commit. Docs decision per [Docs](conventions.mdc#docs): update the owning doc, or leave it. Include [`AGENTS.md`](AGENTS.md) or a rule when agent behavior changes. All **Now** boxes `[x]` but no changelog ship → **🔴** ([`changelog.mdc`](changelog.mdc)).
 
 ## Also
 
 - **Tooling** — When the staged diff touches `src/`, `vite.config.ts`, `package.json`, the lockfile, or CI: run `bun check` (types). Run `bun lint` when style or lint config changed. Run `bun run test` when behavior or tests changed. Run `bun run build` when SvelteKit, Vite, or adapter config changed. **🔴** if a required gate still fails. Docs-only or rules-only: one line that gates were skipped. No `git add` after fixes.
-- **Docs** — Update [`README.md`](README.md), [`docs/roadmap.md`](docs/roadmap.md) (**Now**), or [`docs/engineering.md`](docs/engineering.md) when setup or those contracts would mislead. Leave them when already aligned.
+- **Docs** — Apply the docs decision in **Scope & clarity**.
 - **Commit message** — when no criterion is **🔴**, suggest one per [`conventions.mdc`](conventions.mdc). Read recent bodies with `git log`, not subjects alone. If not ready, say why.
 
 | Situation                | Also check                                                                |

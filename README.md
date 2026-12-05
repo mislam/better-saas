@@ -8,7 +8,7 @@ Tooling is Bun-first with lint, format, hooks, and CI.
 
 | Doc                                          | Use                                                        |
 | -------------------------------------------- | ---------------------------------------------------------- |
-| [`docs/engineering.md`](docs/engineering.md) | Stack, layout, database contract                           |
+| [`docs/engineering.md`](docs/engineering.md) | Stack, layout, database, auth, tests                       |
 | [`docs/roadmap.md`](docs/roadmap.md)         | Active [Now](docs/roadmap.md#now), **Upcoming**, **Later** |
 | [`CHANGELOG.md`](CHANGELOG.md)               | Shipped milestones                                         |
 | [`AGENTS.md`](AGENTS.md)                     | Cursor / coding agent instructions                         |

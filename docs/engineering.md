@@ -12,9 +12,7 @@ What this repo is: [`README.md`](../README.md). Setup, commands, hooks, and CI l
 - **Email:** [Mailpit](https://mailpit.axllent.org/) over SMTP in local Docker, [Resend](https://resend.com/) in production
 - **Deploy:** `@sveltejs/adapter-vercel`. [`vercel.json`](../vercel.json) deploys the `main` branch only
 - **Tooling:** Bun, ESLint (simple-import-sort), Prettier, Vitest, Playwright (component tests), Husky, lint-staged, commitlint
-- **CI:** GitHub Actions — `bun lint`, `bun check`, `bun run build`, `bun run test` ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml))
-
-`bun check` is typecheck only (`svelte-check`). Lint and Prettier check are `bun lint`.
+- **CI:** GitHub Actions — [`README.md` — CI](../README.md#ci)
 
 ## Layout
 
@@ -34,7 +32,7 @@ What this repo is: [`README.md`](../README.md). Setup, commands, hooks, and CI l
 | `vite.config.ts`         | Tailwind, SvelteKit, Vercel adapter, Vitest (browser + node)                                         |
 | `docker/neon-proxy/`     | Local Neon proxy image                                                                               |
 
-Route files keep SvelteKit names (`+page.svelte`, `+layout.server.ts`). Other source files use lowercase kebab-case — [`.cursor/rules/conventions.mdc`](../.cursor/rules/conventions.mdc).
+File names: [`.cursor/rules/conventions.mdc`](../.cursor/rules/conventions.mdc) ([Paths and file names](../.cursor/rules/conventions.mdc#paths-and-file-names)).
 
 ## Database
 
@@ -55,7 +53,7 @@ Schema lives in [`src/lib/server/db/schema.ts`](../src/lib/server/db/schema.ts),
 
 ## Auth
 
-Better Auth is configured in [`src/lib/server/auth.ts`](../src/lib/server/auth.ts). [`src/hooks.server.ts`](../src/hooks.server.ts) attaches the session to `locals`. `APP_URL` must match the origin in the browser (cookies and CSRF). Generate `BETTER_AUTH_SECRET` with `bun auth:secret --write`. Names and comments: [`.env.example`](../.env.example). Leave `.env` unread unless the user asks.
+Better Auth is configured in [`src/lib/server/auth.ts`](../src/lib/server/auth.ts). [`src/hooks.server.ts`](../src/hooks.server.ts) attaches the session to `locals`. `APP_URL` must match the origin in the browser (cookies and CSRF). Generate `BETTER_AUTH_SECRET` with `bun auth:secret --write`. Names and comments: [`.env.example`](../.env.example).
 
 Email and password sign-in requires a verified address (`emailAndPassword.requireEmailVerification`). That gate does not apply to social sign-in; each OAuth provider can opt in to its own `requireEmailVerification` later. Sign-up, an unverified credential sign-in, password reset, and a repeat sign-up for an existing address all call [`sendEmail`](../src/lib/server/email/send-email.ts) without awaiting it. That function passes the send to `waitUntil` from `@vercel/functions` so the Vercel function stays alive until delivery finishes. `RESEND_API_KEY` selects Resend; otherwise `SMTP_HOST` selects SMTP (Mailpit on `localhost:1025` locally). The demo pages under `demo/better-auth/` are the verification and reset UI. Local inbox: [README.md — Email](../README.md#email).
 

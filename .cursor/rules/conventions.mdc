@@ -1,5 +1,5 @@
 ---
-description: Tooling, commits, secrets, and git workflow
+description: Tooling, code, docs, commits, secrets, and git
 alwaysApply: true
 ---
 
@@ -8,6 +8,7 @@ alwaysApply: true
 ## Tooling
 
 - Package manager: **Bun** ([`packageManager`](package.json) in `package.json`)
+- **Packages:** add them to `devDependencies` (`bun add -d`) and leave `dependencies` empty. The Vercel adapter bundles the app. A package goes in `dependencies` only when it must load from `node_modules` at runtime.
 - Format: `bun run format` (Prettier — tabs, no semis, double quotes, trailing commas, 100 cols)
 - Lint: `bun lint` / `bun lint:fix` (ESLint + import sort + Prettier check)
 - Types: `bun check` (`svelte-check` only — lint and tests are separate)
@@ -21,6 +22,31 @@ alwaysApply: true
 - **Source files** (`src/`): lowercase; multi-word names use **kebab-case** (`neon-config.ts`). Single-word names stay one token (`schema.ts`).
 - **Route files** keep SvelteKit names (`+page.svelte`, `+layout.server.ts`, `+page.server.ts`).
 - **Exports** stay normal TypeScript (`camelCase` / `PascalCase`); the file name does not have to match the export.
+
+## Code
+
+- **Layout:** put new code where [`docs/engineering.md`](docs/engineering.md) already puts it: routes, client modules in `src/lib/`, server-only modules in `src/lib/server/` (`auth`, `db`, `email`). Do not add a second structure.
+- **Shape:** a module has one reason to change. Callers use its public surface. Client code does not import server modules.
+- **One place:** one place for a behavior that must stay in sync. Leave two similar lines alone when a shared helper would tie unrelated callers together.
+- **Size:** smallest change that finishes the task, including callers and tests it breaks. No new option, config, dependency, or layer the task does not need.
+- **Do not cut:** validation on outside input, error handling that prevents data loss, security, or a test for non-trivial new logic (a branch, a parser, money, security, a data write, or a bug fix). A trivial edit needs no test.
+
+## Docs
+
+Each fact has one home. Other files link to it.
+
+- [`README.md`](README.md) — setup, commands, hooks, CI
+- This file — names, tooling, code, docs, commits, secrets, git
+- [`AGENTS.md`](AGENTS.md) — working context, review triggers, Svelte
+- [`docs/engineering.md`](docs/engineering.md) — stack, layout, database, auth, tests
+- [`docs/roadmap.md`](docs/roadmap.md) — **Now**, **Upcoming**, **Later**
+- [`CHANGELOG.md`](CHANGELOG.md) — shipped milestones
+
+Update that home when a new session would set up, change, or review the repo wrong without it: a command or env contract, where a new kind of code lives, or a rule agents must follow.
+
+Leave docs alone when the code or an existing sentence already says it. Do not restate the fact in a second file.
+
+A doc update is not a **Shipped** entry. Only a finished **Now** milestone is, via [`changelog.mdc`](changelog.mdc).
 
 ## Markdown
 

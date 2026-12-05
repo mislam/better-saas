@@ -9,17 +9,13 @@ What this repo is: [`README.md`](README.md). Follow that. Keep work scoped to [*
 - **Active work:** [`docs/roadmap.md#now`](docs/roadmap.md#now) — one milestone at a time unless the user asks otherwise
 - **Upcoming / Later:** [`docs/roadmap.md`](docs/roadmap.md)
 - **Shipped milestones:** [`CHANGELOG.md`](CHANGELOG.md)
-- **Stack, layout, database:** [`docs/engineering.md`](docs/engineering.md)
-- **File and folder names:** lowercase; kebab-case for multi-word paths — [`.cursor/rules/conventions.mdc`](.cursor/rules/conventions.mdc) ([Paths and file names](.cursor/rules/conventions.mdc#paths-and-file-names))
+- **Stack, layout, database, auth, tests:** [`docs/engineering.md`](docs/engineering.md)
 
 ## Agent policy
 
-- **Git:** **read-only always** for agents — no `git add`, `git restore`, `git commit`, etc. unless the user explicitly requests that command in the current message. Staging is manual. Details: [`.cursor/rules/conventions.mdc`](.cursor/rules/conventions.mdc)
-- **Secrets:** never read `.env` unless asked; prefer `.env.example`
-- **Tests:** `bun run test` (Vitest). `bun test` is Bun’s runner
-- **Blocking gates:** pre-commit (`lint-staged` + `bun check`), pre-push (`bun lint`, `bun check`, `bun run build`, `bun run test`), commitlint, CI `lint` + `check` + `build` + `test` — [README](README.md) ([Commands](README.md#commands), [Git hooks](README.md#git-hooks), [CI](README.md#ci))
+Names, tooling, code, docs, commits, secrets, and git: [`.cursor/rules/conventions.mdc`](.cursor/rules/conventions.mdc).
 
-`bun check` is typecheck only. Lint and format are `bun lint` / `bun lint:fix`.
+Hooks and CI: [`README.md`](README.md) ([Git hooks](README.md#git-hooks), [CI](README.md#ci)).
 
 ## Reviews (advisory — not a git hook)
 
