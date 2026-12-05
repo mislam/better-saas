@@ -4,21 +4,8 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
-		<script>
-			;(function () {
-				try {
-					var key = "mode-watcher-mode"
-					var mode = localStorage.getItem(key) || "system"
-					var light = mode === "light" || (mode === "system" && window.matchMedia("(prefers-color-scheme: light)").matches)
-					var root = document.documentElement
-					if (light) root.classList.remove("dark")
-					else root.classList.add("dark")
-					root.style.colorScheme = light ? "light" : "dark"
-				} catch {
-					/* storage unavailable */
-				}
-			})()
-		</script>
+		<!-- prettier-ignore -->
+		<script>!function(){try{var p=localStorage.getItem("appearance");"light"!==p&&"dark"!==p&&"system"!==p&&(p="system");var l="light"===p||"system"===p&&matchMedia("(prefers-color-scheme: light)").matches,r=document.documentElement;l?r.classList.remove("dark"):r.classList.add("dark"),r.style.colorScheme=l?"light":"dark"}catch{}}()</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

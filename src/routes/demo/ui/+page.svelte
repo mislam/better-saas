@@ -1,9 +1,13 @@
 <script lang="ts">
 	import MenuIcon from "@lucide/svelte/icons/menu"
-	import { mode, resetMode, setMode } from "mode-watcher"
 
 	import SiteContainer from "#lib/components/layout/site-container.svelte"
 	import Text from "#lib/components/text.svelte"
+	import {
+		appearancePreference,
+		resetAppearance,
+		setAppearance,
+	} from "#lib/components/theme/state.svelte.ts"
 	import { Button } from "#lib/components/ui/button/index.js"
 	import * as Card from "#lib/components/ui/card/index.js"
 	import { Input } from "#lib/components/ui/input/index.js"
@@ -31,11 +35,11 @@
 
 		<section class="flex flex-col gap-4">
 			<Text variant="heading">Theme</Text>
-			<Text variant="body">Current mode: {mode.current ?? "system"}</Text>
+			<Text variant="body">Current preference: {appearancePreference.current}</Text>
 			<div class="flex flex-wrap gap-3">
-				<Button variant="outline" onclick={() => setMode("light")}>Light</Button>
-				<Button variant="outline" onclick={() => setMode("dark")}>Dark</Button>
-				<Button variant="outline" onclick={() => resetMode()}>System</Button>
+				<Button variant="outline" onclick={() => setAppearance("light")}>Light</Button>
+				<Button variant="outline" onclick={() => setAppearance("dark")}>Dark</Button>
+				<Button variant="outline" onclick={() => resetAppearance()}>System</Button>
 			</div>
 		</section>
 

@@ -16,13 +16,6 @@ const config = {
 			},
 		},
 		{
-			files: "*.html",
-			options: {
-				parser: "html",
-				printWidth: 999,
-			},
-		},
-		{
 			files: "*.mdc",
 			options: {
 				parser: "markdown",

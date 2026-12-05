@@ -19,7 +19,7 @@ What this repo is: [`README.md`](../README.md). Setup, commands, hooks, and CI l
 | Path                     | Role                                                                                                        |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------- |
 | `src/routes/`            | SvelteKit routes. `+layout.svelte`, `/`, Better Auth under `demo/better-auth/`, UI samples under `demo/ui/` |
-| `src/lib/`               | Shared modules safe to import from the client. Alias `#lib` (see [`ui.md`](ui.md))                          |
+| `src/lib/`               | Shared modules importable from the client. Alias `#lib` (see [`ui.md`](ui.md))                              |
 | `src/routes/layout.css`  | Tailwind, Stone theme tokens, Inter                                                                         |
 | `src/lib/server/`        | Server-only modules                                                                                         |
 | `src/lib/server/auth.ts` | Better Auth instance (`APP_URL`, `BETTER_AUTH_SECRET`, Drizzle adapter, verification and reset mail)        |

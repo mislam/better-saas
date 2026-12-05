@@ -2,11 +2,11 @@
 
 Stack and file layout: [`engineering.md`](engineering.md). Active work: [`roadmap.md` — Now](roadmap.md#now).
 
-UI components come from shadcn-svelte (Nova style, Stone color tokens) under `src/lib/components/ui`. Imports use `#lib`, including the aliases in [`components.json`](../components.json), so a newly added component matches the rest of the app.
+UI components come from shadcn-svelte (Nova style, Stone color tokens) under `src/lib/components/ui`. Light/dark preference and FOUC init live under `src/lib/components/theme/` (tokens stay in `layout.css`). Imports use `#lib`, including the aliases in [`components.json`](../components.json), so a newly added component matches the rest of the app.
 
 ## Theme
 
-Colors live in [`src/routes/layout.css`](../src/routes/layout.css) as `:root` and `.dark` variables. `mode-watcher` puts `dark` on `<html>` and stores the choice under `mode-watcher-mode`. Until someone picks light or dark, the choice follows the system. A blocking script in [`src/app.html`](../src/app.html) applies that class before paint.
+Colors live in [`src/routes/layout.css`](../src/routes/layout.css) as `:root` and `.dark` variables. [`src/lib/components/theme/`](../src/lib/components/theme/) puts `dark` on `<html>` and stores the user’s choice (`light`, `dark`, or `system`) in `localStorage` under the key `appearance`. Until someone picks light or dark, the choice follows the system. A one-line blocking script in [`src/app.html`](../src/app.html) applies that class before paint (kept in sync with `createInitialAppearanceScript()` in tests); runtime sync starts from [`+layout.svelte`](../src/routes/+layout.svelte) via `startAppearanceSync()`.
 
 Feature pages use semantic utilities only:
 

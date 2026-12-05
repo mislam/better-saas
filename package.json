@@ -61,7 +61,6 @@
 		"globals": "^17.6.0",
 		"husky": "^9.1.7",
 		"lint-staged": "^17.6.0",
-		"mode-watcher": "^1.1.0",
 		"nodemailer": "^10.4.0",
 		"pg": "^8.23.1",
 		"playwright": "^1.60.0",
