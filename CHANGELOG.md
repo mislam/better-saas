@@ -4,6 +4,10 @@
 
 ## Shipped
 
+### M3 — Auth rate limits
+
+- Limit sign-up, sign-in, verification resend, and password reset by address and client
+
 ### M2 — Route groups and access
 
 - Marketing, auth, and customer routes use layout groups. Platform admin lives at `/admin`

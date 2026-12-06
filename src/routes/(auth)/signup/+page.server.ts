@@ -9,6 +9,11 @@ import { auth } from "#lib/server/auth/index.ts"
 import { verifyEmailBeforeSignInMessage } from "#lib/server/auth/messages.ts"
 import { normalizeAuthEmail } from "#lib/server/auth/normalize-email.ts"
 import { parseAuthEmail } from "#lib/server/auth/parse-email.ts"
+import {
+	authRateLimitFailure,
+	consumeAuthRateLimit,
+	readClientAddress,
+} from "#lib/server/auth/rate-limit.ts"
 import { existingEmailSignUpOutcome } from "#lib/server/auth/signup-existing-email.ts"
 import { shouldSendSignupVerificationResend } from "#lib/server/auth/signup-resend.ts"
 import { findUserByAuthEmail } from "#lib/server/auth/user-by-email.ts"
@@ -39,6 +44,10 @@ export const actions: Actions = {
 		const password = formData.get("password")?.toString() ?? ""
 		const ruleMessage = passwordRuleMessage(password)
 		if (ruleMessage) return fail(400, { message: ruleMessage, email })
+
+		const clientAddress = readClientAddress(() => event.getClientAddress())
+		const limit = await consumeAuthRateLimit({ action: "sign-up", email, clientAddress })
+		if (!limit.allowed) return fail(429, authRateLimitFailure("sign-up", email))
 
 		const existing = await findUserByAuthEmail(email)
 		if (existing) {
@@ -94,6 +103,14 @@ export const actions: Actions = {
 		const parsedEmail = parseAuthEmail(formData.get("email")?.toString() ?? "")
 		if ("message" in parsedEmail) return fail(400, { resendMessage: parsedEmail.message })
 		const { email } = parsedEmail
+
+		const clientAddress = readClientAddress(() => event.getClientAddress())
+		const limit = await consumeAuthRateLimit({
+			action: "verification-resend",
+			email,
+			clientAddress,
+		})
+		if (!limit.allowed) return fail(429, authRateLimitFailure("verification-resend", email))
 
 		const start = Date.now()
 		const existing = await findUserByAuthEmail(email)

@@ -3,6 +3,11 @@ import { APIError } from "better-auth/api"
 
 import { auth } from "#lib/server/auth/index.ts"
 import { parseAuthEmail } from "#lib/server/auth/parse-email.ts"
+import {
+	authRateLimitFailure,
+	consumeAuthRateLimit,
+	readClientAddress,
+} from "#lib/server/auth/rate-limit.ts"
 
 import type { Actions } from "./$types"
 
@@ -21,6 +26,14 @@ export const actions: Actions = {
 		const formData = await event.request.formData()
 		const parsed = parseAuthEmail(formData.get("email")?.toString() ?? "")
 		if ("message" in parsed) return fail(400, { message: parsed.message })
+
+		const clientAddress = readClientAddress(() => event.getClientAddress())
+		const limit = await consumeAuthRateLimit({
+			action: "password-reset",
+			email: parsed.email,
+			clientAddress,
+		})
+		if (!limit.allowed) return fail(429, authRateLimitFailure("password-reset", parsed.email))
 
 		try {
 			await auth.api.requestPasswordReset({

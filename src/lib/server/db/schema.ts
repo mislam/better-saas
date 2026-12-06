@@ -1,9 +1,10 @@
-import { integer, pgTable, serial, text } from "drizzle-orm/pg-core"
+import { integer, pgTable, text, timestamp } from "drizzle-orm/pg-core"
 
-export const task = pgTable("task", {
-	id: serial("id").primaryKey(),
-	title: text("title").notNull(),
-	priority: integer("priority").notNull().default(1),
+export const rateLimit = pgTable("rate_limit", {
+	key: text("key").primaryKey(),
+	count: integer("count").notNull(),
+	windowStartedAt: timestamp("window_started_at").notNull(),
+	windowMs: integer("window_ms").notNull(),
 })
 
 export * from "./auth.schema"

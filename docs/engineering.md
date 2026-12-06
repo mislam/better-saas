@@ -16,24 +16,25 @@ What this repo is: [`README.md`](../README.md). Setup, commands, hooks, and CI l
 
 ## Layout
 
-| Path                    | Role                                                                                                   |
-| ----------------------- | ------------------------------------------------------------------------------------------------------ |
-| `src/routes/`           | SvelteKit routes. `(marketing)`, `(auth)`, `(app)` groups. `admin/` is `/admin`. Samples in `demo/ui/` |
-| `src/lib/index.ts`      | `#lib` entry. Feature modules live in the folders below, not beside this file                          |
-| `src/lib/auth/`         | Client auth helpers: email check, password rules, display name, webmail links                          |
-| `src/lib/marketing/`    | Marketing helpers, including account links                                                             |
-| `src/lib/components/`   | Layout, theme, and UI. `cn` is [`components/ui/utils.ts`](../src/lib/components/ui/utils.ts)           |
-| `src/routes/layout.css` | Tailwind, Stone theme tokens, Inter                                                                    |
-| `src/lib/server/auth/`  | Better Auth instance, access checks, and credential helpers. Client code does not import this          |
-| `src/lib/server/email/` | `sendEmail`, templates, and Resend vs SMTP choice                                                      |
-| `src/lib/server/db/`    | Drizzle client, Neon websocket config, app schema and generated auth schema                            |
-| `src/hooks.server.ts`   | Loads the session and sets `event.locals.user` / `event.locals.session`                                |
-| `src/app.d.ts`          | `App.Locals` for that user and session                                                                 |
-| `src/env.ts`            | Private env (`DATABASE_URL`, `APP_URL`, `BETTER_AUTH_SECRET`, `EMAIL_FROM`, Resend, SMTP)              |
-| `compose.yaml`          | Postgres 18, the Neon proxy (`4444`), and Mailpit (`1025` SMTP, `8025` UI)                             |
-| `drizzle.config.ts`     | Drizzle Kit. Connects with TCP using `DATABASE_URL`                                                    |
-| `vite.config.ts`        | Tailwind, SvelteKit, Vercel adapter, Vitest (browser + node)                                           |
-| `docker/neon-proxy/`    | Local Neon proxy image                                                                                 |
+| Path                         | Role                                                                                                   |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `src/routes/`                | SvelteKit routes. `(marketing)`, `(auth)`, `(app)` groups. `admin/` is `/admin`. Samples in `demo/ui/` |
+| `src/lib/index.ts`           | `#lib` entry. Feature modules live in the folders below, not beside this file                          |
+| `src/lib/auth/`              | Client auth helpers: email check, password rules, display name, webmail links                          |
+| `src/lib/marketing/`         | Marketing helpers, including account links                                                             |
+| `src/lib/components/`        | Layout, theme, and UI. `cn` is [`components/ui/utils.ts`](../src/lib/components/ui/utils.ts)           |
+| `src/routes/layout.css`      | Tailwind, Stone theme tokens, Inter                                                                    |
+| `src/lib/server/auth/`       | Better Auth instance, access checks, and credential helpers. Client code does not import this          |
+| `src/lib/server/email/`      | `sendEmail`, templates, and Resend vs SMTP choice                                                      |
+| `src/lib/server/rate-limit/` | Shared fixed-window consume. Callers pass keys and windows. Counters live in `rate_limit`              |
+| `src/lib/server/db/`         | Drizzle client, Neon websocket config, app schema and generated auth schema                            |
+| `src/hooks.server.ts`        | Loads the session and sets `event.locals.user` / `event.locals.session`                                |
+| `src/app.d.ts`               | `App.Locals` for that user and session                                                                 |
+| `src/env.ts`                 | Private env (`DATABASE_URL`, `APP_URL`, `BETTER_AUTH_SECRET`, `EMAIL_FROM`, Resend, SMTP)              |
+| `compose.yaml`               | Postgres 18, the Neon proxy (`4444`), and Mailpit (`1025` SMTP, `8025` UI)                             |
+| `drizzle.config.ts`          | Drizzle Kit. Connects with TCP using `DATABASE_URL`                                                    |
+| `vite.config.ts`             | Tailwind, SvelteKit, Vercel adapter, Vitest (browser + node)                                           |
+| `docker/neon-proxy/`         | Local Neon proxy image                                                                                 |
 
 File names: [`.cursor/rules/conventions.mdc`](../.cursor/rules/conventions.mdc) ([Paths and file names](../.cursor/rules/conventions.mdc#paths-and-file-names)).
 
@@ -60,7 +61,13 @@ Better Auth is configured in [`src/lib/server/auth/index.ts`](../src/lib/server/
 
 Email and password sign-in requires a verified address (`emailAndPassword.requireEmailVerification`). That gate does not apply to social sign-in; each OAuth provider can opt in to its own `requireEmailVerification` later. Sign-up, an unverified credential sign-in, and password reset call [`sendEmail`](../src/lib/server/email/send-email.ts) without awaiting it. That function passes the send to `waitUntil` from `@vercel/functions` so the Vercel function stays alive until delivery finishes. A repeat sign-up for an existing address does not. `RESEND_API_KEY` selects Resend; otherwise `SMTP_HOST` selects SMTP (Mailpit on `localhost:1025` locally). Local inbox: [README.md — Email](../README.md#email).
 
-Sign-in is `/login`, sign-up is `/signup`, and password reset is `/forgot-password` then `/reset-password`. Verification lands on `/verified`. Both credential pages share one email-first form: email and Continue, then password. Continue only validates the email format on the client; sign-in does not reveal whether an address is registered (failed credential sign-in uses a generic message). Sign-up does not probe on Continue. If sign-up is submitted for an address that already has an account, the server tries sign-in with the same password (success sends the user to the app; unverified + correct password follows the same verify-first path as log in; wrong password returns the same check-inbox success shape without sending mail). Duplicate sign-up does not notify the account owner. Resend on check-inbox only sends a verification email when the address belongs to an unverified account; otherwise it no-ops with the same success response. Sign-up does not ask for a display name; the server sets `user.name` from the email local part until mandatory onboarding collects it (same path after email verification or future social sign-in). Social providers and onboarding are not wired yet; leave room above the email step for OAuth buttons and an OR divider. Email fields use the same Zod `z.email()` check Better Auth runs on sign-in and sign-up, including on Continue before the password step. Password length matches Better Auth via `emailAndPassword.minPasswordLength` and `AUTH_MIN_PASSWORD_LENGTH` in [`src/lib/auth/password.ts`](../src/lib/auth/password.ts). Sign-up and reset also require upper and lowercase letters and a number; Better Auth only enforces length unless you add a plugin. The checklist shows every rule and marks the ones that pass. [`src/lib/server/auth/access.ts`](../src/lib/server/auth/access.ts) sends a signed-in visitor to `/dashboard`, or to `/admin` when `user.role` is `admin`. Routes in `(app)` require a session. `/admin` returns 404 for anyone else. New accounts get `user`. Sign-up cannot set `role`. Set `user.role` to `admin` in the database after that account exists.
+Sign-in is `/login`, sign-up is `/signup`, and password reset is `/forgot-password` then `/reset-password`. Verification lands on `/verified`. Both credential pages share one email-first form: email and Continue, then password. Continue only validates the email format on the client; sign-in does not reveal whether an address is registered (failed credential sign-in uses a generic message). Sign-up does not probe on Continue. If sign-up is submitted for an address that already has an account, the server tries sign-in with the same password (success sends the user to the app; unverified + correct password follows the same verify-first path as log in; wrong password returns the same check-inbox success shape without sending mail). Duplicate sign-up does not notify the account owner. Resend on check-inbox only sends a verification email when the address belongs to an unverified account; otherwise it no-ops with the same success response. Sign-up does not ask for a display name; the server sets `user.name` from the email local part until mandatory onboarding collects it (same path after email verification or future social sign-in). Social providers and onboarding are not wired yet; leave room above the email step for OAuth buttons and an OR divider. Email fields use the same Zod `z.email()` check Better Auth runs on sign-in and sign-up, including on Continue before the password step. Password length matches Better Auth via `emailAndPassword.minPasswordLength` and `AUTH_MIN_PASSWORD_LENGTH` in [`src/lib/auth/password.ts`](../src/lib/auth/password.ts). Sign-up and reset also require upper and lowercase letters and a number; Better Auth only enforces length unless you add a plugin. The checklist shows every rule and marks the ones that pass. [`src/lib/server/auth/access.ts`](../src/lib/server/auth/access.ts) sends a signed-in visitor to `/dashboard`, or to `/admin` when `user.role` is `admin`. Routes in `(app)` require a session. `/admin` returns 404 for anyone else. New accounts get `user`. Sign-up cannot set `role`. Set `user.role` to `admin` in the database after that account exists. Sign-up, sign-in, verification resend, and password-reset requests are limited per normalized email and per client ([Rate limits](#rate-limits)). A limited response does not reveal whether the address exists.
+
+## Rate limits
+
+One consume implementation lives in [`src/lib/server/rate-limit/consume.ts`](../src/lib/server/rate-limit/consume.ts). A caller names its keys and passes a window and max per key. Counters are rows in `rate_limit`. A request is allowed only when no key it consumes is already at its max. A new limit is a new caller with its own keys and windows. It does not add another table, another consume function, or app-wide IP middleware.
+
+Auth is the only caller. [`src/lib/server/auth/rate-limit.ts`](../src/lib/server/auth/rate-limit.ts) holds the windows for sign-up, sign-in, verification resend, and password reset.
 
 ## Tests
 
