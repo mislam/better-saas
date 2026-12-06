@@ -67,4 +67,13 @@ export const variables = defineEnvVars({
 			return port
 		},
 	},
+	GOOGLE_CLIENT_ID: {
+		description:
+			"Google OAuth client ID for Sign in with Google. Set together with GOOGLE_CLIENT_SECRET; leave both empty to hide Google sign-in.",
+		schema: (value) => value || undefined,
+	},
+	GOOGLE_CLIENT_SECRET: {
+		description: "Google OAuth client secret. Pair with GOOGLE_CLIENT_ID.",
+		schema: (value) => value || undefined,
+	},
 })

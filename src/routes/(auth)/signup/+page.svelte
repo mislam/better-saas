@@ -1,6 +1,7 @@
 <script lang="ts">
 	import AuthCheckInbox from "#lib/components/layout/auth-check-inbox.svelte"
 	import AuthCredentialForm from "#lib/components/layout/auth-credential-form.svelte"
+	import AuthOAuthButtons from "#lib/components/layout/auth-oauth-buttons.svelte"
 	import AuthShell from "#lib/components/layout/auth-shell.svelte"
 	import Text from "#lib/components/text.svelte"
 	import { resolve } from "$app/paths"
@@ -28,6 +29,11 @@
 {:else}
 	<AuthShell title="Create your account">
 		<AuthCredentialForm mode="signup" {form} initialEmail={data.initialEmail}>
+			{#snippet oauth()}
+				{#if data.signIn.google}
+					<AuthOAuthButtons google />
+				{/if}
+			{/snippet}
 			{#snippet footer()}
 				<Text variant="small" class="text-center">
 					Already have an account?

@@ -7,8 +7,17 @@ import { authUserRoleField } from "#lib/server/auth/user-role.ts"
 import { db } from "#lib/server/db/index.ts"
 import { sendEmail } from "#lib/server/email/send-email.ts"
 import { resetPasswordEmail, verificationEmail } from "#lib/server/email/templates.ts"
-import { APP_URL, BETTER_AUTH_SECRET } from "$app/env/private"
+import {
+	APP_URL,
+	BETTER_AUTH_SECRET,
+	GOOGLE_CLIENT_ID,
+	GOOGLE_CLIENT_SECRET,
+} from "$app/env/private"
 import { getRequestEvent } from "$app/server"
+
+import { googleSocialProviderConfig } from "./google-provider.ts"
+
+const googleProvider = googleSocialProviderConfig(GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET)
 
 export const auth = betterAuth({
 	baseURL: APP_URL,
@@ -29,6 +38,13 @@ export const auth = betterAuth({
 			role: authUserRoleField,
 		},
 	},
+	...(googleProvider
+		? {
+				socialProviders: {
+					google: googleProvider,
+				},
+			}
+		: {}),
 	emailAndPassword: {
 		enabled: true,
 		minPasswordLength: AUTH_MIN_PASSWORD_LENGTH,

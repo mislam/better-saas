@@ -1,6 +1,8 @@
 <script lang="ts">
+	import ArrowRightIcon from "@lucide/svelte/icons/arrow-right"
 	import MenuIcon from "@lucide/svelte/icons/menu"
 
+	import GoogleIcon from "#lib/components/icons/google-icon.svelte"
 	import SiteContainer from "#lib/components/layout/site-container.svelte"
 	import Text from "#lib/components/text.svelte"
 	import {
@@ -8,7 +10,7 @@
 		resetAppearance,
 		setAppearance,
 	} from "#lib/components/theme/state.svelte.ts"
-	import { Button } from "#lib/components/ui/button/index.js"
+	import { Button, ButtonIcon } from "#lib/components/ui/button/index.js"
 	import * as Card from "#lib/components/ui/card/index.js"
 	import { Input } from "#lib/components/ui/input/index.js"
 	import { Label } from "#lib/components/ui/label/index.js"
@@ -63,6 +65,18 @@
 				<Button pill size="lg">Primary pill</Button>
 				<Button variant="outline" size="icon" aria-label="Icon">
 					<MenuIcon />
+				</Button>
+				<Button variant="outline">
+					<ButtonIcon position="start">
+						<GoogleIcon />
+					</ButtonIcon>
+					Icon start
+				</Button>
+				<Button variant="outline">
+					Next
+					<ButtonIcon position="end">
+						<ArrowRightIcon />
+					</ButtonIcon>
 				</Button>
 			</div>
 		</section>

@@ -53,6 +53,14 @@ The login brand column is hidden below `lg` and shown as the second half of a tw
 
 Nav actions stay at 36px, including the primary one. A standalone marketing action uses `size="lg"`. Auth forms use `size="lg"` with the default corner radius (`rounded-lg`), same as inputs—not `pill`. A field beside a 36px button stays at 36px.
 
+### Icons in buttons
+
+**UI icons:** [`@lucide/svelte`](https://lucide.dev/) (see [`components.json`](../components.json)). Import per icon, e.g. `import MenuIcon from "@lucide/svelte/icons/menu"`. Use alone inside `size="icon"` buttons, or beside label text.
+
+**Left / right beside label:** wrap the icon in [`ButtonIcon`](../src/lib/components/ui/button/button-icon.svelte) with `position="start"` or `position="end"`. That sets `data-icon` so button padding matches [shadcn-svelte](https://www.shadcn-svelte.com/docs/components/button#with-icon). You can also put `data-icon="inline-start"` or `data-icon="inline-end"` on the SVG directly.
+
+**Brand / social logos:** Lucide does not ship trademark logos. Add small SVG components under [`src/lib/components/icons/`](../src/lib/components/icons/) (e.g. [`google-icon.svelte`](../src/lib/components/icons/google-icon.svelte)). Keep official brand colors on those assets; UI chrome stays on theme tokens.
+
 ## Shells
 
 | Component                 | Role                                                                                       |
