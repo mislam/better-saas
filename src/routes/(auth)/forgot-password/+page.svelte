@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { authEmailIssue } from "#lib/auth-email.ts"
+	import { authEmailIssue } from "#lib/auth/email.ts"
 	import AuthShell from "#lib/components/layout/auth-shell.svelte"
 	import Text from "#lib/components/text.svelte"
 	import { Button } from "#lib/components/ui/button/index.js"

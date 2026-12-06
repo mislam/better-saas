@@ -1,12 +1,12 @@
 <script lang="ts">
 	import type { Snippet } from "svelte"
 
-	import { authEmailIssue } from "#lib/auth-email.ts"
+	import { authEmailIssue } from "#lib/auth/email.ts"
+	import { isPasswordRuleFormMessage, unmetPasswordRules } from "#lib/auth/password.ts"
 	import AuthEmailField from "#lib/components/layout/auth-email-field.svelte"
 	import PasswordField from "#lib/components/layout/password-field.svelte"
 	import Text from "#lib/components/text.svelte"
 	import { Button } from "#lib/components/ui/button/index.js"
-	import { isPasswordRuleFormMessage, unmetPasswordRules } from "#lib/password.ts"
 	import { enhance } from "$app/forms"
 	import { resolve } from "$app/paths"
 

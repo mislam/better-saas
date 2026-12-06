@@ -1,11 +1,11 @@
 import { fail, redirect } from "@sveltejs/kit"
 import { APIError } from "better-auth/api"
 
-import { homePath } from "#lib/server/access.ts"
-import { auth } from "#lib/server/auth.ts"
-import { verifyEmailBeforeSignInMessage } from "#lib/server/auth-messages.ts"
-import { parseAuthEmail } from "#lib/server/parse-auth-email.ts"
-import { signInErrorMessage } from "#lib/server/sign-in-error-message.ts"
+import { homePath } from "#lib/server/auth/access.ts"
+import { auth } from "#lib/server/auth/index.ts"
+import { verifyEmailBeforeSignInMessage } from "#lib/server/auth/messages.ts"
+import { parseAuthEmail } from "#lib/server/auth/parse-email.ts"
+import { signInErrorMessage } from "#lib/server/auth/sign-in-error-message.ts"
 
 import type { Actions } from "./$types"
 

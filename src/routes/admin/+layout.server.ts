@@ -1,4 +1,4 @@
-import { requireAdmin } from "#lib/server/access.ts"
+import { requireAdmin } from "#lib/server/auth/access.ts"
 
 import type { LayoutServerLoad } from "./$types"
 

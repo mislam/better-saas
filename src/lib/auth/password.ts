@@ -1,4 +1,4 @@
-/** Keep in sync with `emailAndPassword.minPasswordLength` in `src/lib/server/auth.ts`. */
+/** Keep in sync with `emailAndPassword.minPasswordLength` in `src/lib/server/auth/index.ts`. */
 export const AUTH_MIN_PASSWORD_LENGTH = 8
 
 const rules = [

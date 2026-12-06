@@ -33,7 +33,7 @@ bun db:push
 
 ## Auth
 
-Email and password: `/login` and `/signup`. Sign-up does not create a session — open the verification link, then sign in. Password reset starts at `/forgot-password`. Customers land on `/dashboard`. A platform admin is a user whose `role` is `admin` in the database, and lands on `/admin`. Social providers are configured separately in [`src/lib/server/auth.ts`](src/lib/server/auth.ts). Details: [`docs/engineering.md` — Auth](docs/engineering.md#auth).
+Email and password: `/login` and `/signup`. Sign-up does not create a session — open the verification link, then sign in. Password reset starts at `/forgot-password`. Customers land on `/dashboard`. A platform admin is a user whose `role` is `admin` in the database, and lands on `/admin`. Social providers are configured separately in [`src/lib/server/auth/index.ts`](src/lib/server/auth/index.ts). Details: [`docs/engineering.md` — Auth](docs/engineering.md#auth).
 
 ## Email
 
@@ -56,7 +56,7 @@ bun db:push       # apply schema
 bun db:generate   # generate migrations
 bun db:migrate    # run migrations
 bun db:studio     # Drizzle Studio (uses devDependency `pg`, not the proxy)
-bun auth:schema   # after changing `src/lib/server/auth.ts`; then `db:push` again
+bun auth:schema   # after changing `src/lib/server/auth/index.ts`; then `db:push` again
 ```
 
 ## Commands

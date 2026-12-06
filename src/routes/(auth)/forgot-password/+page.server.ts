@@ -1,8 +1,8 @@
 import { fail } from "@sveltejs/kit"
 import { APIError } from "better-auth/api"
 
-import { auth } from "#lib/server/auth.ts"
-import { parseAuthEmail } from "#lib/server/parse-auth-email.ts"
+import { auth } from "#lib/server/auth/index.ts"
+import { parseAuthEmail } from "#lib/server/auth/parse-email.ts"
 
 import type { Actions } from "./$types"
 

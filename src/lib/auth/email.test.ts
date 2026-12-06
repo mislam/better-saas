@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { authEmailIssue, isValidAuthEmail } from "./auth-email.ts"
+import { authEmailIssue, isValidAuthEmail } from "./email.ts"
 
 describe("authEmailIssue", () => {
 	it("rejects addresses without a valid domain", () => {

@@ -1,7 +1,7 @@
 <script lang="ts">
+	import { webmailInbox } from "#lib/auth/webmail-url.ts"
 	import Text from "#lib/components/text.svelte"
 	import { Button } from "#lib/components/ui/button/index.js"
-	import { webmailInbox } from "#lib/webmail-url.ts"
 	import { enhance } from "$app/forms"
 	import { resolve } from "$app/paths"
 

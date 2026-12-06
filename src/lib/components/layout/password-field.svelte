@@ -5,9 +5,9 @@
 	import EyeOffIcon from "@lucide/svelte/icons/eye-off"
 	import type { Snippet } from "svelte"
 
+	import { passwordRuleStatuses } from "#lib/auth/password.ts"
 	import { Input } from "#lib/components/ui/input/index.js"
 	import { Label } from "#lib/components/ui/label/index.js"
-	import { passwordRuleStatuses } from "#lib/password.ts"
 
 	let {
 		id,

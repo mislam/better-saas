@@ -1,6 +1,6 @@
 import { redirect } from "@sveltejs/kit"
 
-import { homePath } from "#lib/server/access.ts"
+import { homePath } from "#lib/server/auth/access.ts"
 
 import type { LayoutServerLoad } from "./$types"
 

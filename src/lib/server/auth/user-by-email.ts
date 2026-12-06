@@ -1,8 +1,8 @@
 import { eq } from "drizzle-orm"
 
+import { normalizeAuthEmail } from "#lib/server/auth/normalize-email.ts"
 import { db } from "#lib/server/db/index.ts"
 import { user } from "#lib/server/db/schema.ts"
-import { normalizeAuthEmail } from "#lib/server/normalize-auth-email.ts"
 
 export type AuthUserByEmail = {
 	id: string

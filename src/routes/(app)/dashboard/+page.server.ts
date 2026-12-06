@@ -1,6 +1,6 @@
 import { redirect } from "@sveltejs/kit"
 
-import { auth } from "#lib/server/auth.ts"
+import { auth } from "#lib/server/auth/index.ts"
 
 import type { Actions } from "./$types"
 

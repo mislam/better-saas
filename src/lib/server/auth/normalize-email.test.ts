@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { normalizeAuthEmail } from "./normalize-auth-email.ts"
+import { normalizeAuthEmail } from "./normalize-email.ts"
 
 describe("normalizeAuthEmail", () => {
 	it("trims and lowercases the address", () => {

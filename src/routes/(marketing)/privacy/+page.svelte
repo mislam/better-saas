@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { accountHref } from "#lib/account-href.ts"
 	import MarketingFooter from "#lib/components/layout/marketing-footer.svelte"
 	import MarketingHeader from "#lib/components/layout/marketing-header.svelte"
 	import MarketingShell from "#lib/components/layout/marketing-shell.svelte"
 	import PageSection from "#lib/components/layout/page-section.svelte"
 	import Text from "#lib/components/text.svelte"
+	import { accountHref } from "#lib/marketing/account-href.ts"
 	import { resolve } from "$app/paths"
 
 	import type { PageData } from "./$types"

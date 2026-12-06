@@ -3,7 +3,7 @@ import { APIError } from "better-auth/api"
 import { parseUserInput } from "better-auth/db"
 import { describe, expect, it } from "vitest"
 
-import { authUserRoleField } from "./auth-user-role.ts"
+import { authUserRoleField } from "./user-role.ts"
 
 const authOptions = {
 	user: { additionalFields: { role: authUserRoleField } },

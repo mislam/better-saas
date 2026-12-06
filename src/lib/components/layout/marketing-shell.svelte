@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte"
 
-	import { cn } from "#lib/utils.js"
+	import { cn } from "#lib/components/ui/utils.js"
 
 	type Variant = "default" | "muted" | "brand"
 

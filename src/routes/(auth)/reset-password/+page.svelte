@@ -1,9 +1,9 @@
 <script lang="ts">
+	import { isPasswordRuleFormMessage, unmetPasswordRules } from "#lib/auth/password.ts"
 	import AuthShell from "#lib/components/layout/auth-shell.svelte"
 	import PasswordField from "#lib/components/layout/password-field.svelte"
 	import Text from "#lib/components/text.svelte"
 	import { Button } from "#lib/components/ui/button/index.js"
-	import { isPasswordRuleFormMessage, unmetPasswordRules } from "#lib/password.ts"
 	import { enhance } from "$app/forms"
 	import { resolve } from "$app/paths"
 

@@ -2,7 +2,7 @@
 	import type { Snippet } from "svelte"
 	import type { HTMLAttributes } from "svelte/elements"
 
-	import { cn } from "#lib/utils.js"
+	import { cn } from "#lib/components/ui/utils.js"
 
 	type Variant = "display" | "heading" | "lead" | "body" | "small" | "footnote" | "eyebrow"
 

@@ -1,8 +1,8 @@
 import { fail } from "@sveltejs/kit"
 import { APIError } from "better-auth/api"
 
-import { passwordRuleMessage } from "#lib/password.ts"
-import { auth } from "#lib/server/auth.ts"
+import { passwordRuleMessage } from "#lib/auth/password.ts"
+import { auth } from "#lib/server/auth/index.ts"
 
 import type { Actions, PageServerLoad } from "./$types"
 

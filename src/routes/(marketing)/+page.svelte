@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { accountHref } from "#lib/account-href.ts"
 	import MarketingFooter from "#lib/components/layout/marketing-footer.svelte"
 	import MarketingHeader from "#lib/components/layout/marketing-header.svelte"
 	import MarketingShell from "#lib/components/layout/marketing-shell.svelte"
@@ -8,6 +7,7 @@
 	import { Button } from "#lib/components/ui/button/index.js"
 	import * as Card from "#lib/components/ui/card/index.js"
 	import { Input } from "#lib/components/ui/input/index.js"
+	import { accountHref } from "#lib/marketing/account-href.ts"
 	import { resolve } from "$app/paths"
 
 	import type { PageData } from "./$types"

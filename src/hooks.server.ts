@@ -1,7 +1,7 @@
 import type { Handle } from "@sveltejs/kit/hooks"
 import { svelteKitHandler } from "better-auth/svelte-kit"
 
-import { auth } from "#lib/server/auth.ts"
+import { auth } from "#lib/server/auth/index.ts"
 import { building } from "$app/env"
 
 const handleBetterAuth: Handle = async ({ event, resolve }) => {
