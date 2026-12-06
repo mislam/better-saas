@@ -16,4 +16,6 @@ _(none)_
 
 ## Later
 
-_(none)_
+### M3 — Credential rate limits
+
+- Limit sign-up, sign-in, verification resend, and password reset by address and client

@@ -50,6 +50,7 @@
 			<Text variant="lead">Lead stays 18px at every width.</Text>
 			<Text variant="body">Body stays 16px for forms, navigation, and the app.</Text>
 			<Text variant="small">Small text is 14px.</Text>
+			<Text variant="footnote">Footnote is 11px for legal lines and fine print.</Text>
 			<Text variant="eyebrow">Eyebrow</Text>
 		</section>
 

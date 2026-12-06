@@ -35,13 +35,3 @@ export function resetPasswordEmail(url: string): EmailMessage {
 		url,
 	)
 }
-
-export function existingAccountEmail(): EmailMessage {
-	const text =
-		"Someone tried to create an account with this email. If that was you, sign in instead. If not, you can ignore this email."
-	return {
-		subject: "Sign-up attempt",
-		text: `${text}\n`,
-		html: `<p>${text}</p>`,
-	}
-}

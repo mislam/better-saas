@@ -22,11 +22,12 @@ Do not use `bg-white`, `bg-stone-*`, `text-gray-*`, or `dark:` in routes or feat
 
 Tailwind defaults, mobile first: `sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536.
 
-| Token             | Value | Use                                                                                                         |
-| ----------------- | ----- | ----------------------------------------------------------------------------------------------------------- |
-| `--width-content` | 80rem | [`site-container.svelte`](../src/lib/components/layout/site-container.svelte) via `max-w-(--width-content)` |
-| `--width-reading` | 42rem | Display and lead measure                                                                                    |
-| `--width-auth`    | 28rem | Login form column                                                                                           |
+| Token               | Value | Use                                                                                                         |
+| ------------------- | ----- | ----------------------------------------------------------------------------------------------------------- |
+| `--width-content`   | 80rem | [`site-container.svelte`](../src/lib/components/layout/site-container.svelte) via `max-w-(--width-content)` |
+| `--width-reading`   | 42rem | Display and lead measure                                                                                    |
+| `--width-auth`      | 25rem | Auth form column (single-column layout)                                                                     |
+| `--width-auth-form` | 23rem | Auth form column from `lg`, inside the split layout                                                         |
 
 Page gutters are `px-4 sm:px-6 lg:px-8` on the site container. Section padding is `py-16 md:py-20 lg:py-24`. The hero uses `pt-8 pb-16 md:pt-12 md:pb-20`.
 
@@ -36,20 +37,21 @@ The login brand column is hidden below `lg` and shown as the second half of a tw
 
 [`text.svelte`](../src/lib/components/text.svelte) is the only place these sizes live. Inter is self-hosted from `@fontsource-variable/inter`.
 
-| Variant   | Size                                 | Use                                               |
-| --------- | ------------------------------------ | ------------------------------------------------- |
-| `display` | 36px, 48px from `md`, 60px from `lg` | Largest title                                     |
-| `heading` | 30px, 36px from `md`                 | Section title                                     |
-| `lead`    | 18px                                 | Opening paragraph. Does not grow on large screens |
-| `body`    | 16px                                 | Forms, navigation, app copy                       |
-| `small`   | 14px                                 | Supporting text                                   |
-| `eyebrow` | 12px                                 | Small label above a title or group                |
+| Variant    | Size                                 | Use                                               |
+| ---------- | ------------------------------------ | ------------------------------------------------- |
+| `display`  | 36px, 48px from `md`, 60px from `lg` | Largest title                                     |
+| `heading`  | 30px, 36px from `md`                 | Section title                                     |
+| `lead`     | 18px                                 | Opening paragraph. Does not grow on large screens |
+| `body`     | 16px                                 | Forms, navigation, app copy                       |
+| `small`    | 14px                                 | Supporting text                                   |
+| `footnote` | 11px                                 | Legal lines, fine print                           |
+| `eyebrow`  | 12px                                 | Small label above a title or group                |
 
 ## Buttons
 
 [`button.svelte`](../src/lib/components/ui/button/button.svelte): default and icon buttons are 36px. `size="lg"` is 44px. Inputs match: 36px, or 44px with `size="lg"`. `pill` sets a full radius inside the component. Call sites do not add `rounded-full`.
 
-Nav actions stay at 36px, including the primary one. A standalone marketing action and every control in an auth form use `size="lg"`. A field beside a 36px button stays at 36px.
+Nav actions stay at 36px, including the primary one. A standalone marketing action uses `size="lg"`. Auth forms use `size="lg"` with the default corner radius (`rounded-lg`), same as inputs—not `pill`. A field beside a 36px button stays at 36px.
 
 ## Shells
 

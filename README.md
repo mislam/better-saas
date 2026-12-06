@@ -33,7 +33,7 @@ bun db:push
 
 ## Auth
 
-Better Auth demo (email and password): `/demo/better-auth`. Sign-up does not create a session — open the verification link, then sign in. Password reset follows the same pattern (request a link, then set a new password on the reset page). Social providers are configured separately in [`src/lib/server/auth.ts`](src/lib/server/auth.ts). Details: [`docs/engineering.md` — Auth](docs/engineering.md#auth).
+Email and password: `/login` and `/signup`. Sign-up does not create a session — open the verification link, then sign in. Password reset starts at `/forgot-password`. Customers land on `/dashboard`. A platform admin is a user whose `role` is `admin` in the database, and lands on `/admin`. Social providers are configured separately in [`src/lib/server/auth.ts`](src/lib/server/auth.ts). Details: [`docs/engineering.md` — Auth](docs/engineering.md#auth).
 
 ## Email
 

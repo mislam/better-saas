@@ -1,0 +1,11 @@
+import { redirect } from "@sveltejs/kit"
+
+import { homePath } from "#lib/server/access.ts"
+
+import type { LayoutServerLoad } from "./$types"
+
+export const load: LayoutServerLoad = (event) => {
+	const user = event.locals.user
+	if (user) redirect(302, homePath(user))
+	return {}
+}

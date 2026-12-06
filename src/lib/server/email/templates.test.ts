@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { existingAccountEmail, resetPasswordEmail, verificationEmail } from "./templates.ts"
+import { resetPasswordEmail, verificationEmail } from "./templates.ts"
 
 const url = `https://app.example/verify?token=a&b=1`
 
@@ -18,12 +18,5 @@ describe("email templates", () => {
 		expect(message.subject).toBe("Reset your password")
 		expect(message.text).toContain("https://app.example/reset")
 		expect(message.html).toContain('href="https://app.example/reset"')
-	})
-
-	it("warns the existing account without a link", () => {
-		const message = existingAccountEmail()
-		expect(message.subject).toBe("Sign-up attempt")
-		expect(message.text).toContain("sign in instead")
-		expect(message.html).not.toContain("href=")
 	})
 })

@@ -42,7 +42,8 @@
 	--surface-brand: oklch(0.94 0.025 85);
 	--width-content: 80rem;
 	--width-reading: 42rem;
-	--width-auth: 28rem;
+	--width-auth: 25rem;
+	--width-auth-form: 23rem;
 }
 
 .dark {
@@ -130,5 +131,11 @@
 	}
 	body {
 		@apply min-h-dvh bg-background font-sans text-foreground antialiased;
+	}
+	button {
+		@apply cursor-pointer outline-none disabled:cursor-not-allowed;
+	}
+	a:not([data-slot="button"]) {
+		@apply outline-none focus-visible:underline focus-visible:underline-offset-4;
 	}
 }

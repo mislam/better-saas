@@ -1,10 +1,7 @@
 <script lang="ts">
 	import { resolve } from "$app/paths"
 
-	const demos = [
-		{ name: "better-auth", href: resolve("/demo/better-auth") },
-		{ name: "ui", href: resolve("/demo/ui") },
-	]
+	const demos = [{ name: "ui", href: resolve("/demo/ui") }]
 </script>
 
 <!--
@@ -23,7 +20,7 @@
 		{/each}
 	</ul>
 
-	<a class="home" href={resolve("/")}>home</a>
+	<a class="home" href={resolve("/(marketing)")}>home</a>
 </div>
 
 <style>

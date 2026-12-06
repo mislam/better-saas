@@ -2,6 +2,7 @@
 	import type { Snippet } from "svelte"
 
 	import Text from "#lib/components/text.svelte"
+	import { resolve } from "$app/paths"
 
 	let {
 		title,
@@ -10,27 +11,37 @@
 		children,
 	}: {
 		title: string
-		description: string
+		description?: string
 		brand?: Snippet
 		children: Snippet
 	} = $props()
 </script>
 
 <div class="min-h-dvh bg-background lg:grid lg:grid-cols-2">
-	<div class="flex items-center px-4 py-12 sm:px-6 lg:px-8">
-		<div class="mx-auto flex w-full max-w-(--width-auth) flex-col gap-6">
+	<div class="flex w-full items-center justify-center px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+		<div class="flex w-full max-w-(--width-auth) flex-col gap-6 lg:max-w-(--width-auth-form)">
 			<div class="flex flex-col gap-2">
+				<a href={resolve("/(marketing)")} class="text-sm font-semibold tracking-tight">
+					Better SaaS
+				</a>
 				<Text variant="heading">{title}</Text>
-				<Text variant="lead">{description}</Text>
+				{#if description}
+					<Text variant="lead">{description}</Text>
+				{/if}
 			</div>
 			{@render children()}
 		</div>
 	</div>
 	<div class="hidden items-center justify-center bg-surface-brand p-12 lg:flex">
-		{#if brand}
-			<div class="max-w-(--width-reading)">
+		<div class="max-w-(--width-reading)">
+			{#if brand}
 				{@render brand()}
-			</div>
-		{/if}
+			{:else}
+				<Text variant="heading">Your work, in one place</Text>
+				<Text variant="lead" class="mt-3">
+					One account for the product. This panel follows light and dark.
+				</Text>
+			{/if}
+		</div>
 	</div>
 </div>

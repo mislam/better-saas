@@ -25,7 +25,7 @@
 	]
 
 	const logos = ["Northwind", "Acme", "Lumen", "Harbor"]
-	const login = { label: "Log in", href: resolve("/demo/ui/login") }
+	const login = { label: "Log in", href: resolve("/(auth)/login") }
 </script>
 
 <MarketingShell>
@@ -48,7 +48,7 @@
 			<Text variant="lead">
 				A marketing page and a login page that share one layout system, from phone width up.
 			</Text>
-			<form class="flex w-full flex-col gap-3 sm:flex-row" action={resolve("/demo/ui/login")}>
+			<form class="flex w-full flex-col gap-3 sm:flex-row" action={resolve("/(auth)/login")}>
 				<Input name="idea" placeholder="Describe what you want to ship" class="bg-background" />
 				<Button type="submit" pill>Get started</Button>
 			</form>
@@ -94,7 +94,7 @@
 		<div class="mx-auto flex max-w-(--width-reading) flex-col items-center gap-4 text-center">
 			<Text variant="heading">Ready when you are</Text>
 			<Text variant="lead">Open the sample login to see the split layout at large widths.</Text>
-			<Button href={resolve("/demo/ui/login")} pill size="lg">Log in</Button>
+			<Button href={resolve("/(auth)/login")} pill size="lg">Log in</Button>
 		</div>
 	</PageSection>
 

@@ -4,7 +4,7 @@
 
 	import { cn } from "#lib/utils.js"
 
-	type Variant = "display" | "heading" | "lead" | "body" | "small" | "eyebrow"
+	type Variant = "display" | "heading" | "lead" | "body" | "small" | "footnote" | "eyebrow"
 
 	let {
 		variant = "body",
@@ -22,6 +22,7 @@
 		lead: "text-lg leading-relaxed text-muted-foreground",
 		body: "text-base leading-normal",
 		small: "text-sm text-muted-foreground",
+		footnote: "text-[0.6875rem] leading-snug text-muted-foreground",
 		eyebrow: "text-xs font-medium tracking-wide text-muted-foreground uppercase",
 	}
 

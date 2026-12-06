@@ -10,7 +10,7 @@
 
 	let { children }: LayoutProps = $props()
 
-	const showDemoLinks = $derived(!page.url.pathname.startsWith("/demo/ui"))
+	const showDemoLinks = $derived(page.url.pathname.startsWith("/demo/"))
 
 	startAppearanceSync()
 </script>

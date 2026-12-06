@@ -1,6 +1,7 @@
 import { fail } from "@sveltejs/kit"
 import { APIError } from "better-auth/api"
 
+import { passwordRuleMessage } from "#lib/password.ts"
 import { auth } from "#lib/server/auth.ts"
 
 import type { Actions, PageServerLoad } from "./$types"
@@ -17,6 +18,8 @@ export const actions: Actions = {
 		const formData = await event.request.formData()
 		const token = formData.get("token")?.toString() ?? ""
 		const newPassword = formData.get("password")?.toString() ?? ""
+		const ruleMessage = passwordRuleMessage(newPassword)
+		if (ruleMessage) return fail(400, { message: ruleMessage })
 
 		try {
 			await auth.api.resetPassword({
