@@ -39,7 +39,7 @@ export const variables = defineEnvVars({
 	},
 	EMAIL_FROM: {
 		description:
-			"From address for outbound mail. In production this must be on a domain verified in Resend.",
+			"Mailbox address for outbound mail. The inbox display name is `appName` in `src/lib/app.ts`. In production the address must be on a domain verified in Resend.",
 		schema: (value) => {
 			if (!value) throw new Error("EMAIL_FROM is not set")
 			return value

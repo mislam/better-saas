@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from "svelte"
 
+	import { appName } from "#lib/app.ts"
 	import Text from "#lib/components/text.svelte"
 	import { resolve } from "$app/paths"
 
@@ -22,7 +23,7 @@
 		<div class="flex w-full max-w-(--width-auth) flex-col gap-6 lg:max-w-(--width-auth-form)">
 			<div class="flex flex-col gap-2">
 				<a href={resolve("/(marketing)")} class="text-sm font-semibold tracking-tight">
-					Better SaaS
+					{appName}
 				</a>
 				<Text variant="heading">{title}</Text>
 				{#if description}

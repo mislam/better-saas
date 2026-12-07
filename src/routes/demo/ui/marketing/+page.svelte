@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { appName } from "#lib/app.ts"
 	import MarketingFooter from "#lib/components/layout/marketing-footer.svelte"
 	import MarketingHeader from "#lib/components/layout/marketing-header.svelte"
 	import MarketingShell from "#lib/components/layout/marketing-shell.svelte"
@@ -31,7 +32,7 @@
 <MarketingShell>
 	{#snippet header()}
 		<MarketingHeader
-			logo={{ label: "Better SaaS", href: resolve("/demo/ui/marketing") }}
+			logo={{ label: appName, href: resolve("/demo/ui/marketing") }}
 			links={[
 				{ label: "Product", href: "#features" },
 				{ label: "Foundations", href: resolve("/demo/ui") },
@@ -100,7 +101,7 @@
 
 	{#snippet footer()}
 		<MarketingFooter
-			brand="Better SaaS"
+			brand={appName}
 			columns={[
 				{
 					title: "Product",

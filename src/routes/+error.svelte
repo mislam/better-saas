@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { appName } from "#lib/app.ts"
 	import PageNotFound from "#lib/components/layout/page-not-found.svelte"
 	import Text from "#lib/components/text.svelte"
 	import { Button } from "#lib/components/ui/button/index.js"
@@ -12,7 +13,7 @@
 </script>
 
 <svelte:head>
-	<title>{title} · Better SaaS</title>
+	<title>{title} · {appName}</title>
 </svelte:head>
 
 {#if isNotFound}

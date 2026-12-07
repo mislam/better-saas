@@ -27,7 +27,7 @@
 				disabled
 				tabindex={-1}
 				size="lg"
-				class="pr-[4.5rem]"
+				class="pr-18"
 			/>
 			<button
 				type="button"

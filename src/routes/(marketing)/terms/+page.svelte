@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { appName } from "#lib/app.ts"
 	import MarketingFooter from "#lib/components/layout/marketing-footer.svelte"
 	import MarketingHeader from "#lib/components/layout/marketing-header.svelte"
 	import MarketingShell from "#lib/components/layout/marketing-shell.svelte"
@@ -18,7 +19,7 @@
 <MarketingShell>
 	{#snippet header()}
 		<MarketingHeader
-			logo={{ label: "Better SaaS", href: resolve("/(marketing)") }}
+			logo={{ label: appName, href: resolve("/(marketing)") }}
 			links={[{ label: "Product", href: resolve("/(marketing)") }]}
 			login={account}
 			primary={start}
@@ -30,15 +31,14 @@
 		<div class="mx-auto flex max-w-(--width-reading) flex-col gap-4">
 			<Text variant="heading">Terms of Service</Text>
 			<Text variant="body">
-				Creating an account means you use Better SaaS for your own work and keep your password to
-				yourself.
+				Creating an account means you use {appName} for your own work and keep your password to yourself.
 			</Text>
 		</div>
 	</PageSection>
 
 	{#snippet footer()}
 		<MarketingFooter
-			brand="Better SaaS"
+			brand={appName}
 			columns={[
 				{
 					title: "Product",

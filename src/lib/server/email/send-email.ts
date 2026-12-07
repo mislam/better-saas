@@ -4,6 +4,7 @@ import { Resend } from "resend"
 
 import { EMAIL_FROM, RESEND_API_KEY, SMTP_HOST, SMTP_PORT } from "$app/env/private"
 
+import { fromHeader } from "./from-header.ts"
 import { selectTransport } from "./transport.ts"
 
 export type SendEmailParams = {
@@ -19,12 +20,13 @@ async function deliver(params: SendEmailParams): Promise<void> {
 	const resendApiKey = RESEND_API_KEY
 	const smtpHost = SMTP_HOST
 	const transport = selectTransport({ resendApiKey, smtpHost })
+	const from = fromHeader(EMAIL_FROM)
 
 	if (transport === "resend") {
 		if (!resendApiKey) throw new Error("RESEND_API_KEY is not set")
 		const resend = new Resend(resendApiKey)
 		const { error } = await resend.emails.send({
-			from: EMAIL_FROM,
+			from,
 			to: params.to,
 			subject: params.subject,
 			html: params.html,
@@ -42,7 +44,7 @@ async function deliver(params: SendEmailParams): Promise<void> {
 		secure: port === 465,
 	})
 	await smtp.sendMail({
-		from: EMAIL_FROM,
+		from,
 		to: params.to,
 		subject: params.subject,
 		html: params.html,

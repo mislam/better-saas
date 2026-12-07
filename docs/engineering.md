@@ -19,7 +19,8 @@ What this repo is: [`README.md`](../README.md). Setup, commands, hooks, and CI l
 | Path                         | Role                                                                                                                                 |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `src/routes/`                | SvelteKit routes. `(marketing)`, `(auth)`, `(app)` groups. `admin/` is `/admin`. Samples in `demo/ui/` return 404 outside `vite dev` |
-| `src/lib/index.ts`           | `#lib` entry. Feature modules live in the folders below, not beside this file                                                        |
+| `src/lib/index.ts`           | `#lib` entry. Feature modules live in the folders below                                                                              |
+| `src/lib/app.ts`             | Product facts that ship with the code, including the display name                                                                    |
 | `src/lib/auth/`              | Client auth helpers: email check, password rules, display name, webmail links                                                        |
 | `src/lib/marketing/`         | Marketing helpers, including account links                                                                                           |
 | `src/lib/components/`        | Layout, theme, and UI. `cn` is [`components/ui/utils.ts`](../src/lib/components/ui/utils.ts)                                         |
