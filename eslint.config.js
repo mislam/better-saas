@@ -5,6 +5,7 @@ import { defineConfig, includeIgnoreFile } from "eslint/config"
 import prettier from "eslint-config-prettier"
 import simpleImportSort from "eslint-plugin-simple-import-sort"
 import svelte from "eslint-plugin-svelte"
+import tailwind from "eslint-plugin-tailwindcss"
 import globals from "globals"
 import ts from "typescript-eslint"
 
@@ -39,8 +40,20 @@ export default defineConfig(
 		},
 	},
 	{
-		// Override or add rule settings here, such as:
-		// 'svelte/button-has-type': 'error'
-		rules: {},
+		files: ["**/*.svelte", "**/*.svelte.ts", "**/*.svelte.js", "**/*.ts", "**/*.js"],
+		// Published plugin types disagree with ESLint 10's Plugin; the runtime export is valid.
+		plugins: {
+			tailwindcss: /** @type {import("eslint").ESLint.Plugin} */ (
+				/** @type {unknown} */ (tailwind)
+			),
+		},
+		settings: {
+			tailwindcss: {
+				cssConfigPath: "./src/routes/layout.css",
+			},
+		},
+		rules: {
+			"tailwindcss/enforces-canonical-classname": "error",
+		},
 	},
 )

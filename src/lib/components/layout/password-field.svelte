@@ -74,7 +74,7 @@
 							<CheckIcon class="size-3.5 shrink-0 text-foreground" aria-hidden="true" />
 							<span class="text-foreground">{rule.label}</span>
 						{:else}
-							<CircleIcon class="size-3.5 shrink-0 stroke-[3]" aria-hidden="true" />
+							<CircleIcon class="size-3.5 shrink-0 stroke-3" aria-hidden="true" />
 							<span>{rule.label}</span>
 						{/if}
 					</li>

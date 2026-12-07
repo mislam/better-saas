@@ -11,7 +11,7 @@ What this repo is: [`README.md`](../README.md). Setup, commands, hooks, and CI l
 - **Auth:** [Better Auth](https://www.better-auth.com/) with the Drizzle adapter (email and password; optional Google via `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`). Credential sign-in requires a verified email
 - **Email:** [Mailpit](https://mailpit.axllent.org/) over SMTP in local Docker, [Resend](https://resend.com/) in production
 - **Deploy:** `@sveltejs/adapter-vercel`. [`vercel.json`](../vercel.json) deploys the `main` branch only
-- **Tooling:** Bun, ESLint (simple-import-sort), Prettier, Vitest, Playwright (component tests), Husky, lint-staged, commitlint
+- **Tooling:** Bun, ESLint (simple-import-sort, Tailwind canonical class names), Prettier, Vitest, Playwright (component tests), Husky, lint-staged, commitlint
 - **CI:** GitHub Actions — [`README.md` — CI](../README.md#ci)
 
 ## Layout
