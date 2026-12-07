@@ -2,7 +2,7 @@ import { homePath } from "#lib/server/auth/access.ts"
 
 import type { LayoutServerLoad } from "./$types"
 
-type AccountHref = "/login" | "/signup" | "/dashboard" | "/admin"
+type AccountHref = "/login" | "/signup" | "/dashboard" | "/admin" | "/onboarding"
 
 export const load: LayoutServerLoad = (event) => {
 	const user = event.locals.user
@@ -14,8 +14,9 @@ export const load: LayoutServerLoad = (event) => {
 	}
 
 	const href = homePath(user)
+	const label = href === "/onboarding" ? "Finish setup" : "Dashboard"
 	return {
-		account: { label: "Dashboard", href },
-		start: { label: "Get started", href },
+		account: { label, href },
+		start: { label: href === "/onboarding" ? "Finish setup" : "Get started", href },
 	}
 }

@@ -5,7 +5,7 @@ import type { Session, User as AuthUser } from "better-auth"
 declare global {
 	namespace App {
 		interface Locals {
-			user?: AuthUser & { role: string }
+			user?: AuthUser & { role: string; profile: Record<string, string> }
 			session?: Session
 		}
 

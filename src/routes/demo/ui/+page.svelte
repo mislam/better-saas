@@ -14,6 +14,7 @@
 	import * as Card from "#lib/components/ui/card/index.js"
 	import { Input } from "#lib/components/ui/input/index.js"
 	import { Label } from "#lib/components/ui/label/index.js"
+	import { Select } from "#lib/components/ui/select/index.js"
 	import { Separator } from "#lib/components/ui/separator/index.js"
 	import * as Sheet from "#lib/components/ui/sheet/index.js"
 	import { resolve } from "$app/paths"
@@ -61,7 +62,11 @@
 			<div class="flex flex-wrap items-center gap-3">
 				<Button>Default</Button>
 				<Button size="lg">Large</Button>
+				<Button variant="secondary">Secondary</Button>
 				<Button variant="outline" pill>Outline pill</Button>
+				<Button variant="ghost">Ghost</Button>
+				<Button variant="destructive">Destructive</Button>
+				<Button variant="link">Link</Button>
 				<Button pill size="lg">Primary pill</Button>
 				<Button variant="outline" size="icon" aria-label="Icon">
 					<MenuIcon />
@@ -87,6 +92,18 @@
 			<Input id="sample-email" type="email" placeholder="you@example.com" />
 			<Label for="sample-email-lg">Email, large</Label>
 			<Input id="sample-email-lg" type="email" size="lg" placeholder="you@example.com" />
+			<Label for="sample-plan">Plan</Label>
+			<Select id="sample-plan">
+				<option value="">Select</option>
+				<option>Free</option>
+				<option>Pro</option>
+			</Select>
+			<Label for="sample-plan-lg">Plan, large</Label>
+			<Select id="sample-plan-lg" size="lg">
+				<option value="">Select</option>
+				<option>Free</option>
+				<option>Pro</option>
+			</Select>
 		</section>
 
 		<section class="flex max-w-sm flex-col gap-4">
@@ -95,7 +112,16 @@
 				<Card.Header>
 					<Card.Title>Card title</Card.Title>
 					<Card.Description>A bordered group of content.</Card.Description>
+					<Card.Action>
+						<Button variant="outline" size="sm">Edit</Button>
+					</Card.Action>
 				</Card.Header>
+				<Card.Content>
+					<Text variant="small">Supporting text inside the card.</Text>
+				</Card.Content>
+				<Card.Footer>
+					<Button size="sm">Save</Button>
+				</Card.Footer>
 			</Card.Root>
 		</section>
 
@@ -121,6 +147,9 @@
 							<Sheet.Title>Sheet</Sheet.Title>
 							<Sheet.Description>Same panel as the mobile menu.</Sheet.Description>
 						</Sheet.Header>
+						<Sheet.Footer>
+							<Button>Done</Button>
+						</Sheet.Footer>
 					</Sheet.Content>
 				</Sheet.Root>
 			</div>

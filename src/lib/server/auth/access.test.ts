@@ -1,17 +1,28 @@
 import { isHttpError, isRedirect, type RequestEvent } from "@sveltejs/kit"
 import { describe, expect, it } from "vitest"
 
+import { onboardingFields } from "#lib/app.ts"
+
 import { homePath, isPlatformAdmin, requireAdmin } from "./access.ts"
+
+const shippedSource = onboardingFields.flatMap((field) =>
+	field.type === "list" ? [field.values[0]] : [],
+)[0]
 
 function requestEvent(user?: { role: string }): RequestEvent {
 	return { locals: { user } } as RequestEvent
 }
 
 describe("homePath", () => {
-	it("sends platform admins to /admin and customers to /dashboard", () => {
+	it("sends platform admins to /admin and customers through onboarding", () => {
+		expect(homePath({ role: "admin", profile: {} })).toBe("/admin")
 		expect(homePath({ role: "admin" })).toBe("/admin")
-		expect(homePath({ role: "user" })).toBe("/dashboard")
-		expect(homePath({})).toBe("/dashboard")
+		expect(homePath({ role: "user", profile: {} })).toBe("/onboarding")
+		expect(homePath({ profile: {} })).toBe("/onboarding")
+		expect(homePath({ role: "user", profile: { name: "Ada" } })).toBe("/onboarding")
+		expect(homePath({ role: "user", profile: { name: "Ada", source: shippedSource } })).toBe(
+			"/dashboard",
+		)
 		expect(isPlatformAdmin({ role: "admin" })).toBe(true)
 		expect(isPlatformAdmin({ role: "user" })).toBe(false)
 	})

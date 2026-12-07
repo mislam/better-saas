@@ -49,7 +49,7 @@ The login brand column is hidden below `lg` and shown as the second half of a tw
 
 ## Buttons
 
-[`button.svelte`](../src/lib/components/ui/button/button.svelte): default and icon buttons are 36px. `size="lg"` is 44px. Inputs match: 36px, or 44px with `size="lg"`. `pill` sets a full radius inside the component. Call sites do not add `rounded-full`.
+[`button.svelte`](../src/lib/components/ui/button/button.svelte): default and icon buttons are 36px. `size="lg"` is 44px. Inputs and [`select.svelte`](../src/lib/components/ui/select/select.svelte) match: 36px, or 44px with `size="lg"`. The select chevron is part of that component. `pill` sets a full radius inside the component. Call sites do not add `rounded-full`.
 
 Nav actions stay at 36px, including the primary one. A standalone marketing action uses `size="lg"`. Auth forms use `size="lg"` with the default corner radius (`rounded-lg`), same as inputs—not `pill`. A field beside a 36px button stays at 36px.
 
@@ -72,4 +72,4 @@ Nav actions stay at 36px, including the primary one. A standalone marketing acti
 | `marketing-footer.svelte` | Brand and link columns as props                                                            |
 | `auth-shell.svelte`       | Form column plus brand slot                                                                |
 
-The shadcn set on [`/demo/ui`](../src/routes/demo/ui/+page.svelte) is button, input, label, card, separator, and sheet. Layout samples: [`/demo/ui/marketing`](../src/routes/demo/ui/marketing/+page.svelte), [`/demo/ui/login`](../src/routes/demo/ui/login/+page.svelte). Those routes load during `vite dev` and return 404 otherwise.
+The shadcn set on [`/demo/ui`](../src/routes/demo/ui/+page.svelte) is button, input, select, label, card, separator, and sheet. Layout samples: [`/demo/ui/marketing`](../src/routes/demo/ui/marketing/+page.svelte), [`/demo/ui/login`](../src/routes/demo/ui/login/+page.svelte). Those routes load during `vite dev` and return 404 otherwise.

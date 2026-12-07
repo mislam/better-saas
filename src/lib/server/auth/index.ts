@@ -3,6 +3,7 @@ import { betterAuth } from "better-auth/minimal"
 import { sveltekitCookies } from "better-auth/svelte-kit"
 
 import { AUTH_MIN_PASSWORD_LENGTH } from "#lib/auth/password.ts"
+import { authUserProfileField } from "#lib/server/auth/user-profile.ts"
 import { authUserRoleField } from "#lib/server/auth/user-role.ts"
 import { db } from "#lib/server/db/index.ts"
 import { sendEmail } from "#lib/server/email/send-email.ts"
@@ -37,6 +38,7 @@ export const auth = betterAuth({
 	user: {
 		additionalFields: {
 			role: authUserRoleField,
+			profile: authUserProfileField,
 		},
 	},
 	...(googleProvider
@@ -54,6 +56,7 @@ export const auth = betterAuth({
 			...coreFields,
 			...additionalFields,
 			role: "user",
+			profile: {},
 			id,
 		}),
 		sendResetPassword: ({ user, url }) => {
