@@ -12,7 +12,7 @@
 	<SparklesIcon class="size-10 text-muted-foreground" strokeWidth={1.25} aria-hidden="true" />
 	<div class="flex max-w-md flex-col items-center gap-2">
 		<Text variant="heading">Page not found</Text>
-		<Text variant="lead" class="text-balance">
+		<Text class="text-balance text-muted-foreground">
 			The page you're looking for doesn't exist or has been moved.
 		</Text>
 	</div>

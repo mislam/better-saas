@@ -17,8 +17,8 @@
 	} = $props()
 
 	const styles: Record<Variant, string> = {
-		display: "text-4xl leading-[1.05] font-semibold tracking-tight md:text-5xl lg:text-6xl",
-		heading: "text-3xl font-semibold tracking-tight md:text-4xl",
+		display: "text-3xl leading-[1.1] font-semibold tracking-tight md:text-4xl lg:text-5xl",
+		heading: "text-2xl font-semibold tracking-tight",
 		lead: "text-lg leading-relaxed text-muted-foreground",
 		body: "text-base leading-normal",
 		small: "text-sm text-muted-foreground",

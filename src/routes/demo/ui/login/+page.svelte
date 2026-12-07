@@ -14,7 +14,7 @@
 >
 	{#snippet brand()}
 		<Text variant="heading">Your work, in one place</Text>
-		<Text variant="lead" class="mt-3">
+		<Text class="mt-3 text-muted-foreground">
 			The brand panel is a theme surface. It follows light and dark without a second palette.
 		</Text>
 	{/snippet}

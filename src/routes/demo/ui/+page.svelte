@@ -38,7 +38,7 @@
 
 		<section class="flex flex-col gap-4">
 			<Text variant="heading">Theme</Text>
-			<Text variant="body">Current preference: {appearancePreference.current}</Text>
+			<Text>Current preference: {appearancePreference.current}</Text>
 			<div class="flex flex-wrap gap-3">
 				<Button variant="outline" onclick={() => setAppearance("light")}>Light</Button>
 				<Button variant="outline" onclick={() => setAppearance("dark")}>Dark</Button>
@@ -50,8 +50,8 @@
 			<Text variant="heading">Type</Text>
 			<Text variant="display">Display</Text>
 			<Text variant="heading">Heading</Text>
-			<Text variant="lead">Lead stays 18px at every width.</Text>
-			<Text variant="body">Body stays 16px for forms, navigation, and the app.</Text>
+			<Text variant="lead">Lead is 18px. Only the hero opening line uses it.</Text>
+			<Text variant="body">Body stays 16px for paragraphs, forms, navigation, and the app.</Text>
 			<Text variant="small">Small text is 14px.</Text>
 			<Text variant="footnote">Footnote is 11px for legal lines and fine print.</Text>
 			<Text variant="eyebrow">Eyebrow</Text>
@@ -127,14 +127,14 @@
 
 		<section class="flex max-w-sm flex-col gap-4">
 			<Text variant="heading">Separator</Text>
-			<Text variant="body">Above</Text>
+			<Text>Above</Text>
 			<Separator />
-			<Text variant="body">Below</Text>
+			<Text>Below</Text>
 		</section>
 
 		<section class="flex flex-col gap-4">
 			<Text variant="heading">Sheet</Text>
-			<Text variant="body">A panel that slides in from the side. The marketing menu uses it.</Text>
+			<Text>A panel that slides in from the side. The marketing menu uses it.</Text>
 			<div class="flex">
 				<Sheet.Root>
 					<Sheet.Trigger>

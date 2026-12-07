@@ -12,7 +12,7 @@
 <SiteContainer>
 	<div class="flex max-w-(--width-reading) flex-col gap-6 py-16">
 		<Text variant="heading">Dashboard</Text>
-		<Text variant="body">Signed in as {data.user.name}.</Text>
+		<Text>Signed in as {data.user.name}.</Text>
 		<form method="post" action="?/signOut" use:enhance>
 			<Button type="submit" variant="outline">Sign out</Button>
 		</form>

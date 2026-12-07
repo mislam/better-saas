@@ -21,7 +21,7 @@
 
 {#if form?.ok}
 	<AuthShell title="Check your inbox">
-		<Text variant="lead">Open the reset link sent to your email.</Text>
+		<Text class="text-muted-foreground">Open the reset link sent to your email.</Text>
 		<Button href={resolve("/(auth)/login")} class="w-full" size="lg">Back to log in</Button>
 	</AuthShell>
 {:else}

@@ -27,7 +27,7 @@
 				</a>
 				<Text variant="heading">{title}</Text>
 				{#if description}
-					<Text variant="lead">{description}</Text>
+					<Text class="text-muted-foreground">{description}</Text>
 				{/if}
 			</div>
 			{@render children()}
@@ -39,7 +39,7 @@
 				{@render brand()}
 			{:else}
 				<Text variant="heading">Your work, in one place</Text>
-				<Text variant="lead" class="mt-3">
+				<Text class="mt-3 text-muted-foreground">
 					One account for the product. This panel follows light and dark.
 				</Text>
 			{/if}

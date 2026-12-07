@@ -24,7 +24,7 @@
 	>
 		<div class="flex max-w-md flex-col items-center gap-2">
 			<Text variant="heading">{title}</Text>
-			<Text variant="lead" class="text-balance">
+			<Text class="text-balance text-muted-foreground">
 				{error.message ?? "An unexpected error occurred. Try again or return home."}
 			</Text>
 		</div>

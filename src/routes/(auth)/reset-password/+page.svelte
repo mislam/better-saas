@@ -22,7 +22,7 @@
 
 {#if data.error || !data.token}
 	<AuthShell title="Link expired">
-		<Text variant="body">This link is invalid or expired.</Text>
+		<Text>This link is invalid or expired.</Text>
 		<Button href={resolve("/(auth)/forgot-password")} class="w-full" size="lg">
 			Request a new link
 		</Button>

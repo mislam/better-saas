@@ -30,7 +30,7 @@
 	<PageSection>
 		<div class="mx-auto flex max-w-(--width-reading) flex-col gap-4">
 			<Text variant="heading">Terms of Service</Text>
-			<Text variant="body">
+			<Text>
 				Creating an account means you use {appName} for your own work and keep your password to yourself.
 			</Text>
 		</div>

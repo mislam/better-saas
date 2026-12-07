@@ -10,7 +10,7 @@
 </script>
 
 <AuthShell title={data.error ? "Link expired" : "Email verified"}>
-	<Text variant="body">
+	<Text>
 		{#if data.error}
 			This link is invalid or expired. Sign in and we can send another.
 		{:else}

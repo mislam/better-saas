@@ -37,15 +37,15 @@ The login brand column is hidden below `lg` and shown as the second half of a tw
 
 [`text.svelte`](../src/lib/components/text.svelte) is the only place these sizes live. Inter is self-hosted from `@fontsource-variable/inter`.
 
-| Variant    | Size                                 | Use                                               |
-| ---------- | ------------------------------------ | ------------------------------------------------- |
-| `display`  | 36px, 48px from `md`, 60px from `lg` | Largest title                                     |
-| `heading`  | 30px, 36px from `md`                 | Section title                                     |
-| `lead`     | 18px                                 | Opening paragraph. Does not grow on large screens |
-| `body`     | 16px                                 | Forms, navigation, app copy                       |
-| `small`    | 14px                                 | Supporting text                                   |
-| `footnote` | 11px                                 | Legal lines, fine print                           |
-| `eyebrow`  | 12px                                 | Small label above a title or group                |
+| Variant    | Size                                 | Use                                         |
+| ---------- | ------------------------------------ | ------------------------------------------- |
+| `display`  | 30px, 36px from `md`, 48px from `lg` | Hero title                                  |
+| `heading`  | 24px                                 | Page and section titles. Does not grow      |
+| `lead`     | 18px                                 | Hero opening line only. Does not grow       |
+| `body`     | 16px                                 | Paragraphs, forms, navigation, and app copy |
+| `small`    | 14px                                 | Supporting text                             |
+| `footnote` | 11px                                 | Legal lines, fine print                     |
+| `eyebrow`  | 12px                                 | Small label above a title or group          |
 
 ## Buttons
 

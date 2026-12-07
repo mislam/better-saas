@@ -16,8 +16,8 @@
 			body: "Pages use the same shells, type, and components. Color stays in the theme.",
 		},
 		{
-			title: "Read at 18px",
-			body: "Marketing paragraphs stay one size. Headlines grow with the viewport.",
+			title: "Read at 16px",
+			body: "Paragraphs stay one size. The hero grows with the viewport.",
 		},
 		{
 			title: "Sign in once",
@@ -60,7 +60,7 @@
 		<div class="flex flex-col gap-10">
 			<div class="max-w-(--width-reading)">
 				<Text variant="heading">One system for every page</Text>
-				<Text variant="lead" class="mt-3">
+				<Text class="mt-3 text-muted-foreground">
 					Sections, cards, and controls come from the same set. A new screen does not pick its own
 					palette.
 				</Text>
@@ -94,7 +94,9 @@
 	<PageSection variant="brand">
 		<div class="mx-auto flex max-w-(--width-reading) flex-col items-center gap-4 text-center">
 			<Text variant="heading">Ready when you are</Text>
-			<Text variant="lead">Open the sample login to see the split layout at large widths.</Text>
+			<Text class="text-muted-foreground">
+				Open the sample login to see the split layout at large widths.
+			</Text>
 			<Button href={resolve("/(auth)/login")} pill size="lg">Log in</Button>
 		</div>
 	</PageSection>

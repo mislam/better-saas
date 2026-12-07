@@ -30,7 +30,7 @@
 	<PageSection>
 		<div class="mx-auto flex max-w-(--width-reading) flex-col gap-4">
 			<Text variant="heading">Privacy Policy</Text>
-			<Text variant="body">
+			<Text>
 				We store the name and email you submit when you create an account, a hash of the password,
 				and we email you to verify that address or to reset the password.
 			</Text>
