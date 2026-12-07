@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { untrack } from "svelte"
+
 	import { authEmailIssue } from "#lib/auth/email.ts"
 	import AuthShell from "#lib/components/layout/auth-shell.svelte"
 	import Text from "#lib/components/text.svelte"
@@ -8,22 +10,22 @@
 	import { enhance } from "$app/forms"
 	import { resolve } from "$app/paths"
 
-	import type { ActionData } from "./$types"
+	import type { ActionData, PageData } from "./$types"
 
-	let { form }: { form: ActionData } = $props()
+	let { data, form }: { data: PageData; form: ActionData } = $props()
 
-	let email = $state("")
+	let email = $state(untrack(() => data.initialEmail))
 
 	const emailReady = $derived(authEmailIssue(email) === null)
 </script>
 
-<AuthShell
-	title="Forgot password"
-	description="We'll email a reset link if an account exists for that address."
->
-	{#if form?.ok}
-		<Text variant="body">{form.message}</Text>
-	{:else}
+{#if form?.ok}
+	<AuthShell title="Check your inbox">
+		<Text variant="lead">Open the reset link sent to your email.</Text>
+		<Button href={resolve("/(auth)/login")} class="w-full" size="lg">Back to log in</Button>
+	</AuthShell>
+{:else}
+	<AuthShell title="Forgot password" description="We'll email you a link to reset your password.">
 		<form method="post" novalidate class="flex flex-col gap-4" use:enhance>
 			<div class="flex flex-col gap-2">
 				<Label for="email">Email</Label>
@@ -43,13 +45,13 @@
 			{/if}
 			<Button type="submit" class="w-full" size="lg" disabled={!emailReady}>Send reset link</Button>
 		</form>
-	{/if}
-	<Text variant="small" class="text-center">
-		<a
-			href={resolve("/(auth)/login")}
-			class="font-medium text-foreground underline underline-offset-4"
-		>
-			Back to log in
-		</a>
-	</Text>
-</AuthShell>
+		<Text variant="small" class="text-center">
+			<a
+				href={resolve("/(auth)/login")}
+				class="font-medium text-foreground underline underline-offset-4"
+			>
+				Back to log in
+			</a>
+		</Text>
+	</AuthShell>
+{/if}

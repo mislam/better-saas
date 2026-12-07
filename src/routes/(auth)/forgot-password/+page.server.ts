@@ -1,7 +1,9 @@
 import { fail } from "@sveltejs/kit"
 import { APIError } from "better-auth/api"
 
+import { isValidAuthEmail } from "#lib/auth/email.ts"
 import { auth } from "#lib/server/auth/index.ts"
+import { normalizeAuthEmail } from "#lib/server/auth/normalize-email.ts"
 import { parseAuthEmail } from "#lib/server/auth/parse-email.ts"
 import {
 	authRateLimitFailure,
@@ -9,10 +11,15 @@ import {
 	readClientAddress,
 } from "#lib/server/auth/rate-limit.ts"
 
-import type { Actions } from "./$types"
+import type { Actions, PageServerLoad } from "./$types"
+
+export const load: PageServerLoad = ({ url }) => {
+	const raw = url.searchParams.get("email")
+	const initialEmail = raw && isValidAuthEmail(raw) ? normalizeAuthEmail(raw) : ""
+	return { initialEmail }
+}
 
 const resetPath = "/reset-password"
-const resetSent = "If an account exists for that email, we sent a reset link."
 
 function actionError(error: unknown, fallback: string) {
 	if (error instanceof APIError) {
@@ -46,6 +53,6 @@ export const actions: Actions = {
 			return actionError(error, "Could not send a reset link")
 		}
 
-		return { ok: true, message: resetSent }
+		return { ok: true }
 	},
 }

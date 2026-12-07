@@ -32,6 +32,6 @@ export const actions: Actions = {
 			return fail(500, { message: "Unexpected error" })
 		}
 
-		return { ok: true, message: "Password updated. You can sign in." }
+		return { ok: true }
 	},
 }

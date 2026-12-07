@@ -20,16 +20,19 @@
 	const passwordReady = $derived(password.length > 0 && unmetPasswordRules(password).length === 0)
 </script>
 
-<AuthShell title="Choose a new password">
-	{#if data.error || !data.token}
+{#if data.error || !data.token}
+	<AuthShell title="Link expired">
 		<Text variant="body">This link is invalid or expired.</Text>
 		<Button href={resolve("/(auth)/forgot-password")} class="w-full" size="lg">
 			Request a new link
 		</Button>
-	{:else if form?.ok}
-		<Text variant="body">{form.message}</Text>
+	</AuthShell>
+{:else if form?.ok}
+	<AuthShell title="Password updated" description="Sign in with your new password.">
 		<Button href={resolve("/(auth)/login")} class="w-full" size="lg">Log in</Button>
-	{:else}
+	</AuthShell>
+{:else}
+	<AuthShell title="Choose a new password">
 		<form method="post" class="flex flex-col gap-4" use:enhance>
 			<input type="hidden" name="token" value={data.token} />
 			<PasswordField
@@ -47,5 +50,5 @@
 				Update password
 			</Button>
 		</form>
-	{/if}
-</AuthShell>
+	</AuthShell>
+{/if}

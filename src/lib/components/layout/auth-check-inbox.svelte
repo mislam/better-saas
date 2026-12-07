@@ -23,8 +23,7 @@
 
 <div class="flex flex-col gap-4">
 	<Text variant="lead" class="text-muted-foreground">
-		Open the verification link sent to <span class="text-foreground">{email},</span>
-		then sign in.
+		Open the verification link sent to your email, then sign in.
 	</Text>
 	{#if webmail}
 		<Button

@@ -1,7 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from "svelte"
 
-	import { authEmailIssue } from "#lib/auth/email.ts"
+	import { isCredentialPasswordSubmit } from "#lib/auth/credential-form-action.ts"
+	import { authEmailIssue, isValidAuthEmail } from "#lib/auth/email.ts"
 	import { isPasswordRuleFormMessage, unmetPasswordRules } from "#lib/auth/password.ts"
 	import AuthEmailField from "#lib/components/layout/auth-email-field.svelte"
 	import PasswordField from "#lib/components/layout/password-field.svelte"
@@ -80,6 +81,12 @@
 		password = ""
 	}
 
+	const forgotPasswordHref = $derived(
+		isValidAuthEmail(email)
+			? resolve(`/(auth)/forgot-password?email=${encodeURIComponent(email.trim())}`)
+			: resolve("/(auth)/forgot-password"),
+	)
+
 	const formAction = $derived.by(() => {
 		if (mode === "login" && step === "password") return "?/signIn"
 		if (mode === "signup" && step === "password") return "?/signUp"
@@ -92,7 +99,11 @@
 	novalidate
 	class="flex flex-col gap-4"
 	action={formAction}
-	use:enhance={() => {
+	use:enhance={({ action, cancel }) => {
+		if (!isCredentialPasswordSubmit(action)) {
+			cancel()
+			return
+		}
 		return async ({ result, update }) => {
 			await update()
 			if (result.type === "failure" && result.data?.email) {
@@ -127,7 +138,7 @@
 			>
 				{#snippet labelExtra()}
 					<a
-						href={resolve("/(auth)/forgot-password")}
+						href={forgotPasswordHref}
 						class="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
 					>
 						Forgot password?
