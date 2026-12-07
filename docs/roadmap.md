@@ -10,25 +10,11 @@ One milestone per PR; do not ship work past **Now** while that milestone is open
 
 This repo stays a generic shell. Product name and onboarding questions stay in [`src/lib/app.ts`](../src/lib/app.ts). Do not add organizations, teams, API keys, file storage, notifications, extra OAuth providers, or dashboard product features. Optional integrations stay hidden when their env vars are unset, same as Google sign-in. Schema changes until the last milestone use `bun db:push`.
 
-**Already in the tree.** [`CHANGELOG.md`](../CHANGELOG.md) stops at M3. The tree also has optional Google, email, rate limits, mandatory onboarding, and the `/admin` gate. Do not rebuild those. The next milestone is M4.
+**Already in the tree.** [`CHANGELOG.md`](../CHANGELOG.md) stops at M4. The tree also has optional Google, email, rate limits, mandatory onboarding, the `/admin` gate, and the app shell (dashboard and `/admin`). Do not rebuild those. The next milestone is M5.
 
-**Build order:** M4, M5, M6, M7, M8. Only **Now** is in progress. On ship, move the next **Upcoming** milestone here without rewriting it.
+**Build order:** M5, M6, M7, M8. Only **Now** is in progress. On ship, move the next **Upcoming** milestone here without rewriting it.
 
 ## Now
-
-### M4 — App shell
-
-No schema. Signed-in pages are only [`(app)/+layout.server.ts`](<../src/routes/(app)/+layout.server.ts>) plus a placeholder dashboard. Do not reuse the marketing header. Marketing keeps its top bar. The app does not: Cursor, Lovable, and the OpenAI dashboard put navigation in a full-height sidebar and start the page at the top of the main column. No app-wide top bar, command palette, breadcrumbs, sidebar search, workspace switcher, or icon-only rail.
-
-- [ ] The sidebar is full height. Top: the app name from [`src/lib/app.ts`](../src/lib/app.ts). Then a short nav, icon plus label, with a quiet highlight on the active item. The only item is Dashboard (`/dashboard`). Bottom: the user block, pinned to the corner — name, email, and a menu for appearance (light, dark, or system) and sign out. Use the existing theme module. Do not add a second theme system.
-- [ ] The main column is the page. The page title is the first content, left-aligned, with room beside it for that page's own actions. No bar above the title.
-- [ ] Below `lg`, the same sidebar opens in the existing left `Sheet`. The control sits on the page title row, not in a sticky header.
-- [ ] The sidebar uses a muted surface; the page uses the background. Content goes to the content width, not the marketing reading measure, and skips marketing section padding. Semantic colors only ([`ui.md`](ui.md)). App copy uses `Text` variant `body` (16px). `lead` (18px) is only the marketing hero line. Reuse `Button`.
-- [ ] The dashboard stays a placeholder: a title, the signed-in name, and one line that says this is where the product UI goes. No product features.
-- [ ] Keep the current `(app)` load: a session is required, and a non-admin still redirects to `/onboarding` until onboarding is complete.
-- [ ] Do not add settings, billing, or admin screens in this milestone.
-
-## Upcoming
 
 ### M5 — Settings
 
@@ -43,6 +29,8 @@ GitHub uses `/settings/...`. Linear uses `/settings/account/...` only to separat
 - [ ] Limit password change and delete with the existing consume helper ([`consume.ts`](../src/lib/server/rate-limit/consume.ts)): new keys and windows, not a new table.
 - [ ] Add Settings to the sidebar nav and to the user menu at the bottom of the sidebar. Under the settings title, the tab row lists Profile and Security only. Billing is the next milestone.
 - [ ] Tests cover name sync, a rejected weak password, a failed delete confirmation, and the rate limit.
+
+## Upcoming
 
 ### M6 — Billing
 
@@ -62,7 +50,7 @@ Hosted Stripe, not an in-app card form. [Stripe Checkout](https://docs.stripe.co
 
 ### M7 — Admin
 
-Depends on M6 only for an optional status column. The schema change uses `bun db:push`.
+The `/admin` placeholder already uses the app shell. An admin's Dashboard item points there. This milestone replaces the placeholder. Depends on M6 only for an optional status column. The schema change uses `bun db:push`.
 
 Impersonation is a real Better Auth session, not a read-only preview. Use the [admin plugin](https://www.better-auth.com/docs/plugins/admin): `impersonateUser` and `stopImpersonating`. Keep the existing `user.role` values `user` and `admin` ([`user-role.ts`](../src/lib/server/auth/user-role.ts)). Do not add a second role system. After adding the plugin, run `bun auth:schema` and `bun db:push`. The plugin adds ban fields and `impersonatedBy`. Do not build ban, create-user, or set-password UI. The existing `customSyntheticUser` in [`src/lib/server/auth/index.ts`](../src/lib/server/auth/index.ts) must include the plugin fields the docs require, or sign-up enumeration breaks.
 
@@ -86,7 +74,7 @@ This is the baseline a fork applies. It is not optional once someone deploys wit
 
 ## Later
 
-Not milestones. Do not start these while M4–M8 are open:
+Not milestones. Do not start these while M5–M8 are open:
 
 - Organizations, invites, and org-scoped settings or billing
 - Change email, two-factor, and a session list with revoke

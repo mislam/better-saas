@@ -12,6 +12,7 @@
 	} from "#lib/components/theme/state.svelte.ts"
 	import { Button, ButtonIcon } from "#lib/components/ui/button/index.js"
 	import * as Card from "#lib/components/ui/card/index.js"
+	import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.js"
 	import { Input } from "#lib/components/ui/input/index.js"
 	import { Label } from "#lib/components/ui/label/index.js"
 	import { Select } from "#lib/components/ui/select/index.js"
@@ -152,6 +153,29 @@
 						</Sheet.Footer>
 					</Sheet.Content>
 				</Sheet.Root>
+			</div>
+		</section>
+
+		<section class="flex flex-col gap-4">
+			<Text variant="heading">Dropdown menu</Text>
+			<Text>The account menu at the bottom of the app sidebar uses it.</Text>
+			<div class="flex">
+				<DropdownMenu.Root>
+					<DropdownMenu.Trigger>
+						{#snippet child({ props })}
+							<Button {...props} variant="outline">Open menu</Button>
+						{/snippet}
+					</DropdownMenu.Trigger>
+					<DropdownMenu.Content class="w-48">
+						<DropdownMenu.Label>Label</DropdownMenu.Label>
+						<DropdownMenu.RadioGroup value="one">
+							<DropdownMenu.RadioItem value="one">Option one</DropdownMenu.RadioItem>
+							<DropdownMenu.RadioItem value="two">Option two</DropdownMenu.RadioItem>
+						</DropdownMenu.RadioGroup>
+						<DropdownMenu.Separator />
+						<DropdownMenu.Item>Item</DropdownMenu.Item>
+					</DropdownMenu.Content>
+				</DropdownMenu.Root>
 			</div>
 		</section>
 

@@ -1,10 +1,9 @@
 import { error, redirect, type RequestEvent } from "@sveltejs/kit"
 
+import { isPlatformAdmin } from "#lib/auth/platform-admin.ts"
 import { type OnboardingAnswers, onboardingComplete } from "#lib/onboarding/fields.ts"
 
-export function isPlatformAdmin(user: { role?: string | null }): boolean {
-	return user.role === "admin"
-}
+export { isPlatformAdmin }
 
 export function homePath(user: {
 	role?: string | null

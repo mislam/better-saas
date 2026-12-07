@@ -16,29 +16,29 @@ What this repo is: [`README.md`](../README.md). Setup, commands, hooks, and CI l
 
 ## Layout
 
-| Path                         | Role                                                                                                                                 |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `src/routes/`                | SvelteKit routes. `(marketing)`, `(auth)`, `(app)` groups. `admin/` is `/admin`. Samples in `demo/ui/` return 404 outside `vite dev` |
-| `src/routes/onboarding/`     | Mandatory questions before `(app)`. Outside `(auth)`.                                                                                |
-| `src/lib/index.ts`           | `#lib` entry. Feature modules live in the folders below                                                                              |
-| `src/lib/app.ts`             | Product facts that ship with the code, including the display name and onboarding questions                                           |
-| `src/lib/onboarding/`        | Reads the questions in `app.ts`: stored keys, validation, completion, and the account name                                           |
-| `src/lib/auth/`              | Client auth helpers: email check, password rules, display name, webmail links                                                        |
-| `src/lib/marketing/`         | Marketing helpers, including account links                                                                                           |
-| `src/lib/components/`        | Layout, theme, and UI. `cn` is [`components/ui/utils.ts`](../src/lib/components/ui/utils.ts)                                         |
-| `src/routes/layout.css`      | Tailwind, Stone theme tokens, Inter                                                                                                  |
-| `src/lib/server/auth/`       | Better Auth instance, access checks, and credential helpers. Client code does not import this                                        |
-| `src/lib/server/onboarding/` | Saves answers on `user.profile` and copies the account name                                                                          |
-| `src/lib/server/email/`      | `sendEmail`, templates, and Resend vs SMTP choice                                                                                    |
-| `src/lib/server/rate-limit/` | Shared fixed-window consume. Callers pass keys and windows. Counters live in `rate_limit`                                            |
-| `src/lib/server/db/`         | Drizzle client, Neon websocket config, app schema and generated auth schema                                                          |
-| `src/hooks.server.ts`        | Loads the session and sets `event.locals.user` / `event.locals.session`                                                              |
-| `src/app.d.ts`               | `App.Locals` for that user and session                                                                                               |
-| `src/env.ts`                 | Private env (`DATABASE_URL`, `APP_URL`, `BETTER_AUTH_SECRET`, `EMAIL_FROM`, Resend, SMTP)                                            |
-| `compose.yaml`               | Postgres 18, the Neon proxy (`4444`), and Mailpit (`1025` SMTP, `8025` UI)                                                           |
-| `drizzle.config.ts`          | Drizzle Kit. Connects with TCP using `DATABASE_URL`                                                                                  |
-| `vite.config.ts`             | Tailwind, SvelteKit, Vercel adapter, Vitest (browser + node)                                                                         |
-| `docker/neon-proxy/`         | Local Neon proxy image                                                                                                               |
+| Path                         | Role                                                                                                                                                             |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/routes/`                | SvelteKit routes. `(marketing)`, `(auth)`, `(app)` groups. `admin/` is `/admin` and uses the same app shell. Samples in `demo/ui/` return 404 outside `vite dev` |
+| `src/routes/onboarding/`     | Mandatory questions before `(app)`. Outside `(auth)`.                                                                                                            |
+| `src/lib/index.ts`           | `#lib` entry. Feature modules live in the folders below                                                                                                          |
+| `src/lib/app.ts`             | Product facts that ship with the code, including the display name and onboarding questions                                                                       |
+| `src/lib/onboarding/`        | Reads the questions in `app.ts`: stored keys, validation, completion, and the account name                                                                       |
+| `src/lib/auth/`              | Client auth helpers: email check, password rules, display name, webmail links                                                                                    |
+| `src/lib/marketing/`         | Marketing helpers, including account links                                                                                                                       |
+| `src/lib/components/`        | Layout, theme, and UI. `cn` is [`components/ui/utils.ts`](../src/lib/components/ui/utils.ts)                                                                     |
+| `src/routes/layout.css`      | Tailwind, Stone theme tokens, Inter                                                                                                                              |
+| `src/lib/server/auth/`       | Better Auth instance, access checks, and credential helpers. Client code does not import this                                                                    |
+| `src/lib/server/onboarding/` | Saves answers on `user.profile` and copies the account name                                                                                                      |
+| `src/lib/server/email/`      | `sendEmail`, templates, and Resend vs SMTP choice                                                                                                                |
+| `src/lib/server/rate-limit/` | Shared fixed-window consume. Callers pass keys and windows. Counters live in `rate_limit`                                                                        |
+| `src/lib/server/db/`         | Drizzle client, Neon websocket config, app schema and generated auth schema                                                                                      |
+| `src/hooks.server.ts`        | Loads the session and sets `event.locals.user` / `event.locals.session`                                                                                          |
+| `src/app.d.ts`               | `App.Locals` for that user and session                                                                                                                           |
+| `src/env.ts`                 | Private env (`DATABASE_URL`, `APP_URL`, `BETTER_AUTH_SECRET`, `EMAIL_FROM`, Resend, SMTP)                                                                        |
+| `compose.yaml`               | Postgres 18, the Neon proxy (`4444`), and Mailpit (`1025` SMTP, `8025` UI)                                                                                       |
+| `drizzle.config.ts`          | Drizzle Kit. Connects with TCP using `DATABASE_URL`                                                                                                              |
+| `vite.config.ts`             | Tailwind, SvelteKit, Vercel adapter, Vitest (browser + node)                                                                                                     |
+| `docker/neon-proxy/`         | Local Neon proxy image                                                                                                                                           |
 
 File names: [`.cursor/rules/conventions.mdc`](../.cursor/rules/conventions.mdc) ([Paths and file names](../.cursor/rules/conventions.mdc#paths-and-file-names)).
 

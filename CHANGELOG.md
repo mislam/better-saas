@@ -4,6 +4,16 @@
 
 ## Shipped
 
+### M4 — App shell
+
+- Full-height sidebar: app name and Dashboard. An admin's Dashboard is `/admin`
+- User row shows an initial and the name. The menu has email, appearance, and sign out
+- Main column is a card panel. The page title is the first content, with room for that page's actions
+- Below `lg`, the same sidebar opens in a sheet from the title row
+- Sidebar and dropdown rows match: 32px tall, 16px type
+- Dashboard and admin stay placeholders. Admin still returns 404 for anyone else
+- No settings or billing
+
 ### M3 — Auth rate limits
 
 - Limit sign-up, sign-in, verification resend, and password reset by address and client

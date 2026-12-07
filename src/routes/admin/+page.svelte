@@ -1,20 +1,15 @@
 <script lang="ts">
-	import SiteContainer from "#lib/components/layout/site-container.svelte"
+	import AppPageHeader from "#lib/components/layout/app-page-header.svelte"
 	import Text from "#lib/components/text.svelte"
-	import { Button } from "#lib/components/ui/button/index.js"
-	import { enhance } from "$app/forms"
 
-	import type { PageData } from "./$types"
+	import type { PageProps } from "./$types"
 
-	let { data }: { data: PageData } = $props()
+	let { data }: PageProps = $props()
 </script>
 
-<SiteContainer>
-	<div class="flex max-w-(--width-reading) flex-col gap-6 py-16">
-		<Text variant="heading">Admin</Text>
-		<Text>Signed in as {data.user.name}.</Text>
-		<form method="post" action="?/signOut" use:enhance>
-			<Button type="submit" variant="outline">Sign out</Button>
-		</form>
-	</div>
-</SiteContainer>
+<AppPageHeader title="Dashboard" />
+
+<div class="flex flex-col gap-2">
+	<Text>Signed in as {data.user.name}.</Text>
+	<Text class="text-muted-foreground">This is where the admin UI goes.</Text>
+</div>

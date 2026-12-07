@@ -10,13 +10,13 @@ Colors live in [`src/routes/layout.css`](../src/routes/layout.css) as `:root` an
 
 Feature pages use semantic utilities only:
 
-- Surfaces: `bg-background`, `bg-card`, `bg-muted`, `bg-primary`, `bg-surface-muted`, `bg-surface-brand`
-- Text: `text-foreground`, `text-muted-foreground`, `text-primary-foreground`
+- Surfaces: `bg-background`, `bg-card`, `bg-muted`, `bg-primary`, `bg-surface-muted`, `bg-surface-brand`, `bg-sidebar`, `bg-sidebar-accent`, `bg-popover-accent`
+- Text: `text-foreground`, `text-muted-foreground`, `text-primary-foreground`, `text-sidebar-foreground`
 - Lines: `border-border`
 
 Do not use `bg-white`, `bg-stone-*`, `text-gray-*`, or `dark:` in routes or feature components. Those classes skip the theme. shadcn components may include `dark:` internally; leave that in the component.
 
-`--surface-muted` follows `--muted`. `--surface-brand` is the warm panel behind marketing heroes and the login brand column. Change those variables in `layout.css` when the palette changes, not in pages.
+`--surface-muted` follows `--muted`. `--surface-brand` is the Stone panel behind marketing heroes and the login brand column: Stone 200 in light, Stone 900 in dark. The signed-in app sits on `--sidebar`; the page is a `--card` panel one step lighter. Hover, the current route, and an open sidebar menu use `--sidebar-accent`, one step darker than `--sidebar`. Dropdown rows use `--popover-accent`, one step darker than the popover, and match the sidebar row: 32px tall, 16px type, `rounded-lg`, and `px-2`. Keep those steps about the same size in light and dark. Light surfaces are off-white, not pure white. The user initial uses `bg-primary` and `text-primary-foreground`.
 
 ## Breakpoints and widths
 
@@ -71,5 +71,7 @@ Nav actions stay at 36px, including the primary one. A standalone marketing acti
 | `marketing-header.svelte` | Logo, links, and actions as props. Links from `lg`; a sheet with the same links below that |
 | `marketing-footer.svelte` | Brand and link columns as props                                                            |
 | `auth-shell.svelte`       | Form column plus brand slot                                                                |
+| `app-shell.svelte`        | Signed-in frame: sidebar on the shell, page in a card panel, sheet below `lg`              |
+| `app-page-header.svelte`  | Page title, optional actions, and the menu button below `lg`                               |
 
-The shadcn set on [`/demo/ui`](../src/routes/demo/ui/+page.svelte) is button, input, select, label, card, separator, and sheet. Layout samples: [`/demo/ui/marketing`](../src/routes/demo/ui/marketing/+page.svelte), [`/demo/ui/login`](../src/routes/demo/ui/login/+page.svelte). Those routes load during `vite dev` and return 404 otherwise.
+The shadcn set on [`/demo/ui`](../src/routes/demo/ui/+page.svelte) is button, input, select, label, card, separator, sheet, and dropdown-menu. Layout samples: [`/demo/ui/marketing`](../src/routes/demo/ui/marketing/+page.svelte), [`/demo/ui/login`](../src/routes/demo/ui/login/+page.svelte). Those routes load during `vite dev` and return 404 otherwise.
