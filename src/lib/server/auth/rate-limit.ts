@@ -55,6 +55,21 @@ export function authRateLimitBuckets(input: {
 	return buckets
 }
 
+/** One verification email per address per hour when sign-in is blocked for an unverified address. */
+export function unverifiedSignInEmailBuckets(email: string): RateLimitBucket[] {
+	return [
+		{
+			key: `auth:unverified-sign-in:email:${normalizeAuthEmail(email)}`,
+			windowMs: hourMs,
+			max: 1,
+		},
+	]
+}
+
+export function consumeUnverifiedSignInEmail(email: string, now?: number) {
+	return consumeRateLimit({ buckets: unverifiedSignInEmailBuckets(email), now })
+}
+
 /** One Google sign-in notice per address per day. Further attempts send nothing. */
 export function googleSignInNoticeBuckets(email: string): RateLimitBucket[] {
 	return [

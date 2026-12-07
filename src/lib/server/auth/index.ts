@@ -25,7 +25,8 @@ export const auth = betterAuth({
 	database: drizzleAdapter(db, { provider: "pg" }),
 	emailVerification: {
 		sendOnSignUp: true,
-		sendOnSignIn: true,
+		// Repeat sign-in sends from the app, at most once per address per hour.
+		sendOnSignIn: false,
 		autoSignInAfterVerification: true,
 		sendVerificationEmail: ({ user, url }) => {
 			const message = verificationEmail(url)

@@ -3,7 +3,7 @@ import { APIError } from "better-auth/api"
 
 import { homePath } from "#lib/server/auth/access.ts"
 import { auth } from "#lib/server/auth/index.ts"
-import { verifyEmailBeforeSignInMessage } from "#lib/server/auth/messages.ts"
+import { unverifiedSignInMessage } from "#lib/server/auth/messages.ts"
 import { parseAuthEmail } from "#lib/server/auth/parse-email.ts"
 import {
 	authRateLimitFailure,
@@ -11,15 +11,18 @@ import {
 	readClientAddress,
 } from "#lib/server/auth/rate-limit.ts"
 import { signInErrorMessage } from "#lib/server/auth/sign-in-error-message.ts"
+import { sendUnverifiedSignInEmail } from "#lib/server/auth/unverified-sign-in.ts"
 
 import type { Actions } from "./$types"
 
 const verifiedPath = "/verified"
 
-function actionError(error: unknown, fallback: string, email: string) {
+async function actionError(error: unknown, fallback: string, email: string) {
 	if (error instanceof APIError) {
-		if (error.statusCode === 403)
-			return fail(403, { message: verifyEmailBeforeSignInMessage, email, continued: true })
+		if (error.statusCode === 403) {
+			const sent = await sendUnverifiedSignInEmail(email, verifiedPath)
+			return fail(403, { message: unverifiedSignInMessage(sent), email, continued: true })
+		}
 		return fail(error.statusCode, {
 			message: signInErrorMessage(error, fallback),
 			email,
@@ -52,7 +55,7 @@ export const actions: Actions = {
 				},
 			})
 		} catch (error) {
-			return actionError(error, "Sign-in failed", email)
+			return await actionError(error, "Sign-in failed", email)
 		}
 
 		return redirect(302, homePath(result.user))

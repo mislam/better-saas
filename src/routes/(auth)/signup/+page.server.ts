@@ -6,7 +6,7 @@ import { nameFromEmail } from "#lib/auth/name-from-email.ts"
 import { passwordRuleMessage } from "#lib/auth/password.ts"
 import { homePath } from "#lib/server/auth/access.ts"
 import { auth } from "#lib/server/auth/index.ts"
-import { verifyEmailBeforeSignInMessage } from "#lib/server/auth/messages.ts"
+import { unverifiedSignInMessage } from "#lib/server/auth/messages.ts"
 import { normalizeAuthEmail } from "#lib/server/auth/normalize-email.ts"
 import { parseAuthEmail } from "#lib/server/auth/parse-email.ts"
 import {
@@ -20,6 +20,7 @@ import {
 	existingEmailSignUpOutcome,
 } from "#lib/server/auth/signup-existing-email.ts"
 import { shouldSendSignupVerificationResend } from "#lib/server/auth/signup-resend.ts"
+import { sendUnverifiedSignInEmail } from "#lib/server/auth/unverified-sign-in.ts"
 import { findSignInMethods, findUserByAuthEmail } from "#lib/server/auth/user-by-email.ts"
 import { sendEmail } from "#lib/server/email/send-email.ts"
 import { googleSignInEmail } from "#lib/server/email/templates.ts"
@@ -79,7 +80,8 @@ export const actions: Actions = {
 			} catch (error) {
 				const outcome = existingEmailSignUpOutcome(error)
 				if (outcome.kind === "verify-first") {
-					return fail(403, { message: verifyEmailBeforeSignInMessage, email })
+					const sent = await sendUnverifiedSignInEmail(email, verifiedPath)
+					return fail(403, { message: unverifiedSignInMessage(sent), email })
 				}
 				if (outcome.kind === "check-inbox") {
 					await sendGoogleSignInNotice(existing.id, email)

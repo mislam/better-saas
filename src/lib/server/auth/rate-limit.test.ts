@@ -7,6 +7,7 @@ import {
 	authRateLimitFailure,
 	googleSignInNoticeBuckets,
 	readClientAddress,
+	unverifiedSignInEmailBuckets,
 } from "./rate-limit.ts"
 
 const actions: AuthRateLimitAction[] = [
@@ -115,6 +116,18 @@ describe("authRateLimitBuckets", () => {
 		})
 		expect(first[0]?.key).toBe(second[0]?.key)
 		expect(first[1]?.key).not.toBe(second[1]?.key)
+	})
+})
+
+describe("unverifiedSignInEmailBuckets", () => {
+	it("allows one verification email per address per hour", () => {
+		expect(unverifiedSignInEmailBuckets("Ada@Example.com")).toEqual([
+			{
+				key: "auth:unverified-sign-in:email:ada@example.com",
+				windowMs: 3_600_000,
+				max: 1,
+			},
+		])
 	})
 })
 
