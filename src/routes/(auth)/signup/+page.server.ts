@@ -12,17 +12,33 @@ import { parseAuthEmail } from "#lib/server/auth/parse-email.ts"
 import {
 	authRateLimitFailure,
 	consumeAuthRateLimit,
+	consumeGoogleSignInNotice,
 	readClientAddress,
 } from "#lib/server/auth/rate-limit.ts"
-import { existingEmailSignUpOutcome } from "#lib/server/auth/signup-existing-email.ts"
+import {
+	duplicateSignUpNotice,
+	existingEmailSignUpOutcome,
+} from "#lib/server/auth/signup-existing-email.ts"
 import { shouldSendSignupVerificationResend } from "#lib/server/auth/signup-resend.ts"
-import { findUserByAuthEmail } from "#lib/server/auth/user-by-email.ts"
+import { findSignInMethods, findUserByAuthEmail } from "#lib/server/auth/user-by-email.ts"
+import { sendEmail } from "#lib/server/email/send-email.ts"
+import { googleSignInEmail } from "#lib/server/email/templates.ts"
+import { APP_URL } from "$app/env/private"
 
 import type { Actions, PageServerLoad } from "./$types"
 
 const verifiedPath = "/verified"
 
 const resendMinimumMs = 500
+
+async function sendGoogleSignInNotice(userId: string, email: string) {
+	const methods = await findSignInMethods(userId)
+	if (duplicateSignUpNotice(methods) !== "google") return
+	const limit = await consumeGoogleSignInNotice(email)
+	if (!limit.allowed) return
+	const message = googleSignInEmail(new URL("/login", APP_URL).href)
+	sendEmail({ to: email, ...message })
+}
 
 async function pauseResendMinimum(start: number) {
 	const remaining = resendMinimumMs - (Date.now() - start)
@@ -65,7 +81,10 @@ export const actions: Actions = {
 				if (outcome.kind === "verify-first") {
 					return fail(403, { message: verifyEmailBeforeSignInMessage, email })
 				}
-				if (outcome.kind === "check-inbox") return { ok: true, email }
+				if (outcome.kind === "check-inbox") {
+					await sendGoogleSignInNotice(existing.id, email)
+					return { ok: true, email }
+				}
 				if (error instanceof APIError) {
 					return fail(error.statusCode, {
 						message: error.message || "Registration failed",
@@ -116,6 +135,7 @@ export const actions: Actions = {
 		const existing = await findUserByAuthEmail(email)
 
 		if (!shouldSendSignupVerificationResend(existing)) {
+			if (existing) await sendGoogleSignInNotice(existing.id, email)
 			await pauseResendMinimum(start)
 			return { ok: true, email, resent: true }
 		}

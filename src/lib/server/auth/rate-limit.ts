@@ -5,6 +5,7 @@ import { normalizeAuthEmail } from "./normalize-email.ts"
 
 const minuteMs = 60_000
 const hourMs = 60 * minuteMs
+const dayMs = 24 * hourMs
 
 export type AuthRateLimitAction = "sign-in" | "sign-up" | "verification-resend" | "password-reset"
 
@@ -52,6 +53,21 @@ export function authRateLimitBuckets(input: {
 		buckets.push({ key: `auth:${input.action}:client:${clientAddress}`, ...rule.client })
 	}
 	return buckets
+}
+
+/** One Google sign-in notice per address per day. Further attempts send nothing. */
+export function googleSignInNoticeBuckets(email: string): RateLimitBucket[] {
+	return [
+		{
+			key: `auth:google-sign-in-notice:email:${normalizeAuthEmail(email)}`,
+			windowMs: dayMs,
+			max: 1,
+		},
+	]
+}
+
+export function consumeGoogleSignInNotice(email: string, now?: number) {
+	return consumeRateLimit({ buckets: googleSignInNoticeBuckets(email), now })
 }
 
 export function consumeAuthRateLimit(input: {

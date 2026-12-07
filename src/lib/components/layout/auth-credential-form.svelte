@@ -109,7 +109,6 @@
 	<AuthEmailField
 		bind:email
 		confirmed={step === "password"}
-		autofocus={step === "email"}
 		submitName={false}
 		onEdit={editEmail}
 	/>

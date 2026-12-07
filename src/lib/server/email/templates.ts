@@ -28,6 +28,14 @@ export function verificationEmail(url: string): EmailMessage {
 	)
 }
 
+export function googleSignInEmail(loginUrl: string): EmailMessage {
+	return linkMessage(
+		"Sign in with Google",
+		"This address already has an account. Continue with Google to sign in. If you did not try to create a password, you can ignore this email.",
+		loginUrl,
+	)
+}
+
 export function resetPasswordEmail(url: string): EmailMessage {
 	return linkMessage(
 		"Reset your password",

@@ -5,6 +5,7 @@ import {
 	type AuthRateLimitAction,
 	authRateLimitBuckets,
 	authRateLimitFailure,
+	googleSignInNoticeBuckets,
 	readClientAddress,
 } from "./rate-limit.ts"
 
@@ -114,6 +115,18 @@ describe("authRateLimitBuckets", () => {
 		})
 		expect(first[0]?.key).toBe(second[0]?.key)
 		expect(first[1]?.key).not.toBe(second[1]?.key)
+	})
+})
+
+describe("googleSignInNoticeBuckets", () => {
+	it("allows one email per address per day and ignores the client", () => {
+		expect(googleSignInNoticeBuckets("ada@example.com")).toEqual([
+			{
+				key: "auth:google-sign-in-notice:email:ada@example.com",
+				windowMs: 86_400_000,
+				max: 1,
+			},
+		])
 	})
 })
 

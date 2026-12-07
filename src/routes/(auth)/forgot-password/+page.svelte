@@ -34,7 +34,6 @@
 					autocomplete="email"
 					placeholder="Email"
 					required
-					autofocus
 					size="lg"
 					bind:value={email}
 				/>

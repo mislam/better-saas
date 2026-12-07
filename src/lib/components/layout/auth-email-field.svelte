@@ -5,13 +5,11 @@
 	let {
 		email = $bindable(""),
 		confirmed = false,
-		autofocus = false,
 		submitName = false,
 		onEdit,
 	}: {
 		email?: string
 		confirmed?: boolean
-		autofocus?: boolean
 		submitName?: boolean
 		onEdit?: () => void
 	} = $props()
@@ -50,7 +48,6 @@
 			placeholder="Email"
 			name={submitName ? "email" : undefined}
 			required
-			{autofocus}
 			size="lg"
 			bind:value={email}
 		/>

@@ -1,7 +1,7 @@
 import { APIError } from "better-auth/api"
 import { describe, expect, it } from "vitest"
 
-import { existingEmailSignUpOutcome } from "./signup-existing-email.ts"
+import { duplicateSignUpNotice, existingEmailSignUpOutcome } from "./signup-existing-email.ts"
 
 describe("existingEmailSignUpOutcome", () => {
 	it("maps unverified sign-in to verify-first", () => {
@@ -21,5 +21,26 @@ describe("existingEmailSignUpOutcome", () => {
 
 	it("maps unknown errors to failed", () => {
 		expect(existingEmailSignUpOutcome(new Error("network"))).toEqual({ kind: "failed" })
+	})
+})
+
+describe("duplicateSignUpNotice", () => {
+	it("asks a Google-only account to continue with Google", () => {
+		expect(duplicateSignUpNotice([{ providerId: "google", hasPassword: false }])).toBe("google")
+	})
+
+	it("stays silent when the account has a password", () => {
+		expect(
+			duplicateSignUpNotice([
+				{ providerId: "google", hasPassword: false },
+				{ providerId: "credential", hasPassword: true },
+			]),
+		).toBeNull()
+		expect(duplicateSignUpNotice([{ providerId: "credential", hasPassword: true }])).toBeNull()
+	})
+
+	it("stays silent when Google is not linked", () => {
+		expect(duplicateSignUpNotice([])).toBeNull()
+		expect(duplicateSignUpNotice([{ providerId: "credential", hasPassword: false }])).toBeNull()
 	})
 })
