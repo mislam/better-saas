@@ -15,7 +15,7 @@ export function requireUser(event: RequestEvent) {
 }
 
 export function requireAdmin(event: RequestEvent) {
-	const user = requireUser(event)
-	if (!isPlatformAdmin(user)) error(404, "Not found")
+	const user = event.locals.user
+	if (!user || !isPlatformAdmin(user)) error(404, "Not found")
 	return user
 }
