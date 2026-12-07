@@ -7,9 +7,7 @@ import { googleSignInEmail, resetPasswordEmail, verificationEmail } from "./temp
 const url = `https://app.example/verify?token=a&b=1`
 
 function letterText(action: string, note: string, link: string): string {
-	return ["Hi,", "", action, "", link, "", note, "", "Thanks,", "", `The ${appName} team`, ""].join(
-		"\n",
-	)
+	return [action, "", link, "", note, "", "Thanks,", "", `The ${appName} team`, ""].join("\n")
 }
 
 describe("email templates", () => {
@@ -18,14 +16,14 @@ describe("email templates", () => {
 		expect(message.subject).toBe(`Verify your email for ${appName}`)
 		expect(message.text).toBe(
 			letterText(
-				"Confirm this address to finish creating your account.",
+				`Follow this link to verify your email address for ${appName}.`,
 				"If you did not ask to verify this address, you can ignore this email.",
 				url,
 			),
 		)
 		expect(message.html).toContain("https://app.example/verify?token=a&amp;b=1")
 		expect(message.html).not.toContain("token=a&b=1")
-		expect(message.html).toContain("<p>Hi,</p>")
+		expect(message.html).not.toContain("<p>Hi,</p>")
 		expect(message.html).toContain(`<p>The ${appName} team</p>`)
 	})
 
@@ -35,7 +33,7 @@ describe("email templates", () => {
 		expect(message.subject).toBe(`Sign in with Google for ${appName}`)
 		expect(message.text).toBe(
 			letterText(
-				"This address already has an account. Continue with Google to sign in.",
+				`This address already has a ${appName} account. Continue with Google to sign in.`,
 				"If you did not try to create a password, you can ignore this email.",
 				loginUrl,
 			),
@@ -49,8 +47,8 @@ describe("email templates", () => {
 		expect(message.subject).toBe(`Reset your password for ${appName}`)
 		expect(message.text).toBe(
 			letterText(
-				"Use this link to choose a new password.",
-				"If you did not ask for a reset, you can ignore this email.",
+				`Follow this link to reset your ${appName} password.`,
+				"If you did not ask to reset your password, you can ignore this email.",
 				resetUrl,
 			),
 		)

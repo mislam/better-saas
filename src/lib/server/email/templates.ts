@@ -17,9 +17,8 @@ function escapeHtml(value: string): string {
 }
 
 function letter(subject: string, action: string, note: string, url: string): EmailMessage {
-	const text = ["Hi,", "", action, "", url, "", note, "", "Thanks,", "", signOff, ""].join("\n")
+	const text = [action, "", url, "", note, "", "Thanks,", "", signOff, ""].join("\n")
 	const html = [
-		"<p>Hi,</p>",
 		`<p>${escapeHtml(action)}</p>`,
 		`<p><a href="${escapeHtml(url)}">${escapeHtml(url)}</a></p>`,
 		`<p>${escapeHtml(note)}</p>`,
@@ -32,7 +31,7 @@ function letter(subject: string, action: string, note: string, url: string): Ema
 export function verificationEmail(url: string): EmailMessage {
 	return letter(
 		`Verify your email for ${appName}`,
-		"Confirm this address to finish creating your account.",
+		`Follow this link to verify your email address for ${appName}.`,
 		"If you did not ask to verify this address, you can ignore this email.",
 		url,
 	)
@@ -41,7 +40,7 @@ export function verificationEmail(url: string): EmailMessage {
 export function googleSignInEmail(loginUrl: string): EmailMessage {
 	return letter(
 		`Sign in with Google for ${appName}`,
-		"This address already has an account. Continue with Google to sign in.",
+		`This address already has a ${appName} account. Continue with Google to sign in.`,
 		"If you did not try to create a password, you can ignore this email.",
 		loginUrl,
 	)
@@ -50,8 +49,8 @@ export function googleSignInEmail(loginUrl: string): EmailMessage {
 export function resetPasswordEmail(url: string): EmailMessage {
 	return letter(
 		`Reset your password for ${appName}`,
-		"Use this link to choose a new password.",
-		"If you did not ask for a reset, you can ignore this email.",
+		`Follow this link to reset your ${appName} password.`,
+		"If you did not ask to reset your password, you can ignore this email.",
 		url,
 	)
 }
