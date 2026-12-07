@@ -21,7 +21,7 @@ describe("homePath", () => {
 		expect(homePath({ profile: {} })).toBe("/onboarding")
 		expect(homePath({ role: "user", profile: { name: "Ada" } })).toBe("/onboarding")
 		expect(homePath({ role: "user", profile: { name: "Ada", source: shippedSource } })).toBe(
-			"/dashboard",
+			"/home",
 		)
 		expect(isPlatformAdmin({ role: "admin" })).toBe(true)
 		expect(isPlatformAdmin({ role: "user" })).toBe(false)

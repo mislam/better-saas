@@ -33,7 +33,7 @@ bun db:push
 
 ## Auth
 
-Email and password: `/login` and `/signup`. Sign-up does not create a session — open the verification link, then sign in. Password reset starts at `/forgot-password`. Customers land on `/dashboard`. A platform admin is a user whose `role` is `admin` in the database, and lands on `/admin`. Social providers are configured separately in [`src/lib/server/auth/index.ts`](src/lib/server/auth/index.ts). Details: [`docs/engineering.md` — Auth](docs/engineering.md#auth).
+Email and password: `/login` and `/signup`. Sign-up does not create a session — open the verification link, then sign in. Password reset starts at `/forgot-password`. Customers land on `/home`. A platform admin is a user whose `role` is `admin` in the database, and lands on `/admin`. Social providers are configured separately in [`src/lib/server/auth/index.ts`](src/lib/server/auth/index.ts). Details: [`docs/engineering.md` — Auth](docs/engineering.md#auth).
 
 ## Email
 

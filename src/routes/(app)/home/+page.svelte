@@ -7,7 +7,7 @@
 	let { data }: PageProps = $props()
 </script>
 
-<AppPageHeader title="Dashboard" />
+<AppPageHeader title="Home" />
 
 <div class="flex flex-col gap-2">
 	<Text>Signed in as {data.user.name}.</Text>

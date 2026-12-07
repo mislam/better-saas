@@ -8,9 +8,9 @@ export { isPlatformAdmin }
 export function homePath(user: {
 	role?: string | null
 	profile?: OnboardingAnswers | null
-}): "/admin" | "/dashboard" | "/onboarding" {
+}): "/admin" | "/home" | "/onboarding" {
 	if (isPlatformAdmin(user)) return "/admin"
-	if (onboardingComplete(user.profile ?? {})) return "/dashboard"
+	if (onboardingComplete(user.profile ?? {})) return "/home"
 	return "/onboarding"
 }
 

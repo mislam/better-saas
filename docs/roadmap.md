@@ -10,7 +10,7 @@ One milestone per PR; do not ship work past **Now** while that milestone is open
 
 This repo stays a generic shell. Product name and onboarding questions stay in [`src/lib/app.ts`](../src/lib/app.ts). Do not add organizations, teams, API keys, file storage, notifications, extra OAuth providers, or dashboard product features. Optional integrations stay hidden when their env vars are unset, same as Google sign-in. Schema changes until the last milestone use `bun db:push`.
 
-**Already in the tree.** [`CHANGELOG.md`](../CHANGELOG.md) stops at M4. The tree also has optional Google, email, rate limits, mandatory onboarding, the `/admin` gate, and the app shell (dashboard and `/admin`). Do not rebuild those. The next milestone is M5.
+**Already in the tree.** [`CHANGELOG.md`](../CHANGELOG.md) stops at M4. The tree also has optional Google, email, rate limits, mandatory onboarding, the `/admin` gate, and the app shell (`/home` and `/admin`). Do not rebuild those. The next milestone is M5.
 
 **Build order:** M5, M6, M7, M8. Only **Now** is in progress. On ship, move the next **Upcoming** milestone here without rewriting it.
 
@@ -50,7 +50,7 @@ Hosted Stripe, not an in-app card form. [Stripe Checkout](https://docs.stripe.co
 
 ### M7 — Admin
 
-The `/admin` placeholder already uses the app shell. An admin's Dashboard item points there. This milestone replaces the placeholder. Depends on M6 only for an optional status column. The schema change uses `bun db:push`.
+The `/admin` placeholder already uses the app shell. An admin's Home item points there. This milestone replaces the placeholder. Depends on M6 only for an optional status column. The schema change uses `bun db:push`.
 
 Impersonation is a real Better Auth session, not a read-only preview. Use the [admin plugin](https://www.better-auth.com/docs/plugins/admin): `impersonateUser` and `stopImpersonating`. Keep the existing `user.role` values `user` and `admin` ([`user-role.ts`](../src/lib/server/auth/user-role.ts)). Do not add a second role system. After adding the plugin, run `bun auth:schema` and `bun db:push`. The plugin adds ban fields and `impersonatedBy`. Do not build ban, create-user, or set-password UI. The existing `customSyntheticUser` in [`src/lib/server/auth/index.ts`](../src/lib/server/auth/index.ts) must include the plugin fields the docs require, or sign-up enumeration breaks.
 
