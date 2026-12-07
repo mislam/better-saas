@@ -19,10 +19,7 @@
 	{#snippet header()}
 		<MarketingHeader
 			logo={{ label: "Better SaaS", href: resolve("/(marketing)") }}
-			links={[
-				{ label: "Product", href: resolve("/(marketing)") },
-				{ label: "Foundations", href: resolve("/demo/ui") },
-			]}
+			links={[{ label: "Product", href: resolve("/(marketing)") }]}
 			login={account}
 			primary={start}
 			menuDescription="Privacy Policy"

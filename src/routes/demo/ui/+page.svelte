@@ -91,7 +91,7 @@
 
 		<section class="flex max-w-sm flex-col gap-4">
 			<Text variant="heading">Card</Text>
-			<Card.Root class="rounded-2xl">
+			<Card.Root>
 				<Card.Header>
 					<Card.Title>Card title</Card.Title>
 					<Card.Description>A bordered group of content.</Card.Description>

@@ -3,14 +3,10 @@
 
 	import favicon from "#lib/assets/favicon.svg"
 	import { startAppearanceSync } from "#lib/components/theme/state.svelte.ts"
-	import { page } from "$app/state"
 
 	import type { LayoutProps } from "./$types"
-	import DemoLinks from "./demo/DemoLinks.svelte"
 
 	let { children }: LayoutProps = $props()
-
-	const showDemoLinks = $derived(page.url.pathname.startsWith("/demo/"))
 
 	startAppearanceSync()
 </script>
@@ -20,6 +16,3 @@
 </svelte:head>
 
 {@render children()}
-{#if showDemoLinks}
-	<DemoLinks />
-{/if}

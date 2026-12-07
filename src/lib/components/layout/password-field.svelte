@@ -71,10 +71,7 @@
 				{#each ruleStatuses as rule (rule.label)}
 					<li class="flex items-center gap-2">
 						{#if rule.met}
-							<CheckIcon
-								class="size-3.5 shrink-0 text-green-600 dark:text-green-500"
-								aria-hidden="true"
-							/>
+							<CheckIcon class="size-3.5 shrink-0 text-foreground" aria-hidden="true" />
 							<span class="text-foreground">{rule.label}</span>
 						{:else}
 							<CircleIcon class="size-3.5 shrink-0 stroke-[3]" aria-hidden="true" />

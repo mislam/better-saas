@@ -72,4 +72,4 @@ Nav actions stay at 36px, including the primary one. A standalone marketing acti
 | `marketing-footer.svelte` | Brand and link columns as props                                                            |
 | `auth-shell.svelte`       | Form column plus brand slot                                                                |
 
-The shadcn set on [`/demo/ui`](../src/routes/demo/ui/+page.svelte) is button, input, label, card, separator, and sheet. Layout samples: [`/demo/ui/marketing`](../src/routes/demo/ui/marketing/+page.svelte), [`/demo/ui/login`](../src/routes/demo/ui/login/+page.svelte).
+The shadcn set on [`/demo/ui`](../src/routes/demo/ui/+page.svelte) is button, input, label, card, separator, and sheet. Layout samples: [`/demo/ui/marketing`](../src/routes/demo/ui/marketing/+page.svelte), [`/demo/ui/login`](../src/routes/demo/ui/login/+page.svelte). Those routes load during `vite dev` and return 404 otherwise.

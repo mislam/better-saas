@@ -66,7 +66,7 @@
 			</div>
 			<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 				{#each features as feature (feature.title)}
-					<Card.Root class="rounded-2xl">
+					<Card.Root>
 						<Card.Header>
 							<Card.Title>{feature.title}</Card.Title>
 							<Card.Description>{feature.body}</Card.Description>
@@ -82,7 +82,7 @@
 			<Text variant="eyebrow">Teams</Text>
 			<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 				{#each logos as logo (logo)}
-					<li class="rounded-2xl border border-border bg-card px-4 py-6 text-center">
+					<li class="rounded-xl border border-border bg-card px-4 py-6 text-center">
 						<Text variant="small">{logo}</Text>
 					</li>
 				{/each}
