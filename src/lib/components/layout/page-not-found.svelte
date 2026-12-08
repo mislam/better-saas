@@ -1,7 +1,6 @@
 <script lang="ts">
 	import SparklesIcon from "@lucide/svelte/icons/sparkles"
 
-	import Text from "#lib/components/text.svelte"
 	import { Button } from "#lib/components/ui/button/index.js"
 	import { resolve } from "$app/paths"
 </script>
@@ -11,10 +10,10 @@
 >
 	<SparklesIcon class="size-10 text-muted-foreground" strokeWidth={1.25} aria-hidden="true" />
 	<div class="flex max-w-md flex-col items-center gap-2">
-		<Text variant="heading">Page not found</Text>
-		<Text class="text-balance text-muted-foreground">
+		<h2 class="text-2xl font-semibold tracking-tight">Page not found</h2>
+		<p class="text-base leading-normal text-balance text-muted-foreground">
 			The page you're looking for doesn't exist or has been moved.
-		</Text>
+		</p>
 	</div>
 	<Button href={resolve("/(marketing)")} pill size="lg">Go home</Button>
 </div>

@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from "svelte"
 
-	import Text from "#lib/components/text.svelte"
 	import * as Card from "#lib/components/ui/card/index.js"
 
 	let {
@@ -17,11 +16,9 @@
 
 <Card.Root>
 	<Card.Header>
-		<Card.Title>
-			<Text class="font-semibold">{title}</Text>
-		</Card.Title>
+		<Card.Title>{title}</Card.Title>
 		{#if description}
-			<Text variant="small">{description}</Text>
+			<Card.Description>{description}</Card.Description>
 		{/if}
 	</Card.Header>
 	<Card.Content class="flex flex-col gap-4">

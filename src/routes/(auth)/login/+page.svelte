@@ -2,7 +2,6 @@
 	import AuthCredentialForm from "#lib/components/layout/auth-credential-form.svelte"
 	import AuthOAuthButtons from "#lib/components/layout/auth-oauth-buttons.svelte"
 	import AuthShell from "#lib/components/layout/auth-shell.svelte"
-	import Text from "#lib/components/text.svelte"
 	import { resolve } from "$app/paths"
 
 	import type { ActionData, PageData } from "./$types"
@@ -18,7 +17,7 @@
 			{/if}
 		{/snippet}
 		{#snippet footer()}
-			<Text variant="small" class="text-center">
+			<p class="text-center text-sm text-muted-foreground">
 				Don't have an account?
 				<a
 					href={resolve("/(auth)/signup")}
@@ -26,7 +25,7 @@
 				>
 					Sign up
 				</a>
-			</Text>
+			</p>
 		{/snippet}
 	</AuthCredentialForm>
 </AuthShell>

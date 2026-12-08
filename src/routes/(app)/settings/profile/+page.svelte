@@ -1,6 +1,5 @@
 <script lang="ts">
 	import SettingsPanel from "#lib/components/layout/settings-panel.svelte"
-	import Text from "#lib/components/text.svelte"
 	import { pushToast } from "#lib/components/toast/index.ts"
 	import { Button } from "#lib/components/ui/button/index.js"
 	import { Input } from "#lib/components/ui/input/index.js"
@@ -53,7 +52,7 @@
 				aria-invalid={error ? true : undefined}
 			/>
 			{#if error}
-				<Text class="text-destructive">{error}</Text>
+				<p class="text-sm text-destructive">{error}</p>
 			{/if}
 		</div>
 		<div>

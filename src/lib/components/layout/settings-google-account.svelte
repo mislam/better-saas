@@ -2,7 +2,6 @@
 	import { authClient } from "#lib/auth/client.ts"
 	import { ConfirmDialog } from "#lib/components/confirm-dialog/index.ts"
 	import GoogleIcon from "#lib/components/icons/google-icon.svelte"
-	import Text from "#lib/components/text.svelte"
 	import { pushToast } from "#lib/components/toast/index.ts"
 	import { Button, ButtonIcon } from "#lib/components/ui/button/index.js"
 	import { invalidateAll } from "$app/navigation"
@@ -85,10 +84,10 @@
 
 <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 	<div class="flex flex-col gap-1">
-		<Text class="font-medium">Google</Text>
-		<Text variant="small">
+		<p class="text-sm font-medium">Google</p>
+		<p class="text-sm text-muted-foreground">
 			{linked ? "Linked to this account." : "Not linked."}
-		</Text>
+		</p>
 	</div>
 	{#if linked && accountId}
 		<Button
@@ -120,5 +119,5 @@
 	{/if}
 </div>
 {#if error}
-	<Text class="text-destructive">{error}</Text>
+	<p class="text-sm text-destructive">{error}</p>
 {/if}

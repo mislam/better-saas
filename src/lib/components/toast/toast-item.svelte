@@ -5,7 +5,6 @@
 	import XIcon from "@lucide/svelte/icons/x"
 	import { fly } from "svelte/transition"
 
-	import Text from "#lib/components/text.svelte"
 	import { cn } from "#lib/components/ui/utils.ts"
 
 	import { toastVisibleDurationMs } from "./reading-duration.ts"
@@ -38,9 +37,9 @@
 		{:else}
 			<InfoIcon class="size-5 shrink-0 text-info" aria-hidden="true" />
 		{/if}
-		<Text class={cn("m-0 min-w-0 flex-1 leading-snug font-medium")}>
+		<p class={cn("m-0 min-w-0 flex-1 text-sm leading-snug font-medium")}>
 			{toast.message}
-		</Text>
+		</p>
 	</div>
 	<button
 		type="button"

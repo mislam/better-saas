@@ -74,7 +74,7 @@
 			href={link.href}
 			use:registerTab={link.segment}
 			class={cn(
-				"pb-3 text-base transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+				"pb-3 text-sm transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
 				activeSegment === link.segment
 					? "font-semibold text-foreground"
 					: "text-muted-foreground hover:text-foreground",

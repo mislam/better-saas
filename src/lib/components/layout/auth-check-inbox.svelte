@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { webmailInbox } from "#lib/auth/webmail-url.ts"
-	import Text from "#lib/components/text.svelte"
 	import { Button } from "#lib/components/ui/button/index.js"
 	import { enhance } from "$app/forms"
 	import { resolve } from "$app/paths"
@@ -22,9 +21,9 @@
 </script>
 
 <div class="flex flex-col gap-4">
-	<Text class="text-muted-foreground">
+	<p class="text-base leading-normal text-muted-foreground">
 		Open the verification link sent to your email, then sign in.
-	</Text>
+	</p>
 	{#if webmail}
 		<Button
 			href={webmail.url}
@@ -50,25 +49,25 @@
 		}}
 	>
 		<input type="hidden" name="email" value={email} />
-		<Text variant="small" class="text-center">
+		<p class="text-center text-sm text-muted-foreground">
 			Didn't get an email?
 			<button type="submit" class="font-medium text-foreground underline underline-offset-4">
 				Resend
 			</button>
-		</Text>
+		</p>
 		{#if resendNotice}
-			<Text variant="small" class="text-center">We sent another verification link.</Text>
+			<p class="text-center text-sm text-muted-foreground">We sent another verification link.</p>
 		{/if}
 		{#if resendError}
-			<Text class="text-center text-destructive">{resendError}</Text>
+			<p class="text-center text-base leading-normal text-destructive">{resendError}</p>
 		{/if}
 	</form>
-	<Text variant="small" class="text-center">
+	<p class="text-center text-sm text-muted-foreground">
 		<a
 			href={resolve("/(auth)/login")}
 			class="font-medium text-foreground underline underline-offset-4"
 		>
 			Back to log in
 		</a>
-	</Text>
+	</p>
 </div>

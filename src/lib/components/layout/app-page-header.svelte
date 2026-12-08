@@ -2,7 +2,6 @@
 	import MenuIcon from "@lucide/svelte/icons/menu"
 	import type { Snippet } from "svelte"
 
-	import Text from "#lib/components/text.svelte"
 	import { Button } from "#lib/components/ui/button/index.js"
 
 	import { getOpenMobileNav } from "./app-mobile-nav.ts"
@@ -22,7 +21,7 @@
 	>
 		<MenuIcon />
 	</Button>
-	<Text variant="heading" class="min-w-0 flex-1 truncate">{title}</Text>
+	<h1 class="min-w-0 flex-1 truncate text-xl font-semibold tracking-tight">{title}</h1>
 	{#if actions}
 		<div class="flex shrink-0 items-center gap-2">{@render actions()}</div>
 	{/if}

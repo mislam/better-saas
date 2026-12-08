@@ -3,7 +3,6 @@
 	import AuthCredentialForm from "#lib/components/layout/auth-credential-form.svelte"
 	import AuthOAuthButtons from "#lib/components/layout/auth-oauth-buttons.svelte"
 	import AuthShell from "#lib/components/layout/auth-shell.svelte"
-	import Text from "#lib/components/text.svelte"
 	import { resolve } from "$app/paths"
 
 	import type { ActionData, PageData } from "./$types"
@@ -35,7 +34,7 @@
 				{/if}
 			{/snippet}
 			{#snippet footer()}
-				<Text variant="small" class="text-center">
+				<p class="text-center text-sm text-muted-foreground">
 					Already have an account?
 					<a
 						href={resolve("/(auth)/login")}
@@ -43,8 +42,8 @@
 					>
 						Log in
 					</a>
-				</Text>
-				<Text variant="footnote" class="text-center">
+				</p>
+				<p class="text-center text-[0.6875rem] leading-snug text-muted-foreground">
 					By signing up, you agree to our
 					<a
 						href={resolve("/(marketing)/terms")}
@@ -59,7 +58,7 @@
 					>
 						Privacy Policy.
 					</a>
-				</Text>
+				</p>
 			{/snippet}
 		</AuthCredentialForm>
 	</AuthShell>

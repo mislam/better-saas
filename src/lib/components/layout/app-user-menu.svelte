@@ -52,8 +52,8 @@
 	</DropdownMenu.Trigger>
 	<DropdownMenu.Content side="top" class="w-56">
 		<DropdownMenu.Label class="px-2 py-1.5 font-normal text-foreground">
-			<span class="block truncate text-base text-foreground">{user.name}</span>
-			<span class="block truncate text-base font-normal text-muted-foreground">{user.email}</span>
+			<span class="block truncate text-sm text-foreground">{user.name}</span>
+			<span class="block truncate text-sm font-normal text-muted-foreground">{user.email}</span>
 		</DropdownMenu.Label>
 		<div class="flex justify-start px-2 pb-2">
 			<AppearanceStrip value={appearance} onChange={onAppearanceChange} />

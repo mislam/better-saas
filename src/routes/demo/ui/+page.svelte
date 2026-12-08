@@ -5,7 +5,6 @@
 	import GoogleIcon from "#lib/components/icons/google-icon.svelte"
 	import PasswordField from "#lib/components/layout/password-field.svelte"
 	import SiteContainer from "#lib/components/layout/site-container.svelte"
-	import Text from "#lib/components/text.svelte"
 	import AppearanceStrip from "#lib/components/theme/appearance-strip.svelte"
 	import type { AppearancePreference } from "#lib/components/theme/init.ts"
 	import {
@@ -40,37 +39,54 @@
 <SiteContainer>
 	<div class="flex flex-col gap-12 py-16">
 		<div class="flex max-w-(--width-reading) flex-col gap-3">
-			<Text variant="eyebrow">Foundations</Text>
-			<Text variant="display">Layout and type</Text>
-			<Text variant="lead">
+			<p class="text-xs font-medium tracking-wide text-muted-foreground uppercase">Foundations</p>
+			<h1 class="text-3xl leading-[1.1] font-semibold tracking-tight md:text-4xl lg:text-5xl">
+				Layout and type
+			</h1>
+			<p class="text-lg leading-relaxed text-muted-foreground">
 				Follows the system theme until you choose light or dark. That choice is saved for the next
 				visit.
-			</Text>
+			</p>
 		</div>
 
 		<section class="flex flex-col gap-4">
-			<Text variant="heading">Appearance</Text>
-			<Text variant="small" class="max-w-(--width-reading) text-muted-foreground">
+			<h2 class="text-2xl font-semibold tracking-tight">Appearance</h2>
+			<p class="max-w-(--width-reading) text-sm text-muted-foreground">
 				The account menu uses this strip. Preference: {appearancePreference.current}.
-			</Text>
+			</p>
 			<div class="w-56 rounded-lg border border-border bg-popover p-2 shadow-sm">
 				<AppearanceStrip value={appearancePreference.current} onChange={onAppearanceChange} />
 			</div>
 		</section>
 
 		<section class="flex max-w-(--width-reading) flex-col gap-4">
-			<Text variant="heading">Type</Text>
-			<Text variant="display">Display</Text>
-			<Text variant="heading">Heading</Text>
-			<Text variant="lead">Lead is 18px. Only the hero opening line uses it.</Text>
-			<Text>Body stays 16px for paragraphs, forms, navigation, and the app.</Text>
-			<Text variant="small">Small text is 14px.</Text>
-			<Text variant="footnote">Footnote is 11px for legal lines and fine print.</Text>
-			<Text variant="eyebrow">Eyebrow</Text>
+			<h2 class="text-2xl font-semibold tracking-tight">Type</h2>
+			<p class="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+				Marketing and auth
+			</p>
+			<h1 class="text-3xl leading-[1.1] font-semibold tracking-tight md:text-4xl lg:text-5xl">
+				Display
+			</h1>
+			<h2 class="text-2xl font-semibold tracking-tight">Heading</h2>
+			<p class="text-lg leading-relaxed text-muted-foreground">
+				Lead is 18px. Only the hero opening line uses it.
+			</p>
+			<p class="text-base leading-normal">
+				Body is 16px for marketing, auth, and standalone error pages.
+			</p>
+			<p class="text-sm text-muted-foreground">Small supporting text is 14px.</p>
+			<p class="text-[0.6875rem] leading-snug text-muted-foreground">
+				Footnote is 11px for legal lines and fine print.
+			</p>
+			<p class="text-xs font-medium tracking-wide text-muted-foreground uppercase">Eyebrow</p>
+			<p class="text-xs font-medium tracking-wide text-muted-foreground uppercase">App</p>
+			<h1 class="text-xl font-semibold tracking-tight">App page title</h1>
+			<p class="text-xl font-semibold tracking-tight tabular-nums">122,616</p>
+			<p class="text-sm leading-normal">App copy, sidebar, and cards use 14px.</p>
 		</section>
 
 		<section class="flex flex-col gap-4">
-			<Text variant="heading">Buttons</Text>
+			<h2 class="text-2xl font-semibold tracking-tight">Buttons</h2>
 			<div class="flex flex-wrap items-center gap-3">
 				<Button>Default</Button>
 				<Button size="lg">Large</Button>
@@ -99,10 +115,10 @@
 		</section>
 
 		<section class="flex max-w-sm flex-col gap-4">
-			<Text variant="heading">Password field</Text>
-			<Text variant="small" class="text-muted-foreground">
+			<h2 class="text-2xl font-semibold tracking-tight">Password field</h2>
+			<p class="text-sm text-muted-foreground">
 				Show and hide toggle; optional strength rules for new passwords.
-			</Text>
+			</p>
 			<PasswordField
 				id="demo-password"
 				label="Password"
@@ -114,7 +130,7 @@
 		</section>
 
 		<section class="flex max-w-sm flex-col gap-4">
-			<Text variant="heading">Field</Text>
+			<h2 class="text-2xl font-semibold tracking-tight">Field</h2>
 			<Label for="sample-email">Email</Label>
 			<Input id="sample-email" type="email" placeholder="you@example.com" />
 			<Label for="sample-email-lg">Email, large</Label>
@@ -134,7 +150,7 @@
 		</section>
 
 		<section class="flex max-w-sm flex-col gap-4">
-			<Text variant="heading">Card</Text>
+			<h2 class="text-2xl font-semibold tracking-tight">Card</h2>
 			<Card.Root>
 				<Card.Header>
 					<Card.Title>Card title</Card.Title>
@@ -144,7 +160,7 @@
 					</Card.Action>
 				</Card.Header>
 				<Card.Content>
-					<Text variant="small">Supporting text inside the card.</Text>
+					<p class="text-sm text-muted-foreground">Supporting text inside the card.</p>
 				</Card.Content>
 				<Card.Footer>
 					<Button size="sm">Save</Button>
@@ -153,15 +169,17 @@
 		</section>
 
 		<section class="flex max-w-sm flex-col gap-4">
-			<Text variant="heading">Separator</Text>
-			<Text>Above</Text>
+			<h2 class="text-2xl font-semibold tracking-tight">Separator</h2>
+			<p class="text-base leading-normal">Above</p>
 			<Separator />
-			<Text>Below</Text>
+			<p class="text-base leading-normal">Below</p>
 		</section>
 
 		<section class="flex flex-col gap-4">
-			<Text variant="heading">Sheet</Text>
-			<Text>A panel that slides in from the side. The marketing menu uses it.</Text>
+			<h2 class="text-2xl font-semibold tracking-tight">Sheet</h2>
+			<p class="text-base leading-normal">
+				A panel that slides in from the side. The marketing menu uses it.
+			</p>
 			<div class="flex">
 				<Sheet.Root>
 					<Sheet.Trigger>
@@ -183,11 +201,11 @@
 		</section>
 
 		<section class="flex flex-col gap-4">
-			<Text variant="heading">Toast</Text>
-			<Text variant="small" class="max-w-(--width-reading) text-muted-foreground">
+			<h2 class="text-2xl font-semibold tracking-tight">Toast</h2>
+			<p class="max-w-(--width-reading) text-sm text-muted-foreground">
 				Bottom notifications after saves and other important events. Dismiss with close or after a
 				reading-time timeout.
-			</Text>
+			</p>
 			<div class="flex flex-wrap gap-3">
 				<Button variant="outline" onclick={() => pushToast({ message: "Your name was updated" })}>
 					Success
@@ -212,8 +230,10 @@
 		</section>
 
 		<section class="flex flex-col gap-4">
-			<Text variant="heading">Dropdown menu</Text>
-			<Text>The account menu at the bottom of the app sidebar uses it.</Text>
+			<h2 class="text-2xl font-semibold tracking-tight">Dropdown menu</h2>
+			<p class="text-base leading-normal">
+				The account menu at the bottom of the app sidebar uses it.
+			</p>
 			<div class="flex">
 				<DropdownMenu.Root>
 					<DropdownMenu.Trigger>
@@ -235,7 +255,7 @@
 		</section>
 
 		<section class="flex flex-col gap-4">
-			<Text variant="heading">Samples</Text>
+			<h2 class="text-2xl font-semibold tracking-tight">Samples</h2>
 			<div class="flex flex-wrap gap-3">
 				{#each samples as sample (sample.href)}
 					<Button href={sample.href} variant="outline">{sample.label}</Button>

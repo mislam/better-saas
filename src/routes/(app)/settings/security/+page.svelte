@@ -2,7 +2,6 @@
 	import PasswordField from "#lib/components/layout/password-field.svelte"
 	import SettingsGoogleAccount from "#lib/components/layout/settings-google-account.svelte"
 	import SettingsPanel from "#lib/components/layout/settings-panel.svelte"
-	import Text from "#lib/components/text.svelte"
 	import { pushToast } from "#lib/components/toast/index.ts"
 	import { Button } from "#lib/components/ui/button/index.js"
 	import { enhance } from "$app/forms"
@@ -61,7 +60,7 @@
 				bind:value={newPassword}
 			/>
 			{#if passwordError}
-				<Text class="text-destructive">{passwordError}</Text>
+				<p class="text-sm text-destructive">{passwordError}</p>
 			{/if}
 			<div>
 				<Button type="submit">Update password</Button>

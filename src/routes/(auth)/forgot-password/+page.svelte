@@ -3,7 +3,6 @@
 
 	import { authEmailIssue } from "#lib/auth/email.ts"
 	import AuthShell from "#lib/components/layout/auth-shell.svelte"
-	import Text from "#lib/components/text.svelte"
 	import { Button } from "#lib/components/ui/button/index.js"
 	import { Input } from "#lib/components/ui/input/index.js"
 	import { Label } from "#lib/components/ui/label/index.js"
@@ -21,7 +20,9 @@
 
 {#if form?.ok}
 	<AuthShell title="Check your inbox">
-		<Text class="text-muted-foreground">Open the reset link sent to your email.</Text>
+		<p class="text-base leading-normal text-muted-foreground">
+			Open the reset link sent to your email.
+		</p>
 		<Button href={resolve("/(auth)/login")} class="w-full" size="lg">Back to log in</Button>
 	</AuthShell>
 {:else}
@@ -41,17 +42,17 @@
 				/>
 			</div>
 			{#if form?.message}
-				<Text class="text-destructive">{form.message}</Text>
+				<p class="text-base leading-normal text-destructive">{form.message}</p>
 			{/if}
 			<Button type="submit" class="w-full" size="lg" disabled={!emailReady}>Send reset link</Button>
 		</form>
-		<Text variant="small" class="text-center">
+		<p class="text-center text-sm text-muted-foreground">
 			<a
 				href={resolve("/(auth)/login")}
 				class="font-medium text-foreground underline underline-offset-4"
 			>
 				Back to log in
 			</a>
-		</Text>
+		</p>
 	</AuthShell>
 {/if}

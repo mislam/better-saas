@@ -17,7 +17,7 @@ Feature pages use semantic utilities only:
 
 Do not use `bg-white`, `bg-stone-*`, `text-gray-*`, or `dark:` in routes or feature components. Those classes skip the theme. shadcn components may include `dark:` internally; leave that in the component.
 
-`--surface-muted` follows `--muted`. `--surface-brand` is the Stone panel behind marketing heroes and the login brand column: Stone 200 in light, Stone 900 in dark. The signed-in app sits on `--sidebar`; the page is a `--card` panel one step lighter. Hover, the current route, and an open sidebar menu use `--sidebar-accent`, one step darker than `--sidebar`. Dropdown rows use `--popover-accent`, one step darker than the popover, and match the sidebar row: 36px tall, 16px type, `rounded-lg`, and `px-2`. Keep those steps about the same size in light and dark. Light surfaces are off-white, not pure white. The user initial uses `bg-primary` and `text-primary-foreground`.
+`--surface-muted` follows `--muted`. `--surface-brand` is the Stone panel behind marketing heroes and the login brand column: Stone 200 in light, Stone 900 in dark. The signed-in app sits on `--sidebar`; the page is a `--card` panel one step lighter. Hover, the current route, and an open sidebar menu use `--sidebar-accent`, one step darker than `--sidebar`. Dropdown rows use `--popover-accent`, one step darker than the popover, and match the sidebar row: 36px tall, 14px type, `rounded-lg`, and `px-2`. Keep those steps about the same size in light and dark. Light surfaces are off-white, not pure white. The user initial uses `bg-primary` and `text-primary-foreground`.
 
 ## Breakpoints and widths
 
@@ -36,17 +36,26 @@ The login brand column is hidden below `lg` and shown as the second half of a tw
 
 ## Type
 
-[`text.svelte`](../src/lib/components/text.svelte) is the only place these sizes live. Inter is self-hosted from `@fontsource-variable/inter`.
+Inter is self-hosted from `@fontsource-variable/inter`. Copy these class strings from the tables below. Use the element that fits the line (`h1`, `h2`, `p`, `span`). Do not add other font sizes, `text-gray-*`, or `font-light`. Color stays semantic: `text-foreground`, `text-muted-foreground`, `text-destructive`.
 
-| Variant    | Size                                 | Use                                         |
-| ---------- | ------------------------------------ | ------------------------------------------- |
-| `display`  | 30px, 36px from `md`, 48px from `lg` | Hero title                                  |
-| `heading`  | 24px                                 | Page and section titles. Does not grow      |
-| `lead`     | 18px                                 | Hero opening line only. Does not grow       |
-| `body`     | 16px                                 | Paragraphs, forms, navigation, and app copy |
-| `small`    | 14px                                 | Supporting text                             |
-| `footnote` | 11px                                 | Legal lines, fine print                     |
-| `eyebrow`  | 12px                                 | Small label above a title or group          |
+**Marketing, auth, legal, and standalone error pages**
+
+| Role          | Size                                 | Classes                                                                               |
+| ------------- | ------------------------------------ | ------------------------------------------------------------------------------------- |
+| Hero title    | 30px, 36px from `md`, 48px from `lg` | `text-3xl leading-[1.1] font-semibold tracking-tight md:text-4xl lg:text-5xl` on `h1` |
+| Section title | 24px                                 | `text-2xl font-semibold tracking-tight` on `h2`                                       |
+| Lead          | 18px                                 | `text-lg leading-relaxed text-muted-foreground` on `p`                                |
+| Body          | 16px                                 | `text-base leading-normal` on `p`                                                     |
+| Supporting    | 14px                                 | `text-sm text-muted-foreground` on `p`                                                |
+| Eyebrow       | 12px                                 | `text-xs font-medium tracking-wide text-muted-foreground uppercase` on `p`            |
+| Footnote      | 11px                                 | `text-[0.6875rem] leading-snug text-muted-foreground` on `p`                          |
+
+**Signed-in app**
+
+| Role            | Size | Classes                                                                                                                                    |
+| --------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Short emphasis  | 20px | `text-xl font-semibold tracking-tight` on `h1` (page title) or `p` (metrics add `tabular-nums`)                                            |
+| Copy and chrome | 14px | `text-sm leading-normal` on `p` or `text-sm` on sidebar rows and menu lines; add `text-muted-foreground` or `text-destructive` when needed |
 
 ## Buttons
 

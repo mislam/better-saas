@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { AlertDialog } from "bits-ui"
 
-	import Text from "#lib/components/text.svelte"
 	import { Button } from "#lib/components/ui/button/index.js"
 	import { cn } from "#lib/components/ui/utils.ts"
 
@@ -44,17 +43,15 @@
 		/>
 		<AlertDialog.Content
 			class={cn(
-				"fixed top-1/2 left-1/2 z-50 grid w-full max-w-md -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl border border-border bg-card p-6 text-base text-card-foreground shadow-lg outline-none",
+				"fixed top-1/2 left-1/2 z-50 grid w-full max-w-md -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl border border-border bg-card p-6 text-sm text-card-foreground shadow-lg outline-none",
 				"data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
 			)}
 		>
 			<div class="flex flex-col gap-2">
-				<AlertDialog.Title>
-					<Text class="font-semibold">{title}</Text>
-				</AlertDialog.Title>
+				<AlertDialog.Title class="font-semibold">{title}</AlertDialog.Title>
 				{#if description}
-					<AlertDialog.Description>
-						<Text variant="small">{description}</Text>
+					<AlertDialog.Description class="text-muted-foreground">
+						{description}
 					</AlertDialog.Description>
 				{/if}
 			</div>

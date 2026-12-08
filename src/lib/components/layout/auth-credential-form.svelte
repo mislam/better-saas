@@ -6,7 +6,6 @@
 	import { isPasswordRuleFormMessage, unmetPasswordRules } from "#lib/auth/password.ts"
 	import AuthEmailField from "#lib/components/layout/auth-email-field.svelte"
 	import PasswordField from "#lib/components/layout/password-field.svelte"
-	import Text from "#lib/components/text.svelte"
 	import { Button } from "#lib/components/ui/button/index.js"
 	import { enhance } from "$app/forms"
 	import { resolve } from "$app/paths"
@@ -124,7 +123,7 @@
 		onEdit={editEmail}
 	/>
 	{#if emailStepError}
-		<Text class="text-destructive">{emailStepError}</Text>
+		<p class="text-base leading-normal text-destructive">{emailStepError}</p>
 	{/if}
 	{#if step === "password"}
 		<input type="hidden" name="email" value={email} />
@@ -156,7 +155,7 @@
 			/>
 		{/if}
 		{#if formError}
-			<Text class="text-destructive">{formError}</Text>
+			<p class="text-base leading-normal text-destructive">{formError}</p>
 		{/if}
 		<Button type="submit" class="w-full" size="lg" disabled={!passwordReady}>
 			{mode === "signup" ? "Create your account" : "Log in"}

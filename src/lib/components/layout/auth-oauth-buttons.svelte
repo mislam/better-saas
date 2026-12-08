@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { authClient } from "#lib/auth/client.ts"
 	import GoogleIcon from "#lib/components/icons/google-icon.svelte"
-	import Text from "#lib/components/text.svelte"
 	import { Button, ButtonIcon } from "#lib/components/ui/button/index.js"
 	import { Separator } from "#lib/components/ui/separator/index.js"
 	import { resolve } from "$app/paths"
@@ -46,11 +45,11 @@
 		Continue with Google
 	</Button>
 	{#if error}
-		<Text class="text-destructive">{error}</Text>
+		<p class="text-base leading-normal text-destructive">{error}</p>
 	{/if}
 	<div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
 		<Separator />
-		<Text variant="eyebrow">Or</Text>
+		<p class="text-xs font-medium tracking-wide text-muted-foreground uppercase">Or</p>
 		<Separator />
 	</div>
 {/if}

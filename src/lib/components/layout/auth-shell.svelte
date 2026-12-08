@@ -2,7 +2,6 @@
 	import type { Snippet } from "svelte"
 
 	import { appName } from "#lib/app.ts"
-	import Text from "#lib/components/text.svelte"
 	import { resolve } from "$app/paths"
 
 	let {
@@ -25,9 +24,9 @@
 				<a href={resolve("/(marketing)")} class="text-sm font-semibold tracking-tight">
 					{appName}
 				</a>
-				<Text variant="heading">{title}</Text>
+				<h2 class="text-2xl font-semibold tracking-tight">{title}</h2>
 				{#if description}
-					<Text class="text-muted-foreground">{description}</Text>
+					<p class="text-base leading-normal text-muted-foreground">{description}</p>
 				{/if}
 			</div>
 			{@render children()}
@@ -38,10 +37,10 @@
 			{#if brand}
 				{@render brand()}
 			{:else}
-				<Text variant="heading">Your work, in one place</Text>
-				<Text class="mt-3 text-muted-foreground">
+				<h2 class="text-2xl font-semibold tracking-tight">Your work, in one place</h2>
+				<p class="mt-3 text-base leading-normal text-muted-foreground">
 					One account for the product. This panel follows light and dark.
-				</Text>
+				</p>
 			{/if}
 		</div>
 	</div>

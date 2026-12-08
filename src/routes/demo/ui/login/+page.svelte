@@ -1,7 +1,6 @@
 <script lang="ts">
 	import GoogleIcon from "#lib/components/icons/google-icon.svelte"
 	import AuthShell from "#lib/components/layout/auth-shell.svelte"
-	import Text from "#lib/components/text.svelte"
 	import { Button, ButtonIcon } from "#lib/components/ui/button/index.js"
 	import { Input } from "#lib/components/ui/input/index.js"
 	import { Label } from "#lib/components/ui/label/index.js"
@@ -13,10 +12,10 @@
 	description="Use your email to continue. This sample does not sign you in."
 >
 	{#snippet brand()}
-		<Text variant="heading">Your work, in one place</Text>
-		<Text class="mt-3 text-muted-foreground">
+		<h2 class="text-2xl font-semibold tracking-tight">Your work, in one place</h2>
+		<p class="mt-3 text-base leading-normal text-muted-foreground">
 			The brand panel is a theme surface. It follows light and dark without a second palette.
-		</Text>
+		</p>
 	{/snippet}
 
 	<form class="flex flex-col gap-4" onsubmit={(event) => event.preventDefault()}>
@@ -30,7 +29,7 @@
 		<Button type="button" variant="outline" class="w-full" size="lg">Continue with Apple</Button>
 		<div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
 			<Separator />
-			<Text variant="eyebrow">Or</Text>
+			<p class="text-xs font-medium tracking-wide text-muted-foreground uppercase">Or</p>
 			<Separator />
 		</div>
 		<div class="flex flex-col gap-2">

@@ -1,7 +1,7 @@
 import { cn } from "#lib/components/ui/utils.js"
 
 const row =
-	"flex h-9 w-full cursor-pointer items-center gap-2 rounded-lg px-2 text-base text-sidebar-foreground transition-colors outline-none hover:bg-sidebar-accent focus-visible:ring-3 focus-visible:ring-sidebar-ring/50 aria-expanded:bg-sidebar-accent"
+	"flex h-9 w-full cursor-pointer items-center gap-2 rounded-lg px-2 text-sm text-sidebar-foreground transition-colors outline-none hover:bg-sidebar-accent focus-visible:ring-3 focus-visible:ring-sidebar-ring/50 aria-expanded:bg-sidebar-accent"
 
 /** Classes for every 36px sidebar row: nav links and the user menu trigger. */
 export function appSidebarRowClasses({

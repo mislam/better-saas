@@ -11,7 +11,7 @@
 </script>
 
 <div class="flex h-full flex-col gap-2">
-	<div class="flex h-9 items-center px-2 text-base font-semibold text-sidebar-foreground">
+	<div class="flex h-9 items-center px-2 text-sm font-semibold text-sidebar-foreground">
 		{appName}
 	</div>
 	<nav class="flex flex-col" aria-label="App">

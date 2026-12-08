@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { onboardingFields } from "#lib/app.ts"
 	import AuthShell from "#lib/components/layout/auth-shell.svelte"
-	import Text from "#lib/components/text.svelte"
 	import { Button } from "#lib/components/ui/button/index.js"
 	import { Input } from "#lib/components/ui/input/index.js"
 	import { Label } from "#lib/components/ui/label/index.js"
@@ -61,7 +60,7 @@
 					/>
 				{/if}
 				{#if form?.errors?.[field.name]}
-					<Text class="text-destructive">{form.errors[field.name]}</Text>
+					<p class="text-base leading-normal text-destructive">{form.errors[field.name]}</p>
 				{/if}
 			</div>
 		{/each}

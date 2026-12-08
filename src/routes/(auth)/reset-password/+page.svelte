@@ -2,7 +2,6 @@
 	import { isPasswordRuleFormMessage, unmetPasswordRules } from "#lib/auth/password.ts"
 	import AuthShell from "#lib/components/layout/auth-shell.svelte"
 	import PasswordField from "#lib/components/layout/password-field.svelte"
-	import Text from "#lib/components/text.svelte"
 	import { Button } from "#lib/components/ui/button/index.js"
 	import { enhance } from "$app/forms"
 	import { resolve } from "$app/paths"
@@ -22,7 +21,7 @@
 
 {#if data.error || !data.token}
 	<AuthShell title="Link expired">
-		<Text>This link is invalid or expired.</Text>
+		<p class="text-base leading-normal">This link is invalid or expired.</p>
 		<Button href={resolve("/(auth)/forgot-password")} class="w-full" size="lg">
 			Request a new link
 		</Button>
@@ -44,7 +43,7 @@
 				bind:value={password}
 			/>
 			{#if formError}
-				<Text class="text-destructive">{formError}</Text>
+				<p class="text-base leading-normal text-destructive">{formError}</p>
 			{/if}
 			<Button type="submit" class="w-full" size="lg" disabled={!passwordReady}>
 				Update password

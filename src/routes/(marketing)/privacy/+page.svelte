@@ -4,7 +4,6 @@
 	import MarketingHeader from "#lib/components/layout/marketing-header.svelte"
 	import MarketingShell from "#lib/components/layout/marketing-shell.svelte"
 	import PageSection from "#lib/components/layout/page-section.svelte"
-	import Text from "#lib/components/text.svelte"
 	import { accountHref } from "#lib/marketing/account-href.ts"
 	import { resolve } from "$app/paths"
 
@@ -29,11 +28,11 @@
 
 	<PageSection>
 		<div class="mx-auto flex max-w-(--width-reading) flex-col gap-4">
-			<Text variant="heading">Privacy Policy</Text>
-			<Text>
+			<h2 class="text-2xl font-semibold tracking-tight">Privacy Policy</h2>
+			<p class="text-base leading-normal">
 				We store the name and email you submit when you create an account, a hash of the password,
 				and we email you to verify that address or to reset the password.
-			</Text>
+			</p>
 		</div>
 	</PageSection>
 
