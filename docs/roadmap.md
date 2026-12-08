@@ -10,26 +10,11 @@ One milestone per PR; do not ship work past **Now** while that milestone is open
 
 This repo stays a generic shell. Product name and onboarding questions stay in [`src/lib/app.ts`](../src/lib/app.ts). Do not add organizations, teams, API keys, file storage, notifications, extra OAuth providers, or dashboard product features. Optional integrations stay hidden when their env vars are unset, same as Google sign-in. Schema changes until the last milestone use `bun db:push`.
 
-**Already in the tree.** [`CHANGELOG.md`](../CHANGELOG.md) stops at M4. The tree also has optional Google, email, rate limits, mandatory onboarding, the `/admin` gate, and the app shell (`/home` and `/admin`). Do not rebuild those. The next milestone is M5. Self-service account deletion is out of scope for this starter.
+**Already in the tree.** [`CHANGELOG.md`](../CHANGELOG.md) stops at M5. The tree also has optional Google, email, rate limits, mandatory onboarding, the `/admin` gate, and the app shell (`/home` and `/admin`). Do not rebuild those. The next milestone is M6. Self-service account deletion is out of scope for this starter.
 
 **Build order:** M5, M6, M7, M8. Only **Now** is in progress. On ship, move the next **Upcoming** milestone here without rewriting it.
 
 ## Now
-
-### M5 — Settings
-
-User-level pages that will grow live under `/settings`, not `/account`.
-
-GitHub uses `/settings/...`. Linear uses `/settings/account/...` only to separate a person from a workspace. Vercel uses `/account` for the person and `/:team/settings` for the team. This starter has no workspaces, and more sections are coming (billing next, others later). `/settings` is the parent. `/settings` redirects to `/settings/profile`. Do not also create `/account`. When organizations are added later, those settings belong on an org path; user settings stay at `/settings`. Settings sections are a horizontal tab row under the page title, in the content, the way OpenAI project settings does. They are not a second sidebar and not a top bar. The primary sidebar stays short.
-
-- [ ] `/settings/profile` edits the display name. Save it with Better Auth `updateUser`. If `user.profile` has a `name` answer, update that key in the same save so it stays aligned with [`save.ts`](../src/lib/server/onboarding/save.ts). No second name store.
-- [ ] `/settings/security` changes the password only when the account has one. Ask for the current password and a new password checked with `unmetPasswordRules` in [`password.ts`](../src/lib/auth/password.ts). Hide the form when there is no password.
-- [ ] On that same page, when Google env vars are set, show link state and allow link and unlink through Better Auth. No other provider.
-- [ ] Limit password change with the existing consume helper ([`consume.ts`](../src/lib/server/rate-limit/consume.ts)): new keys and windows, not a new table.
-- [ ] Add Settings to the user menu at the bottom of the sidebar, not the primary nav. Under the settings title, the tab row lists Profile and Security only. Billing is the next milestone.
-- [ ] Tests cover name sync, a rejected weak password, and the rate limit.
-
-## Upcoming
 
 ### M6 — Billing
 
@@ -46,6 +31,8 @@ Hosted Stripe, not an in-app card form. [Stripe Checkout](https://docs.stripe.co
 - [ ] Checkout and Customer Portal actions refuse an impersonated session. M7 is what sets that session; until then the refusal never trips. An admin must not start checkout or open the portal as the user.
 - [ ] Tests use fixtures: a bad signature is rejected, a subscription event updates status, and the UI is hidden when Stripe is unconfigured.
 - [ ] Add a short Billing section to [`engineering.md`](engineering.md) for the module and env names.
+
+## Upcoming
 
 ### M7 — Admin
 
@@ -73,7 +60,7 @@ This is the baseline a fork applies. It is not optional once someone deploys wit
 
 ## Later
 
-Not milestones. Do not start these while M5–M8 are open:
+Not milestones. Do not start these while M6–M8 are open:
 
 - Organizations, invites, and org-scoped settings or billing
 - Change email, two-factor, and a session list with revoke

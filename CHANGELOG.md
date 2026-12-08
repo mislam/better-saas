@@ -4,6 +4,15 @@
 
 ## Shipped
 
+### M5 — Settings
+
+- User settings at `/settings`, redirecting to `/settings/profile`. Section tabs in the page list Profile and Security
+- Profile saves the display name with Better Auth `updateUser`. Onboarding `profile.name` stays aligned in the same save
+- Security changes the password when the account has one, with `unmetPasswordRules` validation. Google link and unlink when Google is configured
+- Password change is rate limited through the shared consume helper
+- Settings opens from the sidebar user menu only, not the primary nav
+- Tests cover name sync, a rejected weak password, and the rate limit
+
 ### M4 — App shell
 
 - Full-height sidebar: app name and Home. An admin's Home is `/admin`
