@@ -3,6 +3,7 @@
 
 	import favicon from "#lib/assets/favicon.svg"
 	import { startAppearanceSync } from "#lib/components/theme/state.svelte.ts"
+	import { ToastRegion } from "#lib/components/toast/index.ts"
 
 	import type { LayoutProps } from "./$types"
 
@@ -16,3 +17,4 @@
 </svelte:head>
 
 {@render children()}
+<ToastRegion />

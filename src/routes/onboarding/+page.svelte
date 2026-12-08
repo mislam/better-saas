@@ -12,9 +12,24 @@
 
 	let { data, form }: { data: PageData; form: ActionData } = $props()
 
-	function valueFor(key: string) {
-		return form?.values?.[key] ?? data.values[key] ?? ""
+	function valuesFromServer(pageData: PageData, pageForm: ActionData | null | undefined) {
+		const values: Record<string, string> = {}
+		for (const field of onboardingFields) {
+			values[field.name] = pageForm?.values?.[field.name] ?? pageData.values[field.name] ?? ""
+		}
+		return values
 	}
+
+	let drafts = $state<Record<string, string>>(
+		Object.fromEntries(onboardingFields.map((field) => [field.name, ""])),
+	)
+
+	$effect.pre(() => {
+		const next = valuesFromServer(data, form)
+		for (const field of onboardingFields) {
+			drafts[field.name] = next[field.name] ?? ""
+		}
+	})
 </script>
 
 <AuthShell title="Finish setup" description="A few details, then you can open the app.">
@@ -27,7 +42,7 @@
 						id={field.name}
 						name={field.name}
 						size="lg"
-						value={valueFor(field.name)}
+						bind:value={drafts[field.name]}
 						aria-invalid={form?.errors?.[field.name] ? true : undefined}
 					>
 						<option value="">Select</option>
@@ -40,13 +55,13 @@
 						id={field.name}
 						name={field.name}
 						size="lg"
-						value={valueFor(field.name)}
+						bind:value={drafts[field.name]}
 						autocomplete={field.name === "name" ? "name" : undefined}
 						aria-invalid={form?.errors?.[field.name] ? true : undefined}
 					/>
 				{/if}
 				{#if form?.errors?.[field.name]}
-					<Text variant="small" class="text-destructive">{form.errors[field.name]}</Text>
+					<Text class="text-destructive">{form.errors[field.name]}</Text>
 				{/if}
 			</div>
 		{/each}

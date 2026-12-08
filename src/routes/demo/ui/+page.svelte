@@ -3,13 +3,17 @@
 	import MenuIcon from "@lucide/svelte/icons/menu"
 
 	import GoogleIcon from "#lib/components/icons/google-icon.svelte"
+	import PasswordField from "#lib/components/layout/password-field.svelte"
 	import SiteContainer from "#lib/components/layout/site-container.svelte"
 	import Text from "#lib/components/text.svelte"
+	import AppearanceStrip from "#lib/components/theme/appearance-strip.svelte"
+	import type { AppearancePreference } from "#lib/components/theme/init.ts"
 	import {
 		appearancePreference,
 		resetAppearance,
 		setAppearance,
 	} from "#lib/components/theme/state.svelte.ts"
+	import { pushToast } from "#lib/components/toast/index.ts"
 	import { Button, ButtonIcon } from "#lib/components/ui/button/index.js"
 	import * as Card from "#lib/components/ui/card/index.js"
 	import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.js"
@@ -24,6 +28,13 @@
 		{ label: "Marketing", href: resolve("/demo/ui/marketing") },
 		{ label: "Login", href: resolve("/demo/ui/login") },
 	]
+
+	let demoPassword = $state("")
+
+	function onAppearanceChange(value: AppearancePreference) {
+		if (value === "system") resetAppearance()
+		else setAppearance(value)
+	}
 </script>
 
 <SiteContainer>
@@ -38,12 +49,12 @@
 		</div>
 
 		<section class="flex flex-col gap-4">
-			<Text variant="heading">Theme</Text>
-			<Text>Current preference: {appearancePreference.current}</Text>
-			<div class="flex flex-wrap gap-3">
-				<Button variant="outline" onclick={() => setAppearance("light")}>Light</Button>
-				<Button variant="outline" onclick={() => setAppearance("dark")}>Dark</Button>
-				<Button variant="outline" onclick={() => resetAppearance()}>System</Button>
+			<Text variant="heading">Appearance</Text>
+			<Text variant="small" class="max-w-(--width-reading) text-muted-foreground">
+				The account menu uses this strip. Preference: {appearancePreference.current}.
+			</Text>
+			<div class="w-56 rounded-lg border border-border bg-popover p-2 shadow-sm">
+				<AppearanceStrip value={appearancePreference.current} onChange={onAppearanceChange} />
 			</div>
 		</section>
 
@@ -52,7 +63,7 @@
 			<Text variant="display">Display</Text>
 			<Text variant="heading">Heading</Text>
 			<Text variant="lead">Lead is 18px. Only the hero opening line uses it.</Text>
-			<Text variant="body">Body stays 16px for paragraphs, forms, navigation, and the app.</Text>
+			<Text>Body stays 16px for paragraphs, forms, navigation, and the app.</Text>
 			<Text variant="small">Small text is 14px.</Text>
 			<Text variant="footnote">Footnote is 11px for legal lines and fine print.</Text>
 			<Text variant="eyebrow">Eyebrow</Text>
@@ -85,6 +96,21 @@
 					</ButtonIcon>
 				</Button>
 			</div>
+		</section>
+
+		<section class="flex max-w-sm flex-col gap-4">
+			<Text variant="heading">Password field</Text>
+			<Text variant="small" class="text-muted-foreground">
+				Show and hide toggle; optional strength rules for new passwords.
+			</Text>
+			<PasswordField
+				id="demo-password"
+				label="Password"
+				autocomplete="new-password"
+				size="default"
+				rules
+				bind:value={demoPassword}
+			/>
 		</section>
 
 		<section class="flex max-w-sm flex-col gap-4">
@@ -153,6 +179,35 @@
 						</Sheet.Footer>
 					</Sheet.Content>
 				</Sheet.Root>
+			</div>
+		</section>
+
+		<section class="flex flex-col gap-4">
+			<Text variant="heading">Toast</Text>
+			<Text variant="small" class="max-w-(--width-reading) text-muted-foreground">
+				Bottom notifications after saves and other important events. Dismiss with close or after a
+				reading-time timeout.
+			</Text>
+			<div class="flex flex-wrap gap-3">
+				<Button variant="outline" onclick={() => pushToast({ message: "Your name was updated" })}>
+					Success
+				</Button>
+				<Button
+					variant="outline"
+					onclick={() => pushToast({ message: "Could not link Google.", variant: "error" })}
+				>
+					Error
+				</Button>
+				<Button
+					variant="outline"
+					onclick={() =>
+						pushToast({
+							message: "Your session will expire in ten minutes unless you continue.",
+							variant: "info",
+						})}
+				>
+					Info
+				</Button>
 			</div>
 		</section>
 

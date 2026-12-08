@@ -41,7 +41,7 @@
 				/>
 			</div>
 			{#if form?.message}
-				<Text variant="small" class="text-destructive">{form.message}</Text>
+				<Text class="text-destructive">{form.message}</Text>
 			{/if}
 			<Button type="submit" class="w-full" size="lg" disabled={!emailReady}>Send reset link</Button>
 		</form>

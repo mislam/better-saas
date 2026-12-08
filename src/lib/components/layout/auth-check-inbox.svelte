@@ -50,19 +50,17 @@
 		}}
 	>
 		<input type="hidden" name="email" value={email} />
-		<Text variant="small" class="text-center text-muted-foreground">
+		<Text variant="small" class="text-center">
 			Didn't get an email?
 			<button type="submit" class="font-medium text-foreground underline underline-offset-4">
 				Resend
 			</button>
 		</Text>
 		{#if resendNotice}
-			<Text variant="small" class="text-center text-muted-foreground">
-				We sent another verification link.
-			</Text>
+			<Text variant="small" class="text-center">We sent another verification link.</Text>
 		{/if}
 		{#if resendError}
-			<Text variant="small" class="text-center text-destructive">{resendError}</Text>
+			<Text class="text-center text-destructive">{resendError}</Text>
 		{/if}
 	</form>
 	<Text variant="small" class="text-center">

@@ -44,7 +44,7 @@
 				bind:value={password}
 			/>
 			{#if formError}
-				<Text variant="small" class="text-destructive">{formError}</Text>
+				<Text class="text-destructive">{formError}</Text>
 			{/if}
 			<Button type="submit" class="w-full" size="lg" disabled={!passwordReady}>
 				Update password

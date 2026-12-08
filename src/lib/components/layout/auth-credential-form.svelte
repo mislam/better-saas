@@ -124,7 +124,7 @@
 		onEdit={editEmail}
 	/>
 	{#if emailStepError}
-		<Text variant="small" class="text-destructive">{emailStepError}</Text>
+		<Text class="text-destructive">{emailStepError}</Text>
 	{/if}
 	{#if step === "password"}
 		<input type="hidden" name="email" value={email} />
@@ -156,7 +156,7 @@
 			/>
 		{/if}
 		{#if formError}
-			<Text variant="small" class="text-destructive">{formError}</Text>
+			<Text class="text-destructive">{formError}</Text>
 		{/if}
 		<Button type="submit" class="w-full" size="lg" disabled={!passwordReady}>
 			{mode === "signup" ? "Create your account" : "Log in"}

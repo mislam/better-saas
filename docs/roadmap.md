@@ -10,7 +10,7 @@ One milestone per PR; do not ship work past **Now** while that milestone is open
 
 This repo stays a generic shell. Product name and onboarding questions stay in [`src/lib/app.ts`](../src/lib/app.ts). Do not add organizations, teams, API keys, file storage, notifications, extra OAuth providers, or dashboard product features. Optional integrations stay hidden when their env vars are unset, same as Google sign-in. Schema changes until the last milestone use `bun db:push`.
 
-**Already in the tree.** [`CHANGELOG.md`](../CHANGELOG.md) stops at M4. The tree also has optional Google, email, rate limits, mandatory onboarding, the `/admin` gate, and the app shell (`/home` and `/admin`). Do not rebuild those. The next milestone is M5.
+**Already in the tree.** [`CHANGELOG.md`](../CHANGELOG.md) stops at M4. The tree also has optional Google, email, rate limits, mandatory onboarding, the `/admin` gate, and the app shell (`/home` and `/admin`). Do not rebuild those. The next milestone is M5. Self-service account deletion is out of scope for this starter.
 
 **Build order:** M5, M6, M7, M8. Only **Now** is in progress. On ship, move the next **Upcoming** milestone here without rewriting it.
 
@@ -25,10 +25,9 @@ GitHub uses `/settings/...`. Linear uses `/settings/account/...` only to separat
 - [ ] `/settings/profile` edits the display name. Save it with Better Auth `updateUser`. If `user.profile` has a `name` answer, update that key in the same save so it stays aligned with [`save.ts`](../src/lib/server/onboarding/save.ts). No second name store.
 - [ ] `/settings/security` changes the password only when the account has one. Ask for the current password and a new password checked with `unmetPasswordRules` in [`password.ts`](../src/lib/auth/password.ts). Hide the form when there is no password.
 - [ ] On that same page, when Google env vars are set, show link state and allow link and unlink through Better Auth. No other provider.
-- [ ] Delete account on that page: the user types their email, Better Auth deletes the user, the session ends, and the app redirects home. No soft delete.
-- [ ] Limit password change and delete with the existing consume helper ([`consume.ts`](../src/lib/server/rate-limit/consume.ts)): new keys and windows, not a new table.
-- [ ] Add Settings to the sidebar nav and to the user menu at the bottom of the sidebar. Under the settings title, the tab row lists Profile and Security only. Billing is the next milestone.
-- [ ] Tests cover name sync, a rejected weak password, a failed delete confirmation, and the rate limit.
+- [ ] Limit password change with the existing consume helper ([`consume.ts`](../src/lib/server/rate-limit/consume.ts)): new keys and windows, not a new table.
+- [ ] Add Settings to the user menu at the bottom of the sidebar, not the primary nav. Under the settings title, the tab row lists Profile and Security only. Billing is the next milestone.
+- [ ] Tests cover name sync, a rejected weak password, and the rate limit.
 
 ## Upcoming
 

@@ -6,17 +6,18 @@ UI components come from shadcn-svelte (Nova style, Stone color tokens) under `sr
 
 ## Theme
 
-Colors live in [`src/routes/layout.css`](../src/routes/layout.css) as `:root` and `.dark` variables. [`src/lib/components/theme/`](../src/lib/components/theme/) puts `dark` on `<html>` and stores the user’s choice (`light`, `dark`, or `system`) in `localStorage` under the key `appearance`. Until someone picks light or dark, the choice follows the system. A one-line blocking script in [`src/app.html`](../src/app.html) applies that class before paint (kept in sync with `createInitialAppearanceScript()` in tests); runtime sync starts from [`+layout.svelte`](../src/routes/+layout.svelte) via `startAppearanceSync()`.
+Colors live in [`src/routes/layout.css`](../src/routes/layout.css) as `:root` and `.dark` variables. [`src/lib/components/theme/`](../src/lib/components/theme/) puts `dark` on `<html>` and stores the user’s choice (`light`, `dark`, or `system`) in `localStorage` under the key `appearance`. Until someone picks light or dark, the choice follows the system. A one-line blocking script in [`src/app.html`](../src/app.html) applies that class before paint (kept in sync with `createInitialAppearanceScript()` in tests); runtime sync starts from [`+layout.svelte`](../src/routes/+layout.svelte) via `startAppearanceSync()`. The signed-in account menu switches appearance with [`appearance-strip.svelte`](../src/lib/components/theme/appearance-strip.svelte): system, light, and dark in one horizontal row (32px tall, slightly shorter than menu rows); the active choice uses a sliding indicator.
 
 Feature pages use semantic utilities only:
 
 - Surfaces: `bg-background`, `bg-card`, `bg-muted`, `bg-primary`, `bg-surface-muted`, `bg-surface-brand`, `bg-sidebar`, `bg-sidebar-accent`, `bg-popover-accent`
 - Text: `text-foreground`, `text-muted-foreground`, `text-primary-foreground`, `text-sidebar-foreground`
+- Status (icons and emphasis): `text-destructive`, `text-success`, `text-info` — [`layout.css`](../src/routes/layout.css) defines the tokens for light and dark
 - Lines: `border-border`
 
 Do not use `bg-white`, `bg-stone-*`, `text-gray-*`, or `dark:` in routes or feature components. Those classes skip the theme. shadcn components may include `dark:` internally; leave that in the component.
 
-`--surface-muted` follows `--muted`. `--surface-brand` is the Stone panel behind marketing heroes and the login brand column: Stone 200 in light, Stone 900 in dark. The signed-in app sits on `--sidebar`; the page is a `--card` panel one step lighter. Hover, the current route, and an open sidebar menu use `--sidebar-accent`, one step darker than `--sidebar`. Dropdown rows use `--popover-accent`, one step darker than the popover, and match the sidebar row: 32px tall, 16px type, `rounded-lg`, and `px-2`. Keep those steps about the same size in light and dark. Light surfaces are off-white, not pure white. The user initial uses `bg-primary` and `text-primary-foreground`.
+`--surface-muted` follows `--muted`. `--surface-brand` is the Stone panel behind marketing heroes and the login brand column: Stone 200 in light, Stone 900 in dark. The signed-in app sits on `--sidebar`; the page is a `--card` panel one step lighter. Hover, the current route, and an open sidebar menu use `--sidebar-accent`, one step darker than `--sidebar`. Dropdown rows use `--popover-accent`, one step darker than the popover, and match the sidebar row: 36px tall, 16px type, `rounded-lg`, and `px-2`. Keep those steps about the same size in light and dark. Light surfaces are off-white, not pure white. The user initial uses `bg-primary` and `text-primary-foreground`.
 
 ## Breakpoints and widths
 
@@ -74,4 +75,12 @@ Nav actions stay at 36px, including the primary one. A standalone marketing acti
 | `app-shell.svelte`        | Signed-in frame: sidebar on the shell, page in a card panel, sheet below `lg`              |
 | `app-page-header.svelte`  | Page title, optional actions, and the menu button below `lg`                               |
 
-The shadcn set on [`/demo/ui`](../src/routes/demo/ui/+page.svelte) is button, input, select, label, card, separator, sheet, and dropdown-menu. Layout samples: [`/demo/ui/marketing`](../src/routes/demo/ui/marketing/+page.svelte), [`/demo/ui/login`](../src/routes/demo/ui/login/+page.svelte). Those routes load during `vite dev` and return 404 otherwise.
+The shadcn set on [`/demo/ui`](../src/routes/demo/ui/+page.svelte) is button, input, select, label, card, separator, sheet, and dropdown-menu. The same page also shows [`appearance-strip.svelte`](../src/lib/components/theme/appearance-strip.svelte), [`password-field.svelte`](../src/lib/components/layout/password-field.svelte), and toast (`pushToast`). Layout samples: [`/demo/ui/marketing`](../src/routes/demo/ui/marketing/+page.svelte), [`/demo/ui/login`](../src/routes/demo/ui/login/+page.svelte). Signed-in-only pieces such as [`settings-section-nav.svelte`](../src/lib/components/layout/settings-section-nav.svelte) and [`app-shell.svelte`](../src/lib/components/layout/app-shell.svelte) are not duplicated there; use Settings or the app routes. Those demo routes load during `vite dev` and return 404 otherwise.
+
+## Confirm dialog
+
+Destructive or sensitive actions use [`ConfirmDialog`](../src/lib/components/confirm-dialog/confirm-dialog.svelte) from [`src/lib/components/confirm-dialog/`](../src/lib/components/confirm-dialog/). Bind `open`, pass `title`, optional `description`, `confirmLabel`, and `onConfirm`. Set `destructive` for a destructive confirm button. Bind `confirming` to disable controls while `onConfirm` runs.
+
+## Toasts
+
+Transient feedback uses [`src/lib/components/toast/`](../src/lib/components/toast/) (not shadcn). [`ToastRegion`](../src/lib/components/toast/toast-region.svelte) mounts from the root layout; call sites use `pushToast({ message, variant? })`. Toasts stack at the **bottom-right** (`rounded-xl` card, semantic **success / destructive / info** icons aligned to the first line when the message wraps). They slide up from the bottom, dismiss on the close control or after a timeout from [`reading-duration.ts`](../src/lib/components/toast/reading-duration.ts) (225 WPM, 3–12s). Validation errors stay inline on the form; use error toasts when a global nudge helps (e.g. OAuth link failed).

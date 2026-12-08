@@ -46,7 +46,7 @@
 		Continue with Google
 	</Button>
 	{#if error}
-		<Text variant="small" class="text-destructive">{error}</Text>
+		<Text class="text-destructive">{error}</Text>
 	{/if}
 	<div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
 		<Separator />

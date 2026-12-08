@@ -15,6 +15,10 @@ What this repo is: [`README.md`](README.md). Follow that. Keep work scoped to [*
 
 Names, tooling, code, docs, commits, secrets, and git: [`.cursor/rules/conventions.mdc`](.cursor/rules/conventions.mdc).
 
+## UI
+
+Stack tokens and layout shells: [`docs/ui.md`](docs/ui.md). Reuse primitives under `src/lib/components/ui` and layout pieces under `src/lib/components/layout` before adding new ones. Extend or extract a shared component when a second call site would duplicate the same markup or behavior.
+
 Hooks and CI: [`README.md`](README.md) ([Git hooks](README.md#git-hooks), [CI](README.md#ci)).
 
 ## Reviews (advisory — not a git hook)

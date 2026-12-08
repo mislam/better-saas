@@ -71,7 +71,7 @@ Sign-in is `/login`, sign-up is `/signup`, and password reset is `/forgot-passwo
 
 One consume implementation lives in [`src/lib/server/rate-limit/consume.ts`](../src/lib/server/rate-limit/consume.ts). A caller names its keys and passes a window and max per key. Counters are rows in `rate_limit`. A request is allowed only when no key it consumes is already at its max. A new limit is a new caller with its own keys and windows. It does not add another table, another consume function, or app-wide IP middleware.
 
-Auth is the only caller. [`src/lib/server/auth/rate-limit.ts`](../src/lib/server/auth/rate-limit.ts) holds the windows for sign-up, sign-in, verification resend, password reset, the Google-only sign-up notice (one email per address per day), and an unverified sign-in (one verification email per address per hour).
+Auth is the only caller for sign-in flows. [`src/lib/server/auth/rate-limit.ts`](../src/lib/server/auth/rate-limit.ts) holds the windows for sign-up, sign-in, verification resend, password reset, the Google-only sign-up notice (one email per address per day), and an unverified sign-in (one verification email per address per hour). Settings uses [`src/lib/server/settings/rate-limit.ts`](../src/lib/server/settings/rate-limit.ts) for password change.
 
 ## Tests
 

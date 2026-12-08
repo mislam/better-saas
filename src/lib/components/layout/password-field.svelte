@@ -14,14 +14,18 @@
 		label,
 		autocomplete,
 		autofocus = false,
+		name = "password",
+		size = "lg",
 		rules = false,
 		value = $bindable(""),
 		labelExtra,
 	}: {
 		id: string
 		label: string
+		name?: string
 		autocomplete: "current-password" | "new-password"
 		autofocus?: boolean
+		size?: "default" | "lg"
 		rules?: boolean
 		value?: string
 		labelExtra?: Snippet
@@ -41,13 +45,13 @@
 	<div class="relative">
 		<Input
 			{id}
-			name="password"
+			{name}
 			type={visible ? "text" : "password"}
 			{autocomplete}
 			placeholder="Password"
 			required
 			{autofocus}
-			size="lg"
+			{size}
 			bind:value
 			class="pr-11"
 		/>

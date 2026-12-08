@@ -49,9 +49,18 @@ export function createInitialAppearanceScript(storageKey = APPEARANCE_STORAGE_KE
 	return `!function(){try{var p=localStorage.getItem(${key});"light"!==p&&"dark"!==p&&"system"!==p&&(p="system");var l="light"===p||"system"===p&&matchMedia("(prefers-color-scheme: light)").matches,r=document.documentElement;l?r.classList.remove("dark"):r.classList.add("dark"),r.style.colorScheme=l?"light":"dark"}catch{}}()`
 }
 
+/** Sliding indicators; excluded from `withoutTransition` so motion survives theme sync. */
+export const appearanceIndicatorAttribute = "data-appearance-indicator"
+export const settingsTabIndicatorAttribute = "data-settings-tab-indicator"
+
 export function withoutTransition(update: () => void): void {
 	const style = document.createElement("style")
-	style.appendChild(document.createTextNode("*{transition:none!important}"))
+	const motionIndicators = [appearanceIndicatorAttribute, settingsTabIndicatorAttribute]
+		.map((attribute) => `[${attribute}]`)
+		.join(",")
+	style.appendChild(
+		document.createTextNode(`*:not(${motionIndicators}){transition:none!important}`),
+	)
 	document.head.appendChild(style)
 	update()
 	void document.documentElement.offsetHeight
