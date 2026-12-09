@@ -4,11 +4,11 @@
 
 	import type { LayoutProps } from "./$types"
 
-	let { children }: LayoutProps = $props()
+	let { data, children }: LayoutProps = $props()
 </script>
 
 <AppPageHeader title="Settings" />
-<SettingsSectionNav />
+<SettingsSectionNav showBilling={data.billing} />
 <div class="flex max-w-lg flex-col gap-6">
 	{@render children()}
 </div>

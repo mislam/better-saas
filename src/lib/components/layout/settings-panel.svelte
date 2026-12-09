@@ -6,17 +6,19 @@
 	let {
 		title,
 		description,
+		titleClass,
 		children,
 	}: {
 		title: string
 		description?: string
+		titleClass?: string
 		children: Snippet
 	} = $props()
 </script>
 
 <Card.Root>
 	<Card.Header>
-		<Card.Title>{title}</Card.Title>
+		<Card.Title class={titleClass}>{title}</Card.Title>
 		{#if description}
 			<Card.Description>{description}</Card.Description>
 		{/if}

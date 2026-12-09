@@ -8,7 +8,7 @@ Tooling is Bun-first with lint, format, hooks, and CI.
 
 | Doc                                          | Use                                                        |
 | -------------------------------------------- | ---------------------------------------------------------- |
-| [`docs/engineering.md`](docs/engineering.md) | Stack, layout, database, auth, tests                       |
+| [`docs/engineering.md`](docs/engineering.md) | Stack, layout, database, auth, billing, tests              |
 | [`docs/roadmap.md`](docs/roadmap.md)         | Active [Now](docs/roadmap.md#now), **Upcoming**, **Later** |
 | [`CHANGELOG.md`](CHANGELOG.md)               | Shipped milestones                                         |
 | [`AGENTS.md`](AGENTS.md)                     | Cursor / coding agent instructions                         |
@@ -17,6 +17,7 @@ Tooling is Bun-first with lint, format, hooks, and CI.
 
 - [Bun](https://bun.sh) 1.4+ (see `packageManager` in [`package.json`](package.json))
 - [Docker](https://www.docker.com/) for local Postgres, the Neon proxy, and Mailpit
+- [Stripe CLI](https://stripe.com/docs/stripe-cli) — optional; only for local billing webhooks (`bun stripe:listen`)
 
 ## Setup
 
@@ -41,6 +42,10 @@ Local mail is captured by [Mailpit](https://mailpit.axllent.org/) (`bun dev:up`)
 
 Production sends through Resend. Set `RESEND_API_KEY` and an `EMAIL_FROM` address on a domain verified in Resend. Leave `SMTP_HOST` unset there. If both are set, Resend is used. Names and comments: [`.env.example`](.env.example).
 
+## Billing
+
+Leave Stripe vars unset to hide billing. To test subscriptions locally, install the [Stripe CLI](https://docs.stripe.com/cli/install) and run `stripe login`. Set `STRIPE_SECRET_KEY` and price ids from [`.env.example`](.env.example). In a second terminal, `bun stripe:listen` forwards webhooks to the dev server; copy the printed `whsec_…` into `STRIPE_WEBHOOK_SECRET` and restart `bun dev`. Module, env names, and production webhooks: [`docs/engineering.md` — Billing](docs/engineering.md#billing).
+
 ## Database
 
 How the app and Drizzle Kit connect: [`docs/engineering.md` — Database](docs/engineering.md#database).
@@ -61,21 +66,22 @@ bun auth:schema   # after changing `src/lib/server/auth/index.ts`; then `db:push
 
 ## Commands
 
-| Task                     | Command           |
-| ------------------------ | ----------------- |
-| Start docker containers  | `bun dev:up`      |
-| Stop docker containers   | `bun dev:down`    |
-| Dev server               | `bun dev`         |
-| Dev + open browser       | `bun dev --open`  |
-| Production build         | `bun run build`   |
-| Preview production build | `bun preview`     |
-| Typecheck                | `bun check`       |
-| Lint + format check      | `bun lint`        |
-| Lint + format (fix)      | `bun lint:fix`    |
-| Format                   | `bun run format`  |
-| Tests (Vitest)           | `bun run test`    |
-| Apply schema             | `bun db:push`     |
-| Regenerate auth schema   | `bun auth:schema` |
+| Task                     | Command             |
+| ------------------------ | ------------------- |
+| Start docker containers  | `bun dev:up`        |
+| Stop docker containers   | `bun dev:down`      |
+| Dev server               | `bun dev`           |
+| Dev + open browser       | `bun dev --open`    |
+| Production build         | `bun run build`     |
+| Preview production build | `bun preview`       |
+| Typecheck                | `bun check`         |
+| Lint + format check      | `bun lint`          |
+| Lint + format (fix)      | `bun lint:fix`      |
+| Format                   | `bun run format`    |
+| Tests (Vitest)           | `bun run test`      |
+| Apply schema             | `bun db:push`       |
+| Regenerate auth schema   | `bun auth:schema`   |
+| Stripe webhooks (local)  | `bun stripe:listen` |
 
 `bun check` is typecheck only (`svelte-check`). Use `bun run test` — `bun test` is Bun’s runner, not Vitest.
 

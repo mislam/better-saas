@@ -73,6 +73,10 @@ One consume implementation lives in [`src/lib/server/rate-limit/consume.ts`](../
 
 Auth is the only caller for sign-in flows. [`src/lib/server/auth/rate-limit.ts`](../src/lib/server/auth/rate-limit.ts) holds the windows for sign-up, sign-in, verification resend, password reset, the Google-only sign-up notice (one email per address per day), and an unverified sign-in (one verification email per address per hour). Settings uses [`src/lib/server/settings/rate-limit.ts`](../src/lib/server/settings/rate-limit.ts) for password change.
 
+## Billing
+
+Optional Stripe subscriptions. Nothing runs until `STRIPE_SECRET_KEY` is set and at least one plan in [`src/lib/app.ts`](../src/lib/app.ts) has its price env var set (named in [`.env.example`](../.env.example)). [`src/lib/server/billing/`](../src/lib/server/billing/) creates hosted [Checkout](https://docs.stripe.com/payments/checkout) and [Customer Portal](https://docs.stripe.com/customer-management/integrate-customer-portal) sessions and stores subscription fields on `user_billing`. Verified webhooks at `/api/stripe/webhook` update that row. Opening Settings → Billing also refreshes it from Stripe when a customer id is stored. The Checkout return URL is not proof of payment. Other routes read status through `readBillingStatus`. A platform admin does not get Settings → Billing on their own session. While impersonating, that page is the viewed user's subscription, and checkout and portal actions still refuse the session (`session.impersonatedBy`). Local webhooks: [`README.md` — Billing](../README.md#billing).
+
 ## Tests
 
 `bun run test` runs Vitest (`bun test:unit`). Component files (`src/**/*.svelte.{test,spec}.ts`) use Playwright Chromium. Other `*.{test,spec}.ts` files run in Node. Install the browser once: `bunx playwright install chromium` ([`README.md` — Setup](../README.md#setup)).

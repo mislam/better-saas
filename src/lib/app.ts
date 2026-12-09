@@ -24,3 +24,10 @@ export const onboardingFields: readonly OnboardingField[] = [
 		],
 	},
 ]
+
+/** Stripe Price IDs come from private env vars named here. An empty list hides billing. */
+export const billingPlans = [
+	{ name: "Pro", priceEnv: "STRIPE_PRICE_PRO" },
+] as const satisfies readonly { name: string; priceEnv: "STRIPE_PRICE_PRO" }[]
+
+export type BillingPlanPriceEnv = (typeof billingPlans)[number]["priceEnv"]

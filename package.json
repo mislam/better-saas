@@ -30,7 +30,8 @@
 		"db:migrate": "drizzle-kit migrate",
 		"db:studio": "drizzle-kit studio",
 		"auth:schema": "SCHEMA=src/lib/server/db/auth.schema.ts; svelte-kit sync && auth generate --config src/lib/server/auth/index.ts --output $SCHEMA --yes && eslint --fix $SCHEMA && prettier --write $SCHEMA",
-		"auth:secret": "bun scripts/auth-secret.ts"
+		"auth:secret": "bun scripts/auth-secret.ts",
+		"stripe:listen": "stripe listen --events checkout.session.completed,customer.subscription.created,customer.subscription.updated,customer.subscription.deleted --forward-to localhost:5173/api/stripe/webhook"
 	},
 	"devDependencies": {
 		"@commitlint/cli": "^21.2.4",
@@ -70,6 +71,7 @@
 		"prettier-plugin-tailwindcss": "^0.8.0",
 		"resend": "^6.37.0",
 		"shadcn-svelte": "^1.8.2",
+		"stripe": "^23.3.0",
 		"svelte": "^5.57.2",
 		"svelte-check": "^4.6.0",
 		"tailwind-variants": "^3.3.0",

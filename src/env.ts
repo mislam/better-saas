@@ -76,4 +76,18 @@ export const variables = defineEnvVars({
 		description: "Google OAuth client secret. Pair with GOOGLE_CLIENT_ID.",
 		schema: (value) => value || undefined,
 	},
+	STRIPE_SECRET_KEY: {
+		description:
+			"Stripe secret API key (test or live). Leave unset to hide billing. Pair price env vars from `src/lib/app.ts`.",
+		schema: (value) => value || undefined,
+	},
+	STRIPE_WEBHOOK_SECRET: {
+		description:
+			"Stripe webhook signing secret (`whsec_…`). Local dev: from `stripe listen`. Required when the webhook route receives events.",
+		schema: (value) => value || undefined,
+	},
+	STRIPE_PRICE_PRO: {
+		description: "Stripe Price ID for the Pro plan (`price_…`). Leave unset to omit that plan.",
+		schema: (value) => value || undefined,
+	},
 })

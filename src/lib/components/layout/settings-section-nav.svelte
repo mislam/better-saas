@@ -5,25 +5,29 @@
 	import { resolve } from "$app/paths"
 	import { page } from "$app/state"
 
-	import { settingsSectionLinks } from "./settings-section-nav.ts"
+	import { settingsSectionLinks, type SettingsSectionSegment } from "./settings-section-nav.ts"
 
-	type SettingsSegment = (typeof settingsSectionLinks)[number]["segment"]
+	let { showBilling = false }: { showBilling?: boolean } = $props()
+
+	const links = $derived(settingsSectionLinks(showBilling))
 
 	const profilePath = resolve("/(app)/settings/profile")
 	const securityPath = resolve("/(app)/settings/security")
+	const billingPath = resolve("/(app)/settings/billing")
 
 	let nav = $state<HTMLElement | null>(null)
-	const linkRefs = $state<Partial<Record<SettingsSegment, HTMLElement>>>({})
+	const linkRefs: Partial<Record<SettingsSectionSegment, HTMLElement>> = {}
 	let underline = $state({ left: 0, width: 0 })
 
-	const activeSegment = $derived.by(() => {
+	const activeSegment = $derived.by((): SettingsSectionSegment | null => {
 		const pathname = page.url.pathname
 		if (pathname === profilePath || pathname.endsWith("/settings/profile")) return "profile"
 		if (pathname === securityPath || pathname.endsWith("/settings/security")) return "security"
+		if (pathname === billingPath || pathname.endsWith("/settings/billing")) return "billing"
 		return null
 	})
 
-	async function syncUnderline(segment: SettingsSegment | null = activeSegment) {
+	async function syncUnderline(segment: SettingsSectionSegment | null = activeSegment) {
 		await tick()
 		if (!segment || !nav) return
 		const link = linkRefs[segment]
@@ -45,7 +49,7 @@
 		return () => observer.disconnect()
 	})
 
-	function registerTab(node: HTMLElement, segment: SettingsSegment) {
+	function registerTab(node: HTMLElement, segment: SettingsSectionSegment) {
 		linkRefs[segment] = node
 		syncUnderline()
 		return {
@@ -68,7 +72,7 @@
 		style:width="{underline.width}px"
 		style:transform="translateX({underline.left}px)"
 	></span>
-	{#each settingsSectionLinks as link (link.href)}
+	{#each links as link (link.href)}
 		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- href is resolve() above -->
 		<a
 			href={link.href}

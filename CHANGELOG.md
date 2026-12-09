@@ -4,6 +4,15 @@
 
 ## Shipped
 
+### M6 — Billing
+
+- Optional Stripe subscriptions through hosted Checkout and the Customer Portal at Settings → Billing
+- Billing stays hidden until `STRIPE_SECRET_KEY` is set and at least one plan price id from [`src/lib/app.ts`](src/lib/app.ts) is configured; webhook and price env names live in [`.env.example`](.env.example)
+- Stores the Stripe customer and subscription on `user_billing`; verified webhooks update it, and opening Settings → Billing refreshes from Stripe when a customer id exists. The Checkout return URL is not proof of payment
+- Exports `readBillingStatus` for other routes without gating the signed-in app on subscription
+- Checkout and Customer Portal actions refuse an impersonated session. A platform admin has no Settings → Billing on their own session; while impersonating, the page is the viewed user's subscription
+- Tests cover a rejected webhook signature, subscription status updates, and billing hidden when Stripe is unconfigured
+
 ### M5 — Settings
 
 - User settings at `/settings`, redirecting to `/settings/profile`. Section tabs in the page list Profile and Security

@@ -10,29 +10,11 @@ One milestone per PR; do not ship work past **Now** while that milestone is open
 
 This repo stays a generic shell. Product name and onboarding questions stay in [`src/lib/app.ts`](../src/lib/app.ts). Do not add organizations, teams, API keys, file storage, notifications, extra OAuth providers, or dashboard product features. Optional integrations stay hidden when their env vars are unset, same as Google sign-in. Schema changes until the last milestone use `bun db:push`.
 
-**Already in the tree.** [`CHANGELOG.md`](../CHANGELOG.md) stops at M5. The tree also has optional Google, email, rate limits, mandatory onboarding, the `/admin` gate, and the app shell (`/home` and `/admin`). Do not rebuild those. The next milestone is M6. Self-service account deletion is out of scope for this starter.
+**Already in the tree.** [`CHANGELOG.md`](../CHANGELOG.md) stops at M6. The tree also has optional Google, email, rate limits, mandatory onboarding, the `/admin` gate, the app shell (`/home` and `/admin`), and optional Stripe billing. Do not rebuild those. Self-service account deletion is out of scope for this starter.
 
 **Build order:** M5, M6, M7, M8. Only **Now** is in progress. On ship, move the next **Upcoming** milestone here without rewriting it.
 
 ## Now
-
-### M6 — Billing
-
-One subscription per user. No seats, coupons, usage meters, or app-coded trials. The schema change uses `bun db:push`, not a migration file.
-
-Hosted Stripe, not an in-app card form. [Stripe Checkout](https://docs.stripe.com/payments/checkout) recommends the full-page hosted UI as the low-maintenance path: the app creates a Checkout Session and redirects to `session.url`. Card data stays on Stripe. The [Customer Portal](https://docs.stripe.com/customer-management/integrate-customer-portal) is the same idea for updating a card, invoices, and cancellation: create a portal session and redirect to its URL. Embedded Checkout is an on-domain option a fork can switch to later; do not mount it here.
-
-- [ ] Stripe stays off unless `STRIPE_SECRET_KEY` is set. Then there is no billing UI and no Stripe client. Name the webhook secret and price ids in [`.env.example`](../.env.example) only.
-- [ ] Plans live in [`src/lib/app.ts`](../src/lib/app.ts): a display name plus an env-backed Stripe price id. An empty list hides billing.
-- [ ] Store the Stripe customer id, subscription status, and price id. New module `src/lib/server/billing/`.
-- [ ] `/settings/billing` is in the settings section nav. One button redirects to hosted Checkout. Another redirects to the Customer Portal when a customer already exists. Success and cancel URLs return to `/settings/billing`. The redirect is not proof of payment.
-- [ ] The webhook route verifies the Stripe signature and only updates the stored status. A bad signature is rejected.
-- [ ] Export a status read other routes can call. Do not gate the dashboard on it.
-- [ ] Checkout and Customer Portal actions refuse an impersonated session. M7 is what sets that session; until then the refusal never trips. An admin must not start checkout or open the portal as the user.
-- [ ] Tests use fixtures: a bad signature is rejected, a subscription event updates status, and the UI is hidden when Stripe is unconfigured.
-- [ ] Add a short Billing section to [`engineering.md`](engineering.md) for the module and env names.
-
-## Upcoming
 
 ### M7 — Admin
 

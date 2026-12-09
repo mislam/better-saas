@@ -3,6 +3,7 @@
 	import SettingsIcon from "@lucide/svelte/icons/settings"
 
 	import { authClient } from "#lib/auth/client.ts"
+	import { ConfirmDialog } from "#lib/components/confirm-dialog/index.ts"
 	import AppearanceStrip from "#lib/components/theme/appearance-strip.svelte"
 	import type { AppearancePreference } from "#lib/components/theme/init.ts"
 	import {
@@ -20,6 +21,9 @@
 
 	let { user }: { user: AppUser } = $props()
 
+	let signOutOpen = $state(false)
+	let signingOut = $state(false)
+
 	const settingsPath = resolve("/(app)/settings/profile")
 
 	const appearance = $derived(appearancePreference.current)
@@ -33,9 +37,10 @@
 		await goto(settingsPath)
 	}
 
-	async function signOut(): Promise<void> {
+	async function confirmSignOut(): Promise<boolean> {
 		await authClient.signOut()
 		await goto(resolve("/(auth)/login"))
+		return true
 	}
 </script>
 
@@ -63,9 +68,22 @@
 			<SettingsIcon />
 			Settings
 		</DropdownMenu.Item>
-		<DropdownMenu.Item onSelect={signOut}>
+		<DropdownMenu.Item
+			onSelect={() => {
+				signOutOpen = true
+			}}
+		>
 			<LogOutIcon />
 			Sign out
 		</DropdownMenu.Item>
 	</DropdownMenu.Content>
 </DropdownMenu.Root>
+
+<ConfirmDialog
+	bind:open={signOutOpen}
+	bind:confirming={signingOut}
+	title="Sign out?"
+	description="You will need to sign in again to use the app."
+	confirmLabel="Sign out"
+	onConfirm={confirmSignOut}
+/>
