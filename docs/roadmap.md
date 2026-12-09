@@ -12,25 +12,33 @@ This repo stays a generic shell. Product name and onboarding questions stay in [
 
 **Already in the tree.** [`CHANGELOG.md`](../CHANGELOG.md) stops at M6. The tree also has optional Google, email, rate limits, mandatory onboarding, the `/admin` gate, the app shell (`/home` and `/admin`), and optional Stripe billing. Do not rebuild those. Self-service account deletion is out of scope for this starter.
 
-**Build order:** M5, M6, M7, M8. Only **Now** is in progress. On ship, move the next **Upcoming** milestone here without rewriting it.
+**Build order:** M5, M6, M7, M8, M9. Only **Now** is in progress. On ship, move the next **Upcoming** milestone here without rewriting it.
 
 ## Now
 
 ### M7 — Admin
 
-The `/admin` placeholder already uses the app shell. An admin's Home item points there. This milestone replaces the placeholder. Depends on M6 only for an optional status column. The schema change uses `bun db:push`.
+The `/admin` placeholder already uses the app shell. An admin's Home item points there. This milestone replaces the placeholder. Depends on M6 only for an optional billing status column. No Better Auth admin plugin yet; no `bun auth:schema` or schema change for this milestone.
 
-Impersonation is a real Better Auth session, not a read-only preview. Use the [admin plugin](https://www.better-auth.com/docs/plugins/admin): `impersonateUser` and `stopImpersonating`. Keep the existing `user.role` values `user` and `admin` ([`user-role.ts`](../src/lib/server/auth/user-role.ts)). Do not add a second role system. After adding the plugin, run `bun auth:schema` and `bun db:push`. The plugin adds ban fields and `impersonatedBy`. Do not build ban, create-user, or set-password UI. The existing `customSyntheticUser` in [`src/lib/server/auth/index.ts`](../src/lib/server/auth/index.ts) must include the plugin fields the docs require, or sign-up enumeration breaks.
+Keep the existing `user.role` values `user` and `admin` ([`user-role.ts`](../src/lib/server/auth/user-role.ts)). Promoting admins stays database-only; do not build role-change UI.
 
-- [ ] `/admin` lists users: email, name, role, created, and billing status when that row exists (blank when billing is off). Cap the page at 50 and accept an email search query.
-- [ ] An admin may set another user's role to `user` or `admin` through the existing role field. They cannot change their own role. No admin delete.
-- [ ] Each non-admin row can impersonate. The plugin default applies: an admin cannot impersonate another admin. Impersonation lands in `(app)` as that user.
+- [ ] `/admin` lists users: email, name, role, created, and billing status when that row exists (blank when billing is off). Cap the page at 50 and accept an email search query. Rows open a user detail page.
+- [ ] User detail shows the same fields read-only. No impersonate control on the list or detail yet.
+- [ ] Non-admins still get 404 via `requireAdmin`.
+- [ ] Tests cover 404, search, and the detail page.
+
+## Upcoming
+
+### M8 — Impersonation
+
+Depends on M7 for the user detail page. Impersonation is a real Better Auth session, not a read-only preview. Use the [admin plugin](https://www.better-auth.com/docs/plugins/admin): `impersonateUser` and `stopImpersonating`. Do not add a second role system. After adding the plugin, run `bun auth:schema` and `bun db:push`. The plugin adds ban fields and `impersonatedBy`. Do not build ban, create-user, or set-password UI. The existing `customSyntheticUser` in [`src/lib/server/auth/index.ts`](../src/lib/server/auth/index.ts) must include the plugin fields the docs require, or sign-up enumeration breaks.
+
+- [ ] User detail gets Impersonate for non-admins only. The list still has no impersonate control. The plugin default applies: an admin cannot impersonate another admin. Impersonation lands in `(app)` as that user.
 - [ ] When `session.impersonatedBy` is set, the sidebar user block says who is being viewed and offers Stop. Stop restores the admin session and returns to `/admin`. Do not add a top bar for this.
 - [ ] While that session is impersonated, block account delete and the billing redirects from M6.
-- [ ] Non-admins still get 404 via `requireAdmin`.
-- [ ] Tests cover 404, search, refusing to change your own role, the sidebar impersonation state, and stop returning to `/admin`.
+- [ ] Tests cover the sidebar impersonation state, impersonate from detail, and stop returning to `/admin`.
 
-### M8 — Migrations
+### M9 — Migrations
 
 Last, after billing and the admin plugin have finished changing the schema. Until then, `db:push` stays the workflow. [`README.md`](../README.md) already lists `db:push`, `db:generate`, and `db:migrate`. The repo has no migration files.
 
@@ -42,7 +50,7 @@ This is the baseline a fork applies. It is not optional once someone deploys wit
 
 ## Later
 
-Not milestones. Do not start these while M6–M8 are open:
+Not milestones. Do not start these while M7–M9 are open:
 
 - Organizations, invites, and org-scoped settings or billing
 - Change email, two-factor, and a session list with revoke
